@@ -1,0 +1,7 @@
+# Keep this app out of search engines and hide folder listings.
+Header set X-Robots-Tag "noindex, nofollow, noarchive"
+Options -Indexes
+# Always fetch the latest page so updates show up straight away.
+<FilesMatch "\.html$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
