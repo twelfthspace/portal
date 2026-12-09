@@ -11,7 +11,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 const URL = Deno.env.get("SUPABASE_URL")!;
 const SECRET = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}")["default"];
 const PUBLISHABLE = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}")["default"];
-const PORTAL_URL = Deno.env.get("PORTAL_URL") ?? ""; // e.g. https://portal.twelfthspace.com
+const PORTAL_URL = Deno.env.get("PORTAL_URL") ?? ""; // e.g. https://partners.twelfthspace.com
 const ORIGIN = Deno.env.get("PORTAL_ORIGIN") ?? "*";
 
 const cors = {

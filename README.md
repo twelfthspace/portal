@@ -41,8 +41,8 @@ await sb.functions.invoke('partner-admin', { body: { action: 'invite', email, fu
 ## One-time setup in the Supabase dashboard
 
 1. **Authentication → Sign In / Providers**: turn **off** "Allow new users to sign up". Invites still work.
-2. **Authentication → URL Configuration**: set Site URL to the portal's address (for example `https://twelfthspace.github.io/portal/`) and add the same address to Redirect URLs. Invite and reset links land there and the page takes it from the link.
-3. **Edge Functions → Secrets**: add `PORTAL_URL` (e.g. `https://portal.example.com`) and `PORTAL_ORIGIN` (same value, so only your site can call the function).
+2. **Authentication → URL Configuration**: set Site URL to the portal's address (for example `https://partners.twelfthspace.com/`) and add the same address to Redirect URLs. Invite and reset links land there and the page takes it from the link.
+3. **Edge Functions → Secrets**: add `PORTAL_URL` (e.g. `https://partners.twelfthspace.com`) and `PORTAL_ORIGIN` (same value, so only your site can call the function).
 4. **Authentication → Emails → SMTP**: connect your own email provider. The built-in sender is heavily rate limited and is not meant for real invites.
 5. **First admin**: Authentication → Users → Invite user with your own email, accept the invite, then run:
    ```sql

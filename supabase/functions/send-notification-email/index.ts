@@ -8,7 +8,7 @@ const URL = Deno.env.get("SUPABASE_URL")!;
 const SECRET = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}")["default"];
 const RESEND = Deno.env.get("RESEND_API_KEY") ?? "";
 const FROM = Deno.env.get("EMAIL_FROM") ?? "Twelfth Space <onboarding@resend.dev>";
-const PORTAL = (Deno.env.get("PORTAL_URL") ?? "https://twelfthspace.github.io/portal/").replace(/\/?$/, "/");
+const PORTAL = (Deno.env.get("PORTAL_URL") ?? "https://partners.twelfthspace.com/").replace(/\/?$/, "/");
 const UUID = /^[0-9a-f-]{36}$/i;
 
 const db = createClient(URL, SECRET, { auth: { persistSession: false, autoRefreshToken: false } });
