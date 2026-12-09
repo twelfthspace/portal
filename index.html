@@ -941,6 +941,35 @@ body.not-owner [data-act="invite"],body.not-owner [data-act="revoke"],body.not-o
 th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 @media (max-width:560px){.cards>.stat{min-height:120px;padding:18px;border-radius:22px}.cards>.stat .big{font-size:32px}}
 @media print{.cards>.stat{background:#fff!important;color:#000!important;min-height:0}}
+
+/* ---- Sign-in and sign-up in the lead generator look: cream page, olive story panel with lemon arc ---- */
+.authmode #auth{background:var(--canvas)}
+body.authmode,html:has(body.authmode){background:var(--canvas)}
+.aw{color:var(--ink)}
+.al{margin:12px;border-radius:28px;background:#3d4630;color:#fdfde6;isolation:isolate}
+.al::after{content:"";position:absolute;z-index:-1;right:-170px;bottom:-230px;width:520px;height:520px;border-radius:50%;border:34px solid #f8fc72;opacity:.95}
+.al::before{content:"";position:absolute;z-index:-1;left:-120px;top:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(208,226,192,.22),transparent 70%)}
+.al .alogo{background:rgba(253,253,230,.1)}
+.al-t p{color:rgba(253,253,230,.75)}
+.steps li{background:#4e573f;color:#fdfde6;border-radius:22px}
+.steps li span{background:rgba(253,253,230,.16)}
+.steps li.on{background:#f8fc72;color:#3d4630}.steps li.on span{background:#3d4630;color:#f8fc72}
+.ar h1{color:var(--ink);font-size:clamp(32px,3.2vw,44px)}
+.ar .acard>.muted{color:var(--muted)}
+.ar .fld label{color:var(--ink)}
+.ar .fld input,.ar .fld select,.ar .fld textarea{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:14px;min-height:48px}
+.ar .fld input::placeholder,.ar .fld textarea::placeholder{color:#9aa08f}
+.ar .fld input:focus,.ar .fld textarea:focus{background:#fff;border-color:var(--ink);box-shadow:0 0 0 4px rgba(248,252,114,.55)}
+.ar .hint{color:var(--muted)}
+.ar .pw button{color:var(--ink)}
+.ar .chk{color:var(--muted)}
+.ar .err{color:var(--bad)}
+.ar .btn.wide{background:#3d4630;color:#fdfde6;border-color:#3d4630;height:52px;border-radius:999px}
+.ar .btn.wide:hover{background:#4d583c}
+.ar .alinks,.ar .alinks a{color:var(--muted)}.ar .alinks a{color:var(--ink)}
+.ar .apre{border-top-color:var(--line);color:var(--muted)}
+body.authmode .fab{background:var(--dark-2);color:#fff;border-left-color:var(--sand)}
+@media (max-width:900px){.al{margin:10px 10px 0}.al::after{width:220px;height:220px;right:-110px;top:-110px;bottom:auto;border-width:20px}}
 </style>
 </head>
 <body>
