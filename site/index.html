@@ -1021,6 +1021,90 @@ th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
  .ph-team{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:12px}.ph-team b{font-size:40px;flex:none}.ph-team span{flex:1;min-width:0;max-width:none}.ph-team .btn{margin:0;flex:none}
 }
 .pgrid+*{margin-top:18px}
+
+/* ---- Detail pages: shared olive banner (dban), info tiles, filter chips, lists ---- */
+.dban{margin-bottom:18px}
+.dban>.ph-id{flex:1;min-width:0}
+.dav{position:relative;flex:none;width:120px;height:120px;border-radius:50%;padding:5px;background:#f8fc72;display:block}
+.dav>img,.dav>span:first-child{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#d0e2c0;color:#3d4630;font-size:38px;font-weight:600;border:4px solid #3d4630;text-transform:uppercase}
+.dav>.ic{width:100%;height:100%;padding:28px;border-radius:50%;background:#d0e2c0;color:#3d4630;border:4px solid #3d4630}
+.dav .ph-on{position:absolute;right:8px;bottom:8px;width:20px;height:20px;border-radius:50%;background:#7FB24F;border:4px solid #3d4630}
+.dban .ph-eye a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.sdot{width:8px;height:8px;border-radius:50%;background:#d0e2c0;flex:none;font-style:normal}
+.s-active,.s-online,.s-completed{background:#9fd36b}.s-in-progress{background:#f8fc72}.s-invited,.s-on-hold,.s-not-started{background:#f5d76e}.s-suspended,.s-removed,.s-cancelled{background:#e8836f}
+.dside{flex-direction:row;align-items:center;gap:18px;min-width:220px}
+.ds-t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ds-t span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#f8fc72}
+.ds-t b{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:clamp(30px,2.8vw,40px);line-height:1.05;white-space:nowrap}
+.ds-t small{font-size:13px;opacity:.75}
+.dside .pring b{font-size:24px}
+.dtiles{margin-bottom:18px}
+div.tile{cursor:default}
+.tile b .tt{font-size:clamp(24px,2.2vw,32px);display:block;overflow:hidden;text-overflow:ellipsis}
+.dgrid2{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.dlist{display:grid;gap:10px}
+.drow{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:var(--canvas);color:inherit;text-decoration:none;transition:background .15s}
+a.drow:hover{background:#ecebdf}
+.dri{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f8fc72;color:#3d4630}
+.drm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.drm b{font-weight:600}.drm small{font-size:12.5px;color:var(--muted)}
+.drs{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.drs small{font-size:12px;color:var(--muted)}
+.dbar{display:block;height:6px;border-radius:99px;background:#e4e6d6;overflow:hidden;margin-top:6px}.dbar i{display:block;height:100%;border-radius:inherit;background:#3d4630}
+.pgc{display:flex;align-items:center;gap:8px;min-width:110px}.pgc .dbar{flex:1;margin:0}.pgc small{font-size:12px;color:var(--muted);width:34px;text-align:right}
+.pjav{background:#f8fc72!important;color:#3d4630!important;display:grid;place-items:center}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pha .fchips{margin:0}
+.fchips{display:flex!important;gap:8px!important}.fchips>.fchip{margin:0!important;flex:none!important;width:auto!important;min-width:0!important}
+.fchip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 8px 0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.fchip b{min-width:28px;height:28px;padding:0 8px;border-radius:999px;display:grid;place-items:center;background:var(--canvas);font-size:12.5px;font-weight:600}
+.fchip.on{background:#3d4630;border-color:#3d4630;color:#fdfde6}.fchip.on b{background:#f8fc72;color:#3d4630}
+.rsn{display:inline-block;padding:4px 10px;border-radius:999px;background:#f1f6e9;font-size:12.5px}
+/* notifications */
+.nempty{position:relative;overflow:hidden;border-radius:32px;padding:64px 28px;text-align:center;background:radial-gradient(120% 120% at 20% 0%,#f8fc72 0%,#fbfcc4 40%,#fdfde6 75%);border:1px solid var(--line)}
+.ne-ic{width:92px;height:92px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:#3d4630;color:#f8fc72;box-shadow:0 0 0 12px rgba(61,70,48,.08)}
+.nempty h2{margin:0 0 10px;font-size:clamp(32px,4vw,48px);font-weight:600;letter-spacing:-.02em}.nempty h2 em{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-style:italic}
+.nempty p{max-width:460px;margin:0 auto;color:var(--muted)}
+.ne-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.nrow{padding:14px 8px;border-radius:16px;border-top:0;gap:14px}.nrow+.nrow{margin-top:4px}.nrow:hover{background:var(--canvas)}
+.nic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--canvas);color:var(--ink)}
+.nrow.new .nic{background:#f8fc72}
+.nnew{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#3d4630;color:#f8fc72}
+/* partner detail: money tiles and wallet in the new colours */
+.mt{border-radius:18px;padding:14px 16px}
+.mt.t-earn{background:linear-gradient(135deg,#f8fc72,#fbfcc4);color:#3d4630}.mt.t-earn span{color:#3d4630}.mt.t-earn i{background:#3d4630}
+.mt.t-paid{background:#fff;border:1px solid var(--line)}
+.mt.t-av{background:#d0e2c0}
+.mt.t-hold{background:#3d4630;color:#fdfde6}.mt.t-hold span{color:rgba(253,253,230,.75)}
+.mt b{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:clamp(17px,2.6cqi,22px)}
+.wallet{background:linear-gradient(135deg,#f8fc72 0%,#e9f08a 45%,#d0e2c0 100%)!important;color:#3d4630!important;box-shadow:none;border-radius:24px}
+.wallet *{color:inherit}
+.wallet.w-bank{background:#3d4630!important;color:#fdfde6!important}
+.wallet::before,.wallet::after{display:none!important}
+/* statement */
+.statement .sthead{padding:26px 28px;margin:-6px -6px 0;border-radius:24px;background:linear-gradient(135deg,#f8fc72 0%,#fbfcc4 55%,#fdfde6 100%)}
+.statement .sthead h2{font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:-.02em}
+.statement .sthead .eyebrow{color:#3d4630;font-weight:600}
+.statement>.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0!important}
+.statement>.kv>div{border-radius:20px;padding:16px 18px;background:var(--canvas);border:0}
+.statement>.kv>div:nth-child(2){background:#d0e2c0}.statement>.kv>div:nth-child(4){background:#3d4630;color:#fdfde6}.statement>.kv>div:nth-child(4) span{color:rgba(253,253,230,.75)}
+.statement>.kv b{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:22px}
+@media print{.statement .sthead{background:none!important;padding:0;margin:0}.statement>.kv>div{background:none!important;color:#000!important;border:1px solid #ccc}}
+@media (max-width:1100px){.dgrid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){
+ .dban{flex-direction:column;align-items:center}
+ .dban>.ph-id{display:flex;flex-direction:column;align-items:center;width:100%}
+ .dav{width:96px;height:96px;padding:4px}.dav>img,.dav>span:first-child{font-size:30px;border-width:3px}.dav>.ic{padding:22px;border-width:3px}
+ .dban .ph-acts{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+ .dside{align-self:stretch;min-width:0;justify-content:center;text-align:left}
+ .dside .ds-t b{font-size:30px}
+ .drow{padding:12px;gap:12px}.dri{width:36px;height:36px}
+ .statement>.kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .statement .sthead{padding:20px}
+ .nempty{padding:44px 20px;border-radius:26px}
+ .fchip{height:40px;font-size:13.5px;padding-left:14px}
+}
+@media (max-width:560px){.dtiles .tile b{font-size:clamp(22px,6.6vw,30px);overflow:visible;text-overflow:clip}.dtiles .tile b .tt{font-size:20px}}
+.dban>.dav{order:1}.dban>.ph-id{order:2}.dban>.dside{order:3}
+@media (max-width:720px){.statement>.kv b{font-size:18px;white-space:nowrap}.statement>.kv>div{padding:14px}}
 </style>
 </head>
 <body>
@@ -1415,11 +1499,19 @@ PG['admin-referrals']=()=>{const tabs=['All','Pending review','Flagged','Approve
   ${card(S.tab+' referrals',tbl(['Business','From','Budget','Status',''],L.map(r=>({c:[`<b>${esc(r.biz)}</b>${r.flag?`<div class="note">${esc(r.flag)}</div>`:''}${r.note?`<div class="small muted">${esc(r.note)}</div>`:''}`,esc(P(r.p).name),r.bud?g(r.bud):'—',stTag(r.st),r.st==='Pending review'?`<div class="acts">${act('Approve','approve',r.id,'pink')}${act('Reject','reject',r.id,'line')}</div>`:r.st==='Flagged'?act('Resolve flag','resolve',r.id):'']})),[2]))}`};
 PG['admin-clients']=()=>{const L=D.clients.filter(c=>has(S.q.cl,c.name,P(c.p).name));
   return `<div class="pha">${searchBox('cl','Search clients')}<span class="grow"></span><button class="btn pink" data-act="client" type="button">${ic('plus',16)} New client</button></div>${card('Clients',tbl(['Client','Partner','Projects','Paid so far',''],L.map(c=>({href:'admin-client-'+c.id,c:[who(c.name,c.contact,D.clients.indexOf(c)),esc(P(c.p).name),D.projects.filter(p=>p.c===c.id).length,g(sumBy(D.payments.filter(x=>CL(PR(x.pr).c).id===c.id),x=>x.amt)),act('Reassign','reassign',c.id,'line')]})),[2,3]))}`};
-PG['admin-projects']=()=>`<div class="pha"><span class="grow"></span><button class="btn pink" data-act="project" type="button">${ic('plus',16)} New project</button></div>${card('Projects',tbl(['Project','Partner','Budget','Rate','Status'],D.projects.map(p=>({href:'admin-project-'+p.id,c:[`<b>${esc(p.name)}</b><div class="small muted">${esc(CL(p.c).name)}</div>`,esc(P(CL(p.c).p).name),g(p.budget),pct(p.rate),stTag(p.st)]})),[2,3]))}`;
-PG.project=id=>{const p=PR(id);if(!p)return PG['admin-projects']();const c=CL(p.c),pays=D.payments.filter(x=>x.pr===id).sort((a,b)=>b.d.localeCompare(a.d));
+const projPage=adm=>{const all=adm?D.projects:mineP(),k=adm?'apj':'ppj',cur=S.chip[k]||'all',sts=['In progress','Not started','On hold','Completed','Cancelled'].filter(t=>all.some(x=>x.st===t));
+  const L=cur==='all'?all:all.filter(x=>x.st===cur),earnP=x=>sumBy(D.payments.filter(y=>y.pr===x.id),com),gotP=x=>sumBy(D.payments.filter(y=>y.pr===x.id),net);
+  const rows=L.map(x=>{const pc=x.budget?Math.min(100,Math.round(gotP(x)/x.budget*100)):0;return {href:adm?'admin-project-'+x.id:null,c:[`<div class="who"><span class="av pjav">${ic('layers',16)}</span><div><b>${esc(x.name)}</b><span>${esc(CL(x.c).name)}${adm?' · '+esc(P(CL(x.c).p).name):''}</span></div></div>`,`<span class="pgc"><span class="dbar"><i style="width:${pc}%"></i></span><small>${pc}%</small></span>`,adm?g(x.budget):pct(x.rate),stTag(x.st),adm?pct(x.rate):g(earnP(x))]}}).map(r=>{if(!r.href)delete r.href;return r});
+  const bar=`<div class="pha">${all.length?chips(k,[['all','All',all.length],...sts.map(t=>[t,t,all.filter(x=>x.st===t).length])],cur):''}<span class="grow"></span>${adm?`<button class="btn pink" data-act="project" type="button">${ic('plus',16)} New project</button>`:''}</div>`;
+  return `${dtiles([dtile('t-lemon','layers',adm?'Projects':'My projects',String(all.length),pluralize(new Set(all.map(x=>x.c)).size,'client')),dtile('','clock','In progress',String(all.filter(x=>x.st==='In progress').length),'Being worked on now'),dtile('t-sage','brief',adm?'Total budget':'Budget',gs(sumBy(all,x=>x.budget)),'Across all projects'),dtile('t-olive','pct',adm?'Commission':'You earned',gs(sumBy(all,earnP)),adm?'To partners':'From these projects')])}
+  ${bar}
+  ${card(adm?'Projects':'My projects',tbl(['Project','Paid',adm?'Budget':'Rate','Status',adm?'Rate':'Earned'],rows,[2,4],all.length?'Nothing with this status.':(adm?'No projects yet. Add one when a client signs.':'No projects yet. They appear once a client you referred starts work with the studio.')))}`};
+PG['admin-projects']=()=>projPage(1);
+PG.project=id=>{const p=PR(id);if(!p)return PG['admin-projects']();const c=CL(p.c),pa=P(c.p),pays=D.payments.filter(x=>x.pr===id).sort((a,b)=>b.d.localeCompare(a.d)),got=sumBy(pays,net),pc=p.budget?got/p.budget*100:0;
   return `<div class="pha"><a class="btn white" href="#admin-projects">${ic('back',16)} Projects</a><span class="grow"></span>${act('Status','status',id,'white')}${act('Change rate','rate',id,'white')}<button class="btn pink" data-act="payment" data-id="${id}" type="button">${ic('plus',16)} Record payment</button></div>
-  <div class="stack"><div class="cards">${stat('Budget',gs(p.budget),esc(c.name)+' · '+esc(P(c.p).name))}${stat('Net received',gs(sumBy(pays,net)),pays.length+' payments')}${stat('Commission at '+pct(p.rate),gs(sumBy(pays,com)),stTag(p.st))}</div>
-  ${card('Payments',tbl(['Date','Reference','Received','Commission',''],pays.map(x=>({c:[dfmt(x.d),`${esc(x.ref)}<div class="small muted">${x.m}${x.rev?' · reversed':''}${x.refunded?' · refunded '+g(x.refunded):''}</div>`,g(x.amt),g(com(x)),x.rev?tag('Reversed'):`<div class="acts">${act('How','how',x.id,'line')}${act('Refund','refund',x.id,'line')}${act('Reverse','reverse',x.id,'line')}</div>`]})),[2,3]))}</div>`};
+  ${dban({av:ic('layers',40,1.6),eye:'Project · <a href="#admin-client-'+c.id+'">'+esc(c.name)+'</a>',title:nmSplit(p.name),chips:[`<i class="sdot s-${esc(p.st).toLowerCase().replace(/\s+/g,'-')}"></i>${esc(p.st)}`,ic('pct',14)+pct(p.rate)+' commission',ic('user',14)+esc(pa.name)],side:dring(pc,'Of the budget received',g(got)+' of '+g(p.budget))})}
+  ${dtiles([dtile('t-lemon','brief','Budget',gs(p.budget),'Agreed with '+esc(c.name)),dtile('','card','Net received',gs(got),pluralize(pays.length,'payment')),dtile('t-sage','pct','Commission',gs(sumBy(pays,com)),'At '+pct(p.rate)+' to '+esc(pFirst(pa.name))),dtile('t-olive','clock','Still to come',gs(Math.max(0,p.budget-got)),pays[0]?'Last paid '+dfmt(pays[0].d):'No payments yet')])}
+  ${card('Payments',tbl(['Date','Reference','Received','Commission',''],pays.map(x=>({c:[dfmt(x.d),`${esc(x.ref)}<div class="small muted">${x.m}${x.rev?' · reversed':''}${x.refunded?' · refunded '+g(x.refunded):''}</div>`,g(x.amt),g(com(x)),x.rev?tag('Reversed'):`<div class="acts">${act('How','how',x.id,'line')}${act('Refund','refund',x.id,'line')}${act('Reverse','reverse',x.id,'line')}</div>`]})),[2,3],'No payments yet. Record the first one when the client pays.'))}`};
 PG['admin-payments']=()=>{const L=[...D.payments].sort((a,b)=>b.d.localeCompare(a.d)).filter(x=>has(S.q.pm,CL(PR(x.pr).c).name,x.ref,PR(x.pr).name));
   return `<div class="pha">${searchBox('pm','Search payments')}<span class="grow"></span><button class="btn pink" data-act="payment" type="button">${ic('plus',16)} Record payment</button></div>${card('Payments received',tbl(['Client','Date','Reference','Received','Commission'],L.map(x=>({href:'admin-project-'+x.pr,c:[who(CL(PR(x.pr).c).name,PR(x.pr).name,0),dfmt(x.d),esc(x.ref),g(x.amt),g(com(x))]})),[3,4]))}`};
 PG['admin-commissions']=()=>`<div class="pha"><span class="grow"></span><button class="btn pink" data-act="adjust" type="button">${ic('plus',16)} Adjustment</button></div><div class="stack">${D.partners.length?`<div class="cards">${D.partners.map(p=>stat(esc(p.name),gs(bal(p.id)),'Earned '+g(earned(p.id)))).join('')}</div>`:''}${card('Ledger',tbl(['Date','Partner','Entry','Detail','Amount',''],ledger().map(l=>({c:[dfmt(l.d),esc(P(l.p).name),lTag(l.t),esc(l.n),(l.a>0?'+':'')+g(l.a),l.pid&&l.t==='Accrual'?act('How','how',l.pid,'line'):'']})),[4]))}</div>`;
@@ -1576,7 +1668,9 @@ ACT.how=function(id){const x=D.payments.find(p=>p.id==id),pr=PR(x.pr),n=net(x),e
 
 
 PG['admin-messages']=()=>chat('admin');
-PG['admin-audit']=()=>card('Audit log',tbl(['When','Who','Action','Reason'],D.audit.map(a=>({c:[a.t.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),esc(a.who),esc(a.what),esc(a.reason)||'—']})),[],'Nothing recorded yet.'));
+PG['admin-audit']=()=>{const L=D.audit,wk=new Date(TODAY+'T00:00:00');wk.setDate(wk.getDate()-7);const ppl=[...new Set(L.map(a=>a.who))];
+  return `${dtiles([dtile('t-lemon','shield','Changes recorded',String(L.length),'Everything is logged'),dtile('','clock','Last 7 days',String(L.filter(a=>a.t>=wk).length),L[0]?'Latest '+dfmt(L[0].t.toISOString().slice(0,10)):'Nothing yet'),dtile('t-sage','users','People',String(ppl.length),'Made changes'),dtile('t-olive','file','With a reason',String(L.filter(a=>a.reason).length),'Explained changes')])}
+  ${card('Audit log',tbl(['When','Who','Action','Reason'],L.map(a=>({c:[`<b>${a.t.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</b><div class="small muted">${a.t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</div>`,who(a.who,'',ppl.indexOf(a.who)),esc(a.what),a.reason?`<span class="rsn">${esc(a.reason)}</span>`:'<span class="muted">—</span>']})),[],'Nothing recorded yet.'))}`};
 PG['admin-settings']=()=>profilePage(true)+teamCard();
 
 /* partner */
@@ -1600,7 +1694,7 @@ PG['partner-dashboard']=()=>{
   const unA=D.ann.filter(a=>!D.read[a.id]).length;return `${susp()}${unA?`<a class="banner" style="display:block" href="#partner-announcements">You have ${unA} new announcement${unA>1?'s':''} from the studio. Read now</a>`:''}${top}<div class="dgrid"><div class="col">${left}</div><div class="mid">${txCard('Activity','Your commission, payouts and corrections',partnerRows(),{flts:['All','Earned','Paid'],href:'partner-commissions',label:'View all activity',none:'No activity yet. Commission shows here once a client you referred pays.'})}</div><div class="col">${right}</div></div>`};
 PG['partner-referrals']=()=>`${susp()}<div class="pha"><span class="grow"></span><button class="btn pink" data-act="referral" type="button">${ic('plus',16)} Submit a client</button></div>${card('My referrals',tbl(['Business','Budget','Status','Submitted'],D.refs.filter(r=>r.p===ME).map(r=>({c:[`<b>${esc(r.biz)}</b>${r.flag?`<div class="note">${esc(r.flag)}</div>`:''}`,r.bud?g(r.bud):'—',stTag(r.st),dfmt(r.d)]})),[1]))}`;
 PG['partner-clients']=()=>card('My clients',tbl(['Client','Projects','Earned'],mineC().map(c=>({href:'partner-client-'+c.id,c:[who(c.name,c.contact,D.clients.indexOf(c)),D.projects.filter(p=>p.c===c.id).length,g(sumBy(D.payments.filter(x=>CL(PR(x.pr).c).id===c.id),com))]})),[1,2]));
-PG['partner-projects']=()=>card('My projects',tbl(['Project','Client','Rate','Status','Earned'],mineP().map(p=>({c:[`<b>${esc(p.name)}</b>`,esc(CL(p.c).name),pct(p.rate),stTag(p.st),g(sumBy(D.payments.filter(x=>x.pr===p.id),com))]})),[2,4]));
+PG['partner-projects']=()=>projPage(0);
 PG['partner-commissions']=()=>`<div class="stack"><div class="cards">${stat('Earned',gs(earned(ME)),'')}${stat('Paid',gs(paid(ME)),'')}${stat('Balance',gs(bal(ME)),'')}</div>${card('My ledger',tbl(['Date','Entry','Detail','Amount',''],ledger().filter(l=>l.p===ME).map(l=>({c:[dfmt(l.d),lTag(l.t),esc(l.n),(l.a>0?'+':'')+g(l.a),l.pid&&l.t==='Accrual'?act('How','how',l.pid,'line'):'']})),[3]))}</div>`;
 PG['partner-payments']=()=>card('Payouts to me',tbl(['Date','Method','Reference','Amount'],D.payouts.filter(x=>x.p===ME).map(x=>({c:[dfmt(x.d),x.m,esc(x.ref),x.void?tag('Voided','pink'):g(x.amt)]})),[3]));
 PG['partner-messages']=()=>chat('partner');
@@ -2018,12 +2112,23 @@ const ghTel=ph=>{let d=String(ph||'').replace(/\D/g,'');if(d.length===10&&d[0]==
 const netOf=a=>a.kind==='bank'?'bank':/mtn/i.test(a.provider)?'mtn':/telecel|vodafone/i.test(a.provider)?'tel':/(^|\W)at(\W|$)|airtel|tigo/i.test(a.provider)?'at':'bank';
 const spaced=n=>{const s=String(n||'').replace(/\s/g,'');return /^0\d{9}$/.test(s)?s.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3'):s.replace(/(.{4})(?=.)/g,'$1 ')};
 const relD=d=>{const s=String(d||'').slice(0,10);if(!s)return'';const n=Math.round((new Date(TODAY+'T00:00:00')-new Date(s+'T00:00:00'))/864e5);return n===0?'Today':n===1?'Yesterday':n>1&&n<7?n+' days ago':dfmt(s)};
+const nmSplit=n=>{const w=String(n||'').trim().split(/\s+/);return w.length>1?esc(w.slice(0,-1).join(' '))+' <em>'+esc(w[w.length-1])+'</em>':'<em>'+esc(w[0]||'')+'</em>'};
+const dban=o=>`<section class="phero dban">${o.av?`<span class="dav">${o.av}</span>`:''}<div class="ph-id"><span class="ph-eye">${o.eye}</span><h2>${o.title}</h2>${o.chips&&o.chips.length?`<div class="ph-chips">${o.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}${o.acts?`<div class="ph-acts">${o.acts}</div>`:''}</div>${o.side?`<div class="ph-r dside">${o.side}</div>`:''}</section>`;
+const dsum=(lab,val,foot)=>`<div class="ds-t"><span>${lab}</span><b>${val}</b>${foot?`<small>${foot}</small>`:''}</div>`;
+const dring=(pc,lab,foot)=>`<div class="pring" style="--p:${Math.min(100,Math.max(0,pc))}"><span><b>${Math.round(pc)}%</b></span></div><div class="ds-t"><span>${lab}</span>${foot?`<small>${foot}</small>`:''}</div>`;
+const dtile=(cls,icon,lab,val,foot)=>`<div class="tile ${cls}"><span class="th"><span class="ti">${ic(icon,17)}</span>${lab}</span><b>${val}</b><span class="tf"><span>${foot||'&nbsp;'}</span></span></div>`;
+const dtiles=a=>`<div class="tiles dtiles">${a.join('')}</div>`;
+const chips=(k,opts,cur)=>`<div class="fchips" role="group">${opts.map(o=>`<button type="button" class="fchip${o[0]===cur?' on':''}" data-act="fchip" data-id="${k}:${o[0]}" aria-pressed="${o[0]===cur}">${o[1]}<b>${o[2]}</b></button>`).join('')}</div>`;
+S.chip=S.chip||{};
+ACT.fchip=function(v){const i=v.indexOf(':');S.chip[v.slice(0,i)]=v.slice(i+1);const y=scrollY;render();scrollTo(0,y)};
 const pEmpty=(i,t,s)=>`<div class="pempty"><span class="pe-ic">${ic(i,18)}</span><div><b>${t}</b><p>${s}</p></div></div>`;
-function pHead(id){const p=P(id),rem=p.st==='Removed',first=esc(pFirst(p.name)),on=!rem&&!!(D.online&&D.online.has(id)),pic=D.avById&&D.avById[id],tel=ghTel(p.phone);
+function pHead(id){const p=P(id),rem=p.st==='Removed',on=!rem&&!!(D.online&&D.online.has(id)),pic=D.avById&&D.avById[id],tel=ghTel(p.phone);
   const since=p.joined?new Date(p.joined).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'';
-  const qa=rem?'':`<div class="ph-qa">${p.email?`<a class="btn sm white" href="mailto:${esc(p.email)}">${ic('mail',15)} Email</a>`:''}${p.phone?`<a class="btn sm white" href="tel:+${tel}">${ic('phone',15)} Call</a><a class="btn sm white qwa" href="https://wa.me/${tel}" target="_blank" rel="noopener">${ic('wa',15)} WhatsApp</a>`:''}</div>`;
-  return `<section class="card phd ${rem?'gone':p.st==='Suspended'?'sus':''}"><div class="ph-cover" aria-hidden="true"></div><div class="ph-row"><span class="ph-av" style="background:${AVC[Math.abs(pIdx(id))%AVC.length]}">${pic?`<img src="${esc(pic)}" alt="">`:inits(p.name)}${on?'<i class="ph-on" title="Online now"></i>':''}</span>
-  <div class="ph-id"><p class="ph-eb">${rem?'Former partner':'Growth Partner'}${since?' · since '+since:''}</p><div class="ph-nm">${esc(p.name)}</div><div class="ph-tags">${stTag(pSt(p))}${on?tag('Online now','mint'):''}</div></div>${qa}</div></section>`}
+  const qa=rem?'':`${p.email?`<a class="btn sm lemon" href="mailto:${esc(p.email)}">${ic('mail',15)} Email</a>`:''}${p.phone?`<a class="btn sm ghost" href="tel:+${tel}">${ic('phone',15)} Call</a><a class="btn sm ghost" href="https://wa.me/${tel}" target="_blank" rel="noopener">${ic('wa',15)} WhatsApp</a>`:''}`;
+  const avh=`${pic?`<img src="${esc(pic)}" alt="">`:`<span>${inits(p.name)}</span>`}${on?'<i class="ph-on" title="Online now"></i>':''}`;
+  return dban({av:avh,eye:(rem?'Former partner':'Growth partner')+(since?' · since '+since:''),title:nmSplit(p.name),
+    chips:[`<i class="sdot s-${esc(pSt(p)).toLowerCase().replace(/\s+/g,'-')}"></i>${esc(pSt(p))}`,...(on?['<i class="sdot s-online"></i>Online now']:[]),...(p.city?[ic('pin',14)+esc(p.city)]:[])],
+    acts:qa,side:dsum('Still owed',g(bal(id)),'Earned '+g(earned(id))+' in total')})}
 function pInvite(id,inv){const first=esc(pFirst(P(id).name));
   return `<div class="pban" role="status"><span class="pb-ic">${ic('mail',20)}</span><div class="pb-tx"><b>${first} hasn't accepted the invitation yet</b><p>Emailed ${sentD(inv.at)}. It may be in Spam, or the link has expired. Send a fresh one on WhatsApp.</p></div><button type="button" class="btn" data-act="relink" data-id="${id}">${ic('wa',16)} Send a new link</button></div>`}
 function pContact(id){const p=P(id),inv=D.invites.some(x=>x.id===id);if(p.st==='Removed')return'';
@@ -2073,12 +2178,14 @@ ACT.reveal=id=>{S.reveal=S.reveal===id?null:id;const y=scrollY;render();scrollTo
 ACT.pfeed=id=>{S.pfeed=S.pfeed===id?null:id;const y=scrollY;render();scrollTo(0,y)};
 const pluralize=(n,w)=>n+' '+w+(n===1?'':'s');
 PG.clientD=(id,adm)=>{const c=CL(id);if(!c||(!adm&&c.p!==ME))return adm?PG['admin-clients']():PG['partner-clients']();
-  const prs=D.projects.filter(x=>x.c===id),pays=D.payments.filter(x=>CL(PR(x.pr).c).id===id).sort((a,b)=>b.d.localeCompare(a.d)),pa=P(c.p);
+  const prs=D.projects.filter(x=>x.c===id),pays=D.payments.filter(x=>CL(PR(x.pr).c).id===id).sort((a,b)=>b.d.localeCompare(a.d)),pa=P(c.p),live=prs.filter(x=>x.st==='In progress').length;
   const top=adm?`<div class="pha">${back('admin-clients','Clients')}<span class="grow"></span>${act('Reassign','reassign',id,'white')}<button class="btn pink" data-act="project" type="button">${ic('plus',16)} New project</button></div>`:`<div class="pha">${back('partner-clients','My clients')}</div>`;
-  return `${top}<div class="stack"><div class="cards">${stat('Paid so far',gs(cPaid(c)),pluralize(pays.length,'payment'))}${stat(adm?'Commission':'You earned',gs(cCom(c)),pluralize(prs.length,'project'))}${adm?stat('Partner',`<span class="bigtxt">${esc(pa.name)}</span>`,stTag(pa.st)):''}</div>
-  ${card('Details',kv([['Contact',esc(c.contact)],...(adm?[['Partner',`<a href="#admin-partner-${pa.id}">${esc(pa.name)}</a>`]]:[])]))}
-  ${card('Projects',tbl(['Project','Budget','Rate','Status'],prs.map(x=>({href:adm?'admin-project-'+x.id:null,c:[`<b>${esc(x.name)}</b>`,g(x.budget),pct(x.rate),stTag(x.st)]})).map(r=>{if(!r.href)delete r.href;return r}),[1,2]))}
-  ${card('Payments',payRows(pays))}</div>`};
+  const ban=dban({av:`<span>${inits(c.name)}</span>`,eye:'Client'+(adm?' · brought in by '+esc(pa.name):''),title:nmSplit(c.name),
+    chips:[...(c.contact?[ic('user',14)+esc(c.contact)]:[]),ic('layers',14)+pluralize(prs.length,'project'),...(pays[0]?[ic('clock',14)+'Last paid '+dfmt(pays[0].d)]:[])],
+    side:dsum('Paid so far',g(cPaid(c)),pluralize(pays.length,'payment'))});
+  const prc=prs.length?`<div class="dlist">${prs.map(x=>{const got=sumBy(D.payments.filter(y=>y.pr===x.id),net),pc=x.budget?Math.min(100,Math.round(got/x.budget*100)):0;return `<${adm?`a href="#admin-project-${x.id}"`:'div'} class="drow"><span class="dri">${ic('layers',17)}</span><span class="drm"><b>${esc(x.name)}</b><small>${g(x.budget)} budget · ${pct(x.rate)} commission</small><span class="dbar"><i style="width:${pc}%"></i></span></span><span class="drs">${stTag(x.st)}<small>${pc}% paid</small></span></${adm?'a':'div'}>`}).join('')}</div>`:'<div class="empty">No projects yet.</div>';
+  return `${top}${ban}${dtiles([dtile('t-lemon','card','Paid so far',gs(cPaid(c)),pluralize(pays.length,'payment')),dtile('','pct',adm?'Commission':'You earned',gs(cCom(c)),adm?'To '+esc(pFirst(pa.name)):'From this client'),dtile('t-sage','layers','Projects',String(prs.length),live?live+' in progress':'None in progress'),dtile('t-olive','user',adm?'Partner':'Contact',`<span class="tt">${esc(adm?pa.name:(c.contact||'—'))}</span>`,adm?esc(pSt(pa)):'Client contact')])}
+  <div class="dgrid2">${card('Projects',prc)}${card('Payments',payRows(pays))}</div>`};
 const pdash=PG['partner-dashboard'];
 PG['partner-dashboard']=()=>{if(!(mineC().length===0&&earned(ME)===0&&D.payments.filter(x=>own(x)===ME).length===0))return pdash();
   const me=P(ME),first=me.name.split(' ')[0],s1=!!(me.phone&&me.city),s2=D.refs.some(r=>r.p===ME),s3=false;
@@ -2120,7 +2227,10 @@ PG['partner-statement']=()=>{const me=P(ME),f=FS_('st'),L=pick('st',ledger().fil
 /* ---- notifications page ---- */
 ACT.noteall=function(){markNotesRead();toast('All marked as read');render()};
 ACT.noteopen=function(i){const n=notesFor(role())[+i];if(n){n.n=false;sb.from('notifications').update({read_at:nowIso()}).eq('id',n.id).then(()=>{});location.hash=n.h}};
-const notesPage=()=>{const L=notesFor(role()),un=L.filter(n=>n.n).length;return `<div class="pha"><span class="muted">${un?un+' unread':'You are all caught up'}</span><span class="grow"></span>${un?`<button class="btn white" type="button" data-act="noteall">Mark all as read</button>`:''}</div>${card('Notifications',L.length?`<div class="notes">${L.map((n,i)=>`<button type="button" class="nrow ${n.n?'new':''}" data-act="noteopen" data-id="${i}"><span class="dot" aria-hidden="true"></span><span class="nt">${esc(n.t)}</span><span class="go">${ic('arrowr',14)}</span></button>`).join('')}</div>`:'<div class="empty">Nothing yet. Updates from the studio will show up here.</div>')}`};
+const noteIc=t=>/payout|paid/i.test(t)?'wallet':/payment|commission|earn/i.test(t)?'pct':/referr/i.test(t)?'send':/message|replied/i.test(t)?'chat':/announce/i.test(t)?'megaphone':/payout detail|account/i.test(t)?'card':'bell';
+const notesPage=()=>{const L=notesFor(role()),un=L.filter(n=>n.n).length,home=role()==='admin'?'admin-dashboard':'partner-dashboard';
+  if(!L.length)return `<section class="nempty"><span class="ne-ic">${ic('bell',34,1.6)}</span><h2>You're all <em>caught up</em></h2><p>Nothing new yet. When the studio records a payment, pays you out or replies to a message, it shows up here and in the bell at the top.</p><div class="ne-acts"><a class="btn" href="#${home}">${ic('home',16)} Back to dashboard</a><a class="btn line" href="#${role()}-messages">${ic('chat',16)} Messages</a></div></section>`;
+  return `<div class="pha">${chips('nt',[['all','All',L.length],['new','Unread',un]],S.chip.nt||'all')}<span class="grow"></span>${un?`<button class="btn white" type="button" data-act="noteall">${ic('ok',15,2.4)} Mark all as read</button>`:''}</div>${card('Notifications',`<div class="notes">${L.map((n,i)=>(S.chip.nt==='new'&&!n.n)?'':`<button type="button" class="nrow ${n.n?'new':''}" data-act="noteopen" data-id="${i}"><span class="nic">${ic(noteIc(n.t),17)}</span><span class="nt">${esc(n.t)}</span>${n.n?'<span class="nnew">New</span>':''}<span class="go">${ic('arrowr',14)}</span></button>`).join('')||'<div class="empty">No unread notifications.</div>'}</div>`)}`};
 PG['admin-notifications']=notesPage;PG['partner-notifications']=notesPage;
 function render_(){
   CUR_Q=null;if(!BOOTED)return;route=location.hash.slice(1);document.body.classList.toggle('not-owner',!!MEP&&MEP.role==='accounts');
@@ -2145,7 +2255,7 @@ function render_(){
   const nn=notesFor(r),un=nn.filter(n=>n.n).length;
   $('#head').innerHTML=`<button class="ibtn menu" type="button" id="menubtn" aria-label="Open menu">${ic('menu',18)}</button><div class="gsearch"><label>${ic('search',17)}<input id="gs" type="text" placeholder="${innerWidth<560?'Search…':'Search anything…'}" autocomplete="off" aria-label="Search"><kbd>/</kbd></label><div class="sres" id="sres" role="listbox"></div></div><span class="grow"></span><div class="rel"><button class="ibtn" type="button" id="bell" aria-label="Notifications">${ic('bell',18)}${un?'<i class="rd"></i>':''}</button><div class="pop" id="pop"><h3>Notifications</h3>${nn.slice(0,6).map(n=>`<a href="#${n.h}" class="${n.n?'new':''}">${esc(n.t)}</a>`).join('')||'<div class="empty">All caught up.</div>'}<a class="pall" href="#${r}-notifications">View all notifications</a></div></div><a class="ibtn" href="#${r}-messages" aria-label="Messages">${ic('mail',18)}${um?'<i class="rd"></i>':''}</a>`;
   $('#head').insertAdjacentHTML('beforeend',`<a class="tav" href="#${r==='admin'?'admin-settings':'partner-profile'}" aria-label="${r==='admin'?'Settings':'My profile'}" title="${esc(r==='admin'?(MEP.full_name||'Settings'):me.name)}">${meAv()?`<img src="${esc(meAv())}" alt="">`:inits(r==='admin'?(MEP.full_name||'TS'):me.name)}</a>`);
-  $('#view').innerHTML=(S.viewAs?`<div class="banner" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span>You are viewing the portal as <b>${esc(P(ME).name)}</b>. Read-only.</span><span class="grow"></span><button type="button" class="btn sm" data-act="exitview">Back to admin</button></div>`:'')+(key==='dashboard'?'<h1 class="sr">Dashboard</h1>':route.startsWith('admin-partner-')?`<h1 class="sr">${esc(title)}</h1>`:`<h1 class="ptitle">${(PG[route]&&!/^(admin|partner)-(project|partner|client)-/.test(route)&&headHtml(r,key))||esc(title)}</h1>`)+html;
+  $('#view').innerHTML=(S.viewAs?`<div class="banner" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span>You are viewing the portal as <b>${esc(P(ME).name)}</b>. Read-only.</span><span class="grow"></span><button type="button" class="btn sm" data-act="exitview">Back to admin</button></div>`:'')+(key==='dashboard'?'<h1 class="sr">Dashboard</h1>':/^(admin-partner|admin-project|admin-client|partner-client)-/.test(route)?`<h1 class="sr">${esc(title)}</h1>`:`<h1 class="ptitle">${(PG[route]&&!/^(admin|partner)-(project|partner|client)-/.test(route)&&headHtml(r,key))||esc(title)}</h1>`)+html;
   closeRail();drawPins();renderFb();
   const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;if(!S.viewAs&&/^(admin|partner)-messages$/.test(route))hubMarkRead();const cm=$('#cmsgs');if(cm)cm.scrollTop=cm.scrollHeight;
 }
