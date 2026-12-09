@@ -1,0 +1,24 @@
+name: Update the hostinger branch
+# Hostinger's Git deployment publishes a whole branch, so this keeps a
+# "hostinger" branch that holds only the contents of site/ at its root.
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/hostinger-branch.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hostinger-branch
+  cancel-in-progress: true
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push site/ to the hostinger branch
+        run: |
+          git subtree split --prefix site -b hostinger-tmp
+          git push --force origin hostinger-tmp:hostinger
