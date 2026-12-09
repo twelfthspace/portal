@@ -1106,6 +1106,23 @@ a.drow:hover{background:#eae8f7}
 @media (max-width:560px){.dtiles .tile b{font-size:clamp(22px,6.6vw,30px);overflow:visible;text-overflow:clip}.dtiles .tile b .tt{font-size:20px}}
 .dban>.dav{order:1}.dban>.ph-id{order:2}.dban>.dside{order:3}
 @media (max-width:720px){.statement>.kv b{font-size:18px;white-space:nowrap}.statement>.kv>div{padding:14px}}
+
+/* phone sign-in / sign-up: give it room to breathe */
+@media (max-width:900px){
+  .aw{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+  .al{margin:10px 10px 0;border-radius:24px;padding:26px 22px 22px;min-height:min(56svh,500px);gap:40px}
+  .al-b{gap:26px}.al-t{gap:14px}
+  .al-t p{font-size:15px;line-height:1.55}
+  .steps{gap:10px}.steps li{min-height:112px;padding:14px;font-size:13px;gap:12px;border-radius:18px}
+  .ar{flex:1;padding:48px 24px 56px;place-items:start center}
+  .ar h1{font-size:30px;margin-bottom:10px}
+  .ar .acard>.muted{font-size:14.5px;line-height:1.55;margin-bottom:18px}
+  .ar .fld{margin-top:20px;gap:8px}.ar .fld label{font-size:13.5px}
+  .ar .fld input,.ar .fld select,.ar .fld textarea{min-height:52px;border-radius:16px;font-size:16px;padding:13px 16px}
+  .ar .btn.wide{height:54px;margin-top:30px;font-size:15px}
+  .ar .alinks{margin-top:22px}
+}
+@media (max-width:720px){.al-t h2{font-size:42px;line-height:1.02}}
 </style>
 </head>
 <body>
