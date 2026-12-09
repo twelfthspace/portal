@@ -3,7 +3,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#24282C">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400;1,400&family=Inter+Tight:wght@400;500;600;700&display=swap">
 <style>
 /* Layout recreated from the Payflow dashboard reference: dark docked sidebar with a nav card, off-white rounded canvas, white cards with hairline borders, dark gradient balance card, dot status pills, sand and grey bar charts. No shadows. One colour scheme, all colours are tokens below so the brand palette can be swapped in later. */
 :root{
@@ -12,7 +12,7 @@
   --sand:#FAFF7E;--sand-2:#FEFFDA;--grey-1:#C2CBAF;--grey-2:#D2E3C0;
   --ok:#4f8a3a;--warn:#e29a1d;--bad:#d9503f;--info:#4a74d4;
   --up-bg:#e5f5d9;--up:#3c7a1d;--dn-bg:#fde7e4;--dn:#c0392b;
-  --f:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f:'Inter Tight','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Libre Caslon Condensed','Libre Caslon Text',Georgia,serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -827,6 +827,21 @@ body.not-owner [data-act="invite"],body.not-owner [data-act="revoke"],body.not-o
 .tabs .on .tcnt{background:rgba(255,255,255,.2)}
 .pop .pall{display:block;text-align:center;font-weight:600;border-top:1px solid var(--grey-2);margin-top:6px;padding:12px 8px;min-height:44px}
 
+
+/* ---------- Twelfthspace type system (shared with Lead Engine) ----------
+   Libre Caslon Condensed for titles and money, Inter Tight for the interface. */
+.ptitle,.al-t h2,.acard h1,.apanel .acard h1,.frhero h2{font-family:var(--serif);font-weight:400;letter-spacing:-.005em}
+.ptitle{font-size:clamp(32px,3vw,40px);line-height:1.02}
+.al-t h2{font-size:clamp(44px,4vw,60px);line-height:.98}
+.acard h1,.apanel .acard h1{font-size:clamp(34px,3.6vw,44px);line-height:1}
+.frhero h2{font-size:30px}
+.amt,.cn b,.big{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;font-variant-numeric:proportional-nums lining-nums}
+.amt .cur,.big small{font-family:var(--f);letter-spacing:0}
+.amt{font-size:clamp(34px,8vw,44px)}
+.cn b{font-size:34px;line-height:1}
+.big{font-size:clamp(28px,3vw,36px)}
+.big .bigtxt{font-family:var(--f)}
+@media (max-width:720px){.ptitle{font-size:30px}.al-t h2{font-size:40px}}
 </style>
 </head>
 <body>
