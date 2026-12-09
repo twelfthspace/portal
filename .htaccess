@@ -5,3 +5,14 @@ Options -Indexes
 <FilesMatch "\.html$">
   Header set Cache-Control "no-cache"
 </FilesMatch>
+# Always use HTTPS.
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Browser protections: HTTPS only, no framing by other sites, no content-type
+# guessing, no full address sent to other sites, no camera, microphone or location.
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Frame-Options "DENY"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
