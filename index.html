@@ -942,34 +942,85 @@ th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 @media (max-width:560px){.cards>.stat{min-height:120px;padding:18px;border-radius:22px}.cards>.stat .big{font-size:32px}}
 @media print{.cards>.stat{background:#fff!important;color:#000!important;min-height:0}}
 
-/* ---- Sign-in and sign-up in the lead generator look: cream page, olive story panel with lemon arc ---- */
-.authmode #auth{background:var(--canvas)}
-body.authmode,html:has(body.authmode){background:var(--canvas)}
-.aw{color:var(--ink)}
-.al{margin:12px;border-radius:28px;background:#3d4630;color:#fdfde6;isolation:isolate}
-.al::after{content:"";position:absolute;z-index:-1;right:-170px;bottom:-230px;width:520px;height:520px;border-radius:50%;border:34px solid #f8fc72;opacity:.95}
-.al::before{content:"";position:absolute;z-index:-1;left:-120px;top:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(208,226,192,.22),transparent 70%)}
-.al .alogo{background:rgba(253,253,230,.1)}
-.al-t p{color:rgba(253,253,230,.75)}
-.steps li{background:#4e573f;color:#fdfde6;border-radius:22px}
-.steps li span{background:rgba(253,253,230,.16)}
-.steps li.on{background:#f8fc72;color:#3d4630}.steps li.on span{background:#3d4630;color:#f8fc72}
-.ar h1{color:var(--ink);font-size:clamp(32px,3.2vw,44px)}
-.ar .acard>.muted{color:var(--muted)}
-.ar .fld label{color:var(--ink)}
-.ar .fld input,.ar .fld select,.ar .fld textarea{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:14px;min-height:48px}
-.ar .fld input::placeholder,.ar .fld textarea::placeholder{color:#9aa08f}
-.ar .fld input:focus,.ar .fld textarea:focus{background:#fff;border-color:var(--ink);box-shadow:0 0 0 4px rgba(248,252,114,.55)}
-.ar .hint{color:var(--muted)}
-.ar .pw button{color:var(--ink)}
-.ar .chk{color:var(--muted)}
-.ar .err{color:var(--bad)}
-.ar .btn.wide{background:#3d4630;color:#fdfde6;border-color:#3d4630;height:52px;border-radius:999px}
-.ar .btn.wide:hover{background:#4d583c}
-.ar .alinks,.ar .alinks a{color:var(--muted)}.ar .alinks a{color:var(--ink)}
-.ar .apre{border-top-color:var(--line);color:var(--muted)}
-body.authmode .fab{background:var(--dark-2);color:#fff;border-left-color:var(--sand)}
-@media (max-width:900px){.al{margin:10px 10px 0}.al::after{width:220px;height:220px;right:-110px;top:-110px;bottom:auto;border-width:20px}}
+
+/* ---- Profile page: olive hero, colour tiles, two-column cards ---- */
+.phero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:34px 38px;border-radius:32px;background:#3d4630;color:#fdfde6;margin-bottom:18px}
+.phero::before{content:"";position:absolute;z-index:-1;left:-80px;bottom:-160px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(208,226,192,.25),transparent 70%)}
+.ph-l{display:flex;align-items:center;gap:26px;min-width:0}
+.phero .pav{position:relative;flex:none;width:132px;height:132px;border-radius:50%;padding:5px;background:#f8fc72;cursor:pointer;display:block;margin:0;border:0;box-shadow:none}
+.phero .pav>img,.phero .pav>span:first-child{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#d0e2c0;color:#3d4630;font-size:40px;font-weight:600;border:4px solid #3d4630}
+.phero .pcam{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fdfde6;color:#3d4630;border:3px solid #3d4630}
+.ph-id{min-width:0}
+.ph-eye{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#f8fc72}
+.ph-id h2{margin:8px 0 12px;font-size:clamp(32px,3.6vw,50px);line-height:1.02;font-weight:600;letter-spacing:-.02em;color:#fdfde6;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ph-id h2 em{font-family:'Libre Caslon Text',Georgia,serif;font-style:italic;font-weight:400}
+.ph-id .pver{color:#f8fc72;width:28px;height:28px}.ph-id .pver path+path{stroke:#3d4630}
+.ph-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ph-chips>span{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:6px 14px;border-radius:999px;background:rgba(253,253,230,.1);font-size:13px;line-height:1.2;color:#fdfde6;max-width:100%;overflow-wrap:anywhere}.ph-chips>span .ic{flex:none}
+.ph-chips a{color:inherit}
+.ph-acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn.lemon{background:#f8fc72;color:#3d4630;border-color:#f8fc72;border-radius:999px}
+.btn.lemon:hover{background:#fbfd9c}
+.phero .btn.ghost{background:transparent;color:#fdfde6;border:1px solid rgba(253,253,230,.35);border-radius:999px}
+.ph-r{position:relative;flex:none;display:flex;align-items:center;gap:22px;padding:22px 26px;border-radius:26px;background:rgba(253,253,230,.1);backdrop-filter:blur(6px)}
+.pring{--p:0;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f8fc72 calc(var(--p)*1%),rgba(253,253,230,.16) 0)}
+.pring>span{width:86px;height:86px;border-radius:50%;background:#3d4630;display:grid;place-content:center;text-align:center}
+.pring b{font-family:'Libre Caslon Text',Georgia,serif;font-size:28px;font-weight:400;line-height:1}.pring small{font-size:11px;opacity:.7}
+.pchk{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px}
+.pchk li{display:flex;align-items:center;gap:9px;opacity:.6}.pchk li.ok{opacity:1}
+.pchk i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed rgba(253,253,230,.5)}
+.pchk li.ok i{background:#f8fc72;color:#3d4630;border:0}
+.ph-team{flex-direction:column;align-items:flex-start;gap:6px}.ph-team b{font-family:'Libre Caslon Text',Georgia,serif;font-size:56px;font-weight:400;line-height:1}.ph-team span{font-size:13px;opacity:.75;max-width:160px}.ph-team .btn{margin-top:8px}
+.ptiles{margin-bottom:18px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+.pcolm{display:grid;gap:18px;min-width:0}
+.pform-card{padding:0!important;overflow:hidden}
+.psec{padding:26px 28px;border-bottom:1px solid var(--line)}
+.psh{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.psh h3{margin:0;font-size:19px;font-weight:600}.psh p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
+.psi{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f8fc72;color:#3d4630}
+.psec:nth-of-type(2) .psi{background:#d0e2c0}.psec:nth-of-type(3) .psi{background:#3d4630;color:#f8fc72}
+.pform-card .pfoot{padding:18px 28px;background:transparent;border:0}
+.pwal h2{margin:22px 0 4px;font-size:22px;font-weight:600}.pwal h2 em{font-family:'Libre Caslon Text',Georgia,serif;font-style:italic;font-weight:400}.pwal>p{margin:0 0 16px;font-size:13.5px}
+.pw-card{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;padding:22px 24px;min-height:178px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#f8fc72 0%,#e9f08a 45%,#d0e2c0 100%);color:#3d4630}
+.pw-card.empty{background:#f5f4ec;border:1.5px dashed var(--line)}
+.pw-top{display:flex;justify-content:space-between;align-items:center}.pw-top span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#3d4630;color:#f8fc72}.pw-top small{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.pw-no{font-family:'Libre Caslon Text',Georgia,serif;font-size:clamp(22px,2.1vw,28px);letter-spacing:.04em;margin:18px 0 10px;font-variant-numeric:tabular-nums}
+.pw-bot{display:flex;justify-content:space-between;gap:10px;font-size:13px}.pw-bot b{font-weight:600}
+.psafe{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;align-items:start}
+.psafe .psi{background:#d0e2c0}.psafe h3{margin:0;font-size:17px;font-weight:600}.psafe p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
+.psafe .btn{grid-column:1/-1;margin-top:12px;justify-content:center}
+@media (max-width:1199px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.phero{flex-direction:column;align-items:stretch}.ph-r{align-self:flex-start}}
+@media (max-width:720px){.phero{padding:26px 20px;border-radius:26px}.ph-l{flex-direction:column;align-items:flex-start;gap:16px}.phero .pav{width:104px;height:104px}.ph-r{align-self:stretch;padding:18px;gap:16px}.pring{width:92px;height:92px}.pring>span{width:70px;height:70px}.pring b{font-size:22px}.psec{padding:22px 20px}.pform-card .pfoot{padding:16px 20px}}
+@media (max-width:560px){.ptiles .tile b{font-size:clamp(22px,6.6vw,30px);white-space:nowrap;overflow:visible;text-overflow:clip}}
+
+/* Profile banner on phones: centred header, slim progress summary */
+.ph-sum{display:none}
+@media (max-width:720px){
+ .phero{padding:24px 18px 18px;gap:18px;text-align:center}
+ .ph-l{flex-direction:column;align-items:center;gap:14px;width:100%}
+ .phero .pav{width:96px;height:96px;padding:4px}
+ .phero .pav>img,.phero .pav>span:first-child{font-size:30px;border-width:3px}
+ .phero .pcam{width:30px;height:30px;right:0;bottom:0}
+ .ph-id{display:flex;flex-direction:column;align-items:center;width:100%}
+ .ph-eye{font-size:11px}
+ .ph-id h2{justify-content:center;font-size:30px;margin:6px 0 10px;gap:8px}
+ .ph-id .pver{width:22px;height:22px}
+ .ph-chips{justify-content:center;gap:6px}
+ .ph-chips>span{min-height:30px;padding:5px 12px;font-size:12.5px}
+ .ph-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:14px}
+ .ph-acts>*:only-child{grid-column:1/-1}
+ .ph-acts .btn{height:42px;width:100%;justify-content:center}
+ .ph-r{align-self:stretch;flex-direction:row;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;text-align:left}
+ .pring{width:58px;height:58px;flex:none}.pring>span{width:44px;height:44px}.pring b{font-size:15px}.pring small{display:none}
+ .pchk{display:none}
+ .ph-sum{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+ .ph-sum b{font-size:14.5px;font-weight:600}.ph-sum small{font-size:12.5px;opacity:.75;line-height:1.35}
+ .ph-bar{display:block;height:6px;border-radius:99px;background:rgba(253,253,230,.16);margin-top:6px;overflow:hidden}.ph-bar i{display:block;height:100%;border-radius:inherit;background:#f8fc72}
+ .ph-team{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:12px}.ph-team b{font-size:40px;flex:none}.ph-team span{flex:1;min-width:0;max-width:none}.ph-team .btn{margin:0;flex:none}
+}
+.pgrid+*{margin-top:18px}
 </style>
 </head>
 <body>
@@ -1020,7 +1071,7 @@ async function setCur(c){DC=CURS.some(x=>x[0]===c)?c:'GHS';try{localStorage.setI
 const curPick=()=>`<label class="curp" title="Show amounts in another currency"><i class="flag f-${curCode()}"></i><select data-cur aria-label="Show amounts in">${CURS.map(c=>`<option value="${c[0]}" ${c[0]===curCode()?'selected':''}>${c[0]}</option>`).join('')}</select></label>`;
 const curNote=()=>curCode()==='GHS'?'':` · shown in ${curCode()} at today's rate, paid in GHS`;
 
-const I={smile:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01",clip:"M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5",mic:"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3",file:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6",dl:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3",reply:"M9 17l-5-5 5-5M4 12h11a5 5 0 0 1 5 5v2",trash:"M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6",lock:"M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4",at:"M16 12a4 4 0 1 0-1.2 2.8M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8",megaphone:"M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14",logout:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",mail:"M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3 7l9 6 9-6",gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",refresh:"M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5",filter:"M3 5h18l-7 8v6l-4 2v-8z",dots:"M5 12h.01M12 12h.01M19 12h.01",pencil:"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",grid:"M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z",swap:"M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3",upright:"M7 17L17 7M8 7h9v9",downleft:"M17 7L7 17M16 17H7V8",pluscircle:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8v8M8 12h8",home:"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",users:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",send:"M22 2L11 13M22 2l-7 20-4-9-9-4z",brief:"M3 7h18v13H3zM8 7V4h8v3",layers:"M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5",card:"M2 5h20v14H2zM2 10h20",pct:"M19 5L5 19M7 6.5a1.5 1.5 0 1 0 0 .01M17 17.5a1.5 1.5 0 1 0 0 .01",wallet:"M3 7h16a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2zM3 7V5a2 2 0 0 1 2-2h12v4M16 14h2",chart:"M3 3v18h18M7 15v3M12 9v9M17 5v13",chat:"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",shield:"M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z",sliders:"M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4",user:"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8",bell:"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0",plus:"M12 5v14M5 12h14",arrowr:"M9 6l6 6-6 6",clock:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",search:"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5",menu:"M4 6h16M4 12h16M4 18h16",back:"M15 6l-6 6 6 6",x:"M6 6l12 12M18 6L6 18"};
+const I={ok:"M5 12.5l4.5 4.5L19 7",smile:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01",clip:"M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5",mic:"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3",file:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6",dl:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3",reply:"M9 17l-5-5 5-5M4 12h11a5 5 0 0 1 5 5v2",trash:"M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6",lock:"M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4",at:"M16 12a4 4 0 1 0-1.2 2.8M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8",megaphone:"M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14",logout:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",mail:"M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3 7l9 6 9-6",gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",refresh:"M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5",filter:"M3 5h18l-7 8v6l-4 2v-8z",dots:"M5 12h.01M12 12h.01M19 12h.01",pencil:"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",grid:"M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z",swap:"M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3",upright:"M7 17L17 7M8 7h9v9",downleft:"M17 7L7 17M16 17H7V8",pluscircle:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8v8M8 12h8",home:"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",users:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",send:"M22 2L11 13M22 2l-7 20-4-9-9-4z",brief:"M3 7h18v13H3zM8 7V4h8v3",layers:"M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5",card:"M2 5h20v14H2zM2 10h20",pct:"M19 5L5 19M7 6.5a1.5 1.5 0 1 0 0 .01M17 17.5a1.5 1.5 0 1 0 0 .01",wallet:"M3 7h16a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2zM3 7V5a2 2 0 0 1 2-2h12v4M16 14h2",chart:"M3 3v18h18M7 15v3M12 9v9M17 5v13",chat:"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",shield:"M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z",sliders:"M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4",user:"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8",bell:"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0",plus:"M12 5v14M5 12h14",arrowr:"M9 6l6 6-6 6",clock:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",search:"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5",menu:"M4 6h16M4 12h16M4 18h16",back:"M15 6l-6 6 6 6",x:"M6 6l12 12M18 6L6 18"};
 Object.assign(I,{copy:"M9 9h11v11H9zM5 15H4V4h11v1",phone:"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z",pin:"M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5",check:"M5 12.5l4.5 4.5L19 7.5",eye:"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6",eyeoff:"M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2",wa:"M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5zM9 9.5c0 3 2.5 5.5 5.5 5.5"});
 const ic=(n,s=20,w=1.8)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[n]}"/></svg>`;
 const AVC=['#d0e2c0','#C2CBAF','#f8fc72','#ebece0','#fdfde6','#d0e2c0'];
@@ -1897,24 +1948,40 @@ function profilePage(adm){
   const desk=!hasN?'<small class="muted">This browser does not support desktop alerts.</small>':perm==='granted'?'<small class="muted">Desktop alerts are on for this browser.</small>':perm==='denied'?'<small class="muted">Desktop alerts are blocked in this browser. Allow them in the browser\'s site settings.</small>':`<button type="button" class="btn sm line" data-act="deskalerts">Allow desktop alerts</button>`;
   const lock=ic('shield',15);
   const ro=(lab,val)=>`<div class="fld"><label>${lab}</label><div class="rov">${lock}<span>${val}</span></div></div>`;
-  return `<section class="pcard">
-  <div class="pcover"></div>
-  <div class="phead"><label class="pav" for="photo-in" title="Change photo">${u?`<img src="${esc(u)}" alt="Profile photo">`:`<span>${inits(name||email)}</span>`}<span class="pcam">${ic('pencil',14)}</span></label><input type="file" id="photo-in" class="vh" accept="image/jpeg,image/png,image/webp"><div class="pacts">${u?act('Remove photo','photodel','','line'):''}<label class="btn sm white" for="photo-in">${u?'Change photo':'Upload photo'}</label></div></div>
-  <div class="pid"><h2>${esc(name||email)}${active?VERIFIED:''}</h2><p>${fmtEmail(email)}</p></div>
-  <div class="pstats">${stats.map(s=>`<div><span>${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div>
-  <form id="pform" novalidate>
-   <div class="prow"><div class="pl"><h3>${adm?'Your details':'Public profile'}</h3><p>${adm?'Shown to partners in messages and the community.':'How the studio and other partners see you.'}</p></div>
+  const parts=String(name||email.split('@')[0]).trim().split(/\s+/),nm1=parts.length>1?esc(parts.slice(0,-1).join(' '))+' ':'',nm2=esc(parts[parts.length-1]);
+  const mp=P(ME)||{},chk=adm?[]:[['Your name',!!name,''],['Phone number',!!phone,'fullname'],['City or town',!!city,'city'],['Payout details',!!D.pay[ME],'pay'],['First client submitted',D.refs.some(x=>x.p===ME),'ref']];
+  const done=chk.filter(c=>c[1]).length,pc=adm?100:Math.round(done/chk.length*100);
+  const chips=[[ic('mail',14),fmtEmail(email)],city?[ic('home',14),esc(city)]:null,joined?[ic('clock',14),(adm?'Since ':'Partner since ')+jd]:null].filter(Boolean);
+  const hero=`<section class="phero">
+   <div class="ph-l">
+    <label class="pav" for="photo-in" title="Change photo">${u?`<img src="${esc(u)}" alt="Profile photo">`:`<span>${inits(name||email)}</span>`}<span class="pcam">${ic('pencil',14)}</span></label><input type="file" id="photo-in" class="vh" accept="image/jpeg,image/png,image/webp">
+    <div class="ph-id"><span class="ph-eye">${adm?(MEP.role==='accounts'?'Accounts':'Studio owner'):'Growth partner'}${active?' · Active':''}</span>
+     <h2>${nm1}<em>${nm2}</em>${active?VERIFIED:''}</h2>
+     <div class="ph-chips">${chips.map(c=>`<span>${c[0]}${c[1]}</span>`).join('')}</div>
+     <div class="ph-acts"><label class="btn sm lemon" for="photo-in">${ic('pencil',14)} ${u?'Change photo':'Upload photo'}</label>${u?act('Remove photo','photodel','','ghost'):''}</div></div>
+   </div>
+   ${adm?`<div class="ph-r ph-team"><b>${D.partners.filter(x=>x.st==='Active').length}</b><span>active partners in your team</span><a class="btn sm lemon" href="#admin-partners">${ic('users',14)} See partners</a></div>`
+   :`<div class="ph-r"><div class="pring" style="--p:${pc}"><span><b>${pc}%</b><small>complete</small></span></div>
+     <ul class="pchk">${chk.map(c=>`<li class="${c[1]?'ok':''}"><i>${c[1]?ic('ok',12,2.6):''}</i>${c[0]}</li>`).join('')}</ul>
+     <div class="ph-sum"><b>${pc===100?'Profile complete':'Profile '+pc+'% complete'}</b><small>${pc===100?'You are ready to be paid.':'Still to add: '+chk.filter(c=>!c[1]).map(c=>c[0].toLowerCase()).join(', ')+'.'}</small><span class="ph-bar"><i style="width:${pc}%"></i></span></div></div>`}
+  </section>`;
+  const tiles=adm?`<div class="tiles ptiles">${tile('t-lemon','users','Active partners',String(D.partners.filter(x=>x.st==='Active').length),'In your team','','admin-partners')}${tile('','wallet','Paid out',g(sumBy(D.payouts.filter(x=>!x.void),x=>x.amt)),'To all partners','','admin-payouts')}${tile('t-sage','clock','Hold period',D.hold+' days','Before payout','','admin-settings')}${tile('t-olive','shield','Your role',MEP.role==='accounts'?'Accounts':'Owner','Full access','','admin-settings')}</div>`
+   :`<div class="tiles ptiles">${tile('t-lemon','pct','Total earned',g(earned(ME)),'All time','','partner-commissions')}${tile('','wallet','Balance',g(bal(ME)),'Waiting to be paid','','partner-payments')}${tile('t-sage','brief','My clients',String(mineC().length),first?'First paid '+dfmt(first):'No payments yet','','partner-clients')}${tile('t-olive','send','Referrals',String(D.refs.filter(x=>x.p===ME).length),'Submitted','','partner-referrals')}</div>`;
+  const a=D.pay[ME];
+  const wallet=adm?'':`<section class="card pwal"><div class="pw-card ${a?'':'empty'}"><div class="pw-top"><span>${ic('wallet',18)}</span><small>${a?esc(KINDS[a.kind]):'No payout method yet'}</small></div><div class="pw-no">${a?esc(spaced(a.account_number)):'•••• •••• ••••'}</div><div class="pw-bot"><span>${a?esc(a.account_name):'Add your details below'}</span><b>${a?esc(a.provider):''}</b></div></div><h2>How you get <em>paid</em></h2><p class="muted">Mobile Money or a bank account. Only you and the studio can see the full number.</p>${payoutInner().replace(/^<div class="paybox">[\s\S]*?<\/div><\/div>/,'')}</section>`;
+  return `${hero}${tiles}<div class="pgrid"><div class="pcolm">
+  <section class="card pform-card"><form id="pform" novalidate>
+   <div class="psec"><div class="psh"><span class="psi">${ic('user',18)}</span><div><h3>${adm?'Your details':'Public profile'}</h3><p>${adm?'Shown to partners in messages and the community.':'How the studio and other partners see you.'}</p></div></div>
     <div class="pf">${field('Full name','fullname',{val:name,ac:'name'})}${two(field('Phone number','phone',{val:phone,type:'tel',ac:'tel',inputmode:'tel',ph:'024 123 4567'}),field('City or town','city',{val:city,ac:'address-level2',ph:'Accra'}))}<div class="hint">Your email can only be changed by the studio.</div></div></div>
-   <div class="prow"><div class="pl"><h3>Notifications</h3><p>How you hear about payments, payouts, referrals and messages.</p></div>
+   <div class="psec"><div class="psh"><span class="psi">${ic('bell',18)}</span><div><h3>Notifications</h3><p>How you hear about payments, payouts, referrals and messages.</p></div></div>
     <div class="pf">${sw('notify_email',ne,'Email me','Each notification is also sent to '+fmtEmail(email)+'.')}${sw('notify_alerts',na,'Pop-up alerts','Show new notifications straight away while the portal is open.')}<div class="deskrow">${desk}</div></div></div>
-   ${adm?`<div class="prow"><div class="pl"><h3>Commission rules</h3><p>How long new commission waits after a client payment before it can be paid out.</p></div>
+   ${adm?`<div class="psec"><div class="psh"><span class="psi">${ic('clock',18)}</span><div><h3>Commission rules</h3><p>How long new commission waits after a client payment before it can be paid out.</p></div></div>
     <div class="pf">${isOwner()?field('Hold before a commission can be paid out','hold',{opts:[0,3,5,7,10].map(n=>[String(n),n+' business days']),val:String(D.hold)})+'<div class="hint">Applies straight away to commission that is still on hold.</div>':ro('Hold before a commission can be paid out',D.hold+' business days')+'<div class="hint">Only the owner can change this.</div>'}</div></div>
-   <div class="prow"><div class="pl"><h3>Access</h3><p>Who can get into the portal.</p></div>
+   <div class="psec"><div class="psh"><span class="psi">${ic('lock',18)}</span><div><h3>Access</h3><p>Who can get into the portal.</p></div></div>
     <div class="pf">${two(ro('Invitation links','Work once and expire after 24 hours'),ro('Public sign-up','Off. Invitation only'))}</div></div>`:''}
-   <div class="prow"><div class="pl"><h3>Log out of all devices</h3><p>Sign out on every phone and computer, including this one.</p></div><div class="pf pr"><button type="button" class="btn line" data-act="signoutall">Log out everywhere</button></div></div>
    <div class="pfoot"><div class="err" id="perr" role="alert"></div><button type="button" class="btn line" data-act="pcancel">Cancel</button><button class="btn" type="submit">Save changes</button></div>
-  </form>
-  </section>${adm?'':`<section class="pcard"><h2 class="ptitle2">How you get paid</h2><div class="prow"><div class="pl"><h3>Payout details</h3><p>Mobile Money or a bank account. Only you and the studio can see the full number.</p></div><div class="pf">${payoutInner()}</div></div></section>`}`}
+  </form></section></div>
+  <div class="pcolm">${wallet}<section class="card psafe"><span class="psi">${ic('shield',18)}</span><div><h3>Log out of all devices</h3><p>Lost a phone or used a shared computer? Sign out everywhere, including here.</p></div><button type="button" class="btn line" data-act="signoutall">${ic('logout',15)} Log out everywhere</button></section></div></div>`}
 PG['partner-profile']=()=>profilePage(false);
 
 /* ---------- router + shell ---------- */
