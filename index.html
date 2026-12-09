@@ -926,6 +926,21 @@ body.not-owner [data-act="invite"],body.not-owner [data-act="revoke"],body.not-o
 .flag.f-USD{background:repeating-linear-gradient(180deg,#b22234 0 2px,#fff 2px 4px)}
 .flag.f-GBP{background:radial-gradient(circle,#c8102e 22%,#fff 23% 34%,#012169 35%)}
 .flag.f-EUR{background:radial-gradient(circle,#ffcc00 18%,#003399 20%)}
+
+/* ---- Inner pages: lead-style stat tiles, headings and table labels ---- */
+.ptitle{font-size:clamp(36px,3.6vw,52px);margin-bottom:20px}
+.cards>.stat{display:flex;flex-direction:column;min-height:150px;padding:22px 24px;border-radius:28px}
+.cards>.stat .lab{font-size:14.5px;font-weight:500;color:inherit}
+.cards>.stat .big{margin-top:auto;padding-top:14px;font-size:clamp(34px,3vw,46px)}
+.cards>.stat .big .bigtxt{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.cards>.stat .foot{margin-top:8px;font-size:13px}
+.cards>.stat:nth-child(1){background:linear-gradient(135deg,#f8fc72 0%,#fbfdc0 45%,#fdfde6 100%);border-color:transparent}
+.cards>.stat:nth-child(3){background:#d0e2c0;border-color:transparent}
+.cards>.stat:nth-child(4){background:#3d4630;border-color:transparent;color:#fdfde6}
+.cards>.stat:nth-child(4) .foot,.cards>.stat:nth-child(4) .big small{color:rgba(253,253,230,.72)}
+th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+@media (max-width:560px){.cards>.stat{min-height:120px;padding:18px;border-radius:22px}.cards>.stat .big{font-size:32px}}
+@media print{.cards>.stat{background:#fff!important;color:#000!important;min-height:0}}
 </style>
 </head>
 <body>
