@@ -949,28 +949,9 @@ th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 
 
 /* ---- Profile page: olive hero, colour tiles, two-column cards ---- */
-.phero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:34px 38px;border-radius:32px;background:#443968;color:#f8f5ff;margin-bottom:18px}
-.phero::before{content:"";position:absolute;z-index:-1;left:-80px;bottom:-160px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(214,213,245,.25),transparent 70%)}
-.ph-l{display:flex;align-items:center;gap:26px;min-width:0}
-.phero .pav{position:relative;flex:none;width:132px;height:132px;border-radius:50%;padding:5px;background:#d2b8ff;cursor:pointer;display:block;margin:0;border:0;box-shadow:none;overflow:visible}
-.phero .pav>img,.phero .pav>span:first-child{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#d6d5f5;color:#443968;font-size:40px;font-weight:600;border:4px solid #443968}
-.phero .pcam{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f8f5ff;color:#443968;border:3px solid #443968}
-.ph-id{min-width:0}
-.ph-eye{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#d2b8ff}
-.ph-id h2{margin:8px 0 12px;font-size:clamp(32px,3.6vw,50px);line-height:1.02;font-weight:600;letter-spacing:-.02em;color:#f8f5ff;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.ph-id h2 em{font-family:'Libre Caslon Text',Georgia,serif;font-style:italic;font-weight:400}
-.ph-id .pver{color:#d2b8ff;width:28px;height:28px}.ph-id .pver path+path{stroke:#443968}
-.ph-chips{display:flex;flex-wrap:wrap;gap:8px}
-.ph-chips>span{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:6px 14px;border-radius:999px;background:rgba(248,245,255,.1);font-size:13px;line-height:1.2;color:#f8f5ff;max-width:100%;overflow-wrap:anywhere}.ph-chips>span .ic{flex:none}
-.ph-chips a{color:inherit}
-.ph-acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+
 .btn.lemon{background:#d2b8ff;color:#443968;border-color:#d2b8ff;border-radius:999px}
 .btn.lemon:hover{background:#dfccff}
-.phero .btn.ghost{background:transparent;color:#f8f5ff;border:1px solid rgba(248,245,255,.35);border-radius:999px}
-.ph-r{position:relative;flex:none;display:flex;align-items:center;gap:22px;padding:22px 26px;border-radius:26px;background:rgba(248,245,255,.1);backdrop-filter:blur(6px)}
-.pring{--p:0;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#d2b8ff calc(var(--p)*1%),rgba(248,245,255,.16) 0)}
-.pring>span{width:86px;height:86px;border-radius:50%;background:#443968;display:grid;place-content:center;text-align:center}
-.pring b{font-family:'Libre Caslon Text',Georgia,serif;font-size:28px;font-weight:400;line-height:1}.pring small{font-size:11px;opacity:.7}
 .ptiles{margin-bottom:18px}
 .pgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
 .pcolm{display:grid;gap:18px;min-width:0}
@@ -991,8 +972,7 @@ th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 .psafe .psi{background:#d6d5f5}.psafe h3{margin:0;font-size:17px;font-weight:600}.psafe p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
 .psafe .btn{grid-column:1/-1;margin-top:12px;justify-content:center}
 @media (max-width:1199px){.pgrid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:1100px){.phero{flex-direction:column;align-items:stretch}.ph-r{align-self:flex-start}}
-@media (max-width:720px){.phero{padding:26px 20px;border-radius:26px}.ph-l{flex-direction:column;align-items:flex-start;gap:16px}.phero .pav{width:104px;height:104px}.ph-r{align-self:stretch;padding:18px;gap:16px}.pring{width:92px;height:92px}.pring>span{width:70px;height:70px}.pring b{font-size:22px}.psec{padding:22px 20px}.pform-card .pfoot{padding:16px 20px}}
+@media (max-width:720px){.psec{padding:22px 20px}.pform-card .pfoot{padding:16px 20px}}
 @media (max-width:560px){.ptiles .tile b{font-size:clamp(22px,6.6vw,30px);white-space:nowrap;overflow:visible;text-overflow:clip}}
 
 /* Portal settings header: photo inside the logo's petals, name set large */
@@ -1020,6 +1000,17 @@ th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 @media (max-width:720px){.shero{flex-direction:column;align-items:stretch;gap:18px;padding:24px 20px 20px;border-radius:26px;background:linear-gradient(165deg,#c4a4fb 0%,#d2b8ff 40%,#dedcf8 75%,#f8f5ff 100%)}.sh-mark{width:min(230px,66vw);align-self:center}.sh-id{flex:none;display:flex;flex-direction:column}.sh-id h2{margin:8px 0 14px -.03em}.sh-meta{display:contents;font-size:14.5px}.sh-meta>span{font-size:14.5px;font-weight:500;margin-bottom:4px}.sh-meta button{order:1;min-height:44px;width:100%;margin:12px 0 0}.sh-steps{margin-top:16px}.sh-steps .btn{width:100%;height:44px;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.sh-mark:hover *{transform:none}.sh-mark:hover .sh-hit span{transform:translate(-50%,-50%)}}
 
+/* Same header for one partner, client or project */
+.sh-still:hover *{transform:none!important}.sh-still:hover .sh-tag{transform:translate(-50%,-50%)!important}
+.sh-ic{position:absolute;left:67%;top:40%;margin:-28px 0 0 -28px;color:#fff}
+.sh-tag{position:absolute;left:29%;top:76%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;max-width:40%;color:#f8f5ff;font-size:14px;line-height:1.15;font-weight:600}
+.sh-eye a{text-decoration:underline;text-underline-offset:3px}
+.sh-id h2.sh-long{font-size:clamp(32px,7.2cqi,76px);line-height:1.02;letter-spacing:-.035em}
+.sh-foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 28px;margin-top:22px}
+.sh-acts{display:flex;flex-wrap:wrap;gap:8px}.sh-acts .btn{height:44px;padding:0 18px;border-radius:999px;font-size:14px}.sh-acts .btn.ghost{background:rgba(255,255,255,.55);color:#443968;border-color:transparent}.sh-acts .btn.ghost:hover{background:#fff}
+.sh-stat{display:grid;gap:2px}@media (min-width:1000px){.sh-acts+.sh-stat{text-align:right}}.sh-stat span{font-size:14px;font-weight:600}.sh-stat b{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.2vw,46px);line-height:1.05;white-space:nowrap;font-variant-numeric:lining-nums}.sh-stat small{font-size:13.5px}
+@media (max-width:720px){.sh-foot{margin-top:14px;gap:18px}.sh-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));width:100%}.sh-acts .btn{padding:0 10px;justify-content:center}}
+
 /* Fit your photo */
 .fit{margin-top:18px;display:grid;gap:18px}
 .fit-st{position:relative;width:min(100%,340px,48vh);aspect-ratio:1;margin:0 auto;border-radius:26px;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
@@ -1031,44 +1022,12 @@ th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 .fit-p{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}.fit-p canvas{width:52px;height:52px;border-radius:50%;flex:none}
 
 /* Profile banner on phones: centred header, slim progress summary */
-@media (max-width:720px){
- .phero{padding:24px 18px 18px;gap:18px;text-align:center}
- .ph-l{flex-direction:column;align-items:center;gap:14px;width:100%}
- .phero .pav{width:96px;height:96px;padding:4px}
- .phero .pav>img,.phero .pav>span:first-child{font-size:30px;border-width:3px}
- .phero .pcam{width:30px;height:30px;right:0;bottom:0}
- .ph-id{display:flex;flex-direction:column;align-items:center;width:100%}
- .ph-eye{font-size:11px}
- .ph-id h2{justify-content:center;font-size:30px;margin:6px 0 10px;gap:8px}
- .ph-id .pver{width:22px;height:22px}
- .ph-chips{justify-content:center;gap:6px}
- .ph-chips>span{min-height:30px;padding:5px 12px;font-size:12.5px}
- .ph-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:14px}
- .ph-acts>*:only-child{grid-column:1/-1}
- .ph-acts .btn{height:42px;width:100%;justify-content:center}
- .ph-r{align-self:stretch;flex-direction:row;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;text-align:left}
- .pring{width:58px;height:58px;flex:none}.pring>span{width:44px;height:44px}.pring b{font-size:15px}.pring small{display:none}
-
- .ph-team{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:12px}.ph-team b{font-size:40px;flex:none}.ph-team span{flex:1;min-width:0;max-width:none}.ph-team .btn{margin:0;flex:none}
-}
 .pgrid+*{margin-top:18px}
 
-/* ---- Detail pages: shared olive banner (dban), info tiles, filter chips, lists ---- */
-.dban{margin-bottom:18px}
-.dban>.ph-id{flex:1;min-width:0}
-.dav{position:relative;flex:none;width:120px;height:120px;border-radius:50%;padding:5px;background:#d2b8ff;display:block}
-.dav>img,.dav>span:first-child{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#d6d5f5;color:#443968;font-size:38px;font-weight:600;border:4px solid #443968;text-transform:uppercase}
-.dav>.ic{width:100%;height:100%;padding:28px;border-radius:50%;background:#d6d5f5;color:#443968;border:4px solid #443968}
-.dav .ph-on{position:absolute;right:8px;bottom:8px;width:20px;height:20px;border-radius:50%;background:#7fb24f;border:4px solid #443968}
-.dban .ph-eye a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* ---- Detail pages: info tiles, filter chips, lists ---- */
+
 .sdot{width:8px;height:8px;border-radius:50%;background:#d6d5f5;flex:none;font-style:normal}
 .s-active,.s-online,.s-completed{background:#9fd36b}.s-in-progress{background:#d2b8ff}.s-invited,.s-on-hold,.s-not-started{background:#f5d76e}.s-suspended,.s-removed,.s-cancelled{background:#e8836f}
-.dside{flex-direction:row;align-items:center;gap:18px;min-width:220px}
-.ds-t{display:flex;flex-direction:column;gap:4px;min-width:0}
-.ds-t span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#d2b8ff}
-.ds-t b{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:clamp(30px,2.8vw,40px);line-height:1.05;white-space:nowrap}
-.ds-t small{font-size:13px;opacity:.75}
-.dside .pring b{font-size:24px}
 .dtiles{margin-bottom:18px}
 div.tile{cursor:default}
 .tile b .tt{font-size:clamp(24px,2.2vw,32px);display:block;overflow:hidden;text-overflow:ellipsis}
@@ -1121,12 +1080,6 @@ a.drow:hover{background:#eae8f7}
 @media print{.statement .sthead{background:none!important;padding:0;margin:0}.statement>.kv>div{background:none!important;color:#000!important;border:1px solid #ccc}}
 @media (max-width:1100px){.dgrid2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){
- .dban{flex-direction:column;align-items:center}
- .dban>.ph-id{display:flex;flex-direction:column;align-items:center;width:100%}
- .dav{width:96px;height:96px;padding:4px}.dav>img,.dav>span:first-child{font-size:30px;border-width:3px}.dav>.ic{padding:22px;border-width:3px}
- .dban .ph-acts{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
- .dside{align-self:stretch;min-width:0;justify-content:center;text-align:left}
- .dside .ds-t b{font-size:30px}
  .drow{padding:12px;gap:12px}.dri{width:36px;height:36px}
  .statement>.kv{grid-template-columns:repeat(2,minmax(0,1fr))}
  .statement .sthead{padding:20px}
@@ -1134,7 +1087,6 @@ a.drow:hover{background:#eae8f7}
  .fchip{height:40px;font-size:13.5px;padding-left:14px}
 }
 @media (max-width:560px){.dtiles .tile b{font-size:clamp(22px,6.6vw,30px);overflow:visible;text-overflow:clip}.dtiles .tile b .tt{font-size:20px}}
-.dban>.dav{order:1}.dban>.ph-id{order:2}.dban>.dside{order:3}
 @media (max-width:720px){.statement>.kv b{font-size:18px;white-space:nowrap}.statement>.kv>div{padding:14px}}
 
 /* phone sign-in / sign-up: give it room to breathe */
@@ -1656,7 +1608,7 @@ const projPage=adm=>{const all=adm?D.projects:mineP(),k=adm?'apj':'ppj',cur=S.ch
 PG['admin-projects']=()=>projPage(1);
 PG.project=id=>{const p=PR(id);if(!p)return PG['admin-projects']();const c=CL(p.c),pa=P(c.p),pays=D.payments.filter(x=>x.pr===id).sort((a,b)=>b.d.localeCompare(a.d)),got=sumBy(pays,net),pc=p.budget?got/p.budget*100:0;
   return `<div class="pha"><a class="btn white" href="#admin-projects">${ic('back',16)} Projects</a><span class="grow"></span>${act('Status','status',id,'white')}${act('Change rate','rate',id,'white')}<button class="btn pink" data-act="payment" data-id="${id}" type="button">${ic('plus',16)} Record payment</button></div>
-  ${dban({av:ic('layers',40,1.6),eye:'Project · <a href="#admin-client-'+c.id+'">'+esc(c.name)+'</a>',title:nmSplit(p.name),chips:[`<i class="sdot s-${esc(p.st).toLowerCase().replace(/\s+/g,'-')}"></i>${esc(p.st)}`,ic('pct',14)+pct(p.rate)+' commission',ic('user',14)+esc(pa.name)],side:dring(pc,'Of the budget received',g(got)+' of '+g(p.budget))})}
+  ${dban({icon:'layers',name:p.name,dot:slug(p.st),tag:esc(p.st),eye:'Project for <a href="#admin-client-'+c.id+'">'+esc(c.name)+'</a>',meta:[pct(p.rate)+' commission','Partner: '+esc(pa.name)],stat:['Budget received',Math.round(pc)+'%',g(got)+' of '+g(p.budget)]})}
   ${dtiles([dtile('t-lemon','brief','Budget',gs(p.budget),'Agreed with '+esc(c.name)),dtile('','card','Net received',gs(got),pluralize(pays.length,'payment')),dtile('t-sage','pct','Commission',gs(sumBy(pays,com)),'At '+pct(p.rate)+' to '+esc(pFirst(pa.name))),dtile('t-olive','clock','Still to come',gs(Math.max(0,p.budget-got)),pays[0]?'Last paid '+dfmt(pays[0].d):'No payments yet')])}
   ${card('Payments',tbl(['Date','Reference','Received','Commission',''],pays.map(x=>({c:[dfmt(x.d),`${esc(x.ref)}<div class="small muted">${x.m}${x.rev?' · reversed':''}${x.refunded?' · refunded '+g(x.refunded):''}</div>`,g(x.amt),g(com(x)),x.rev?tag('Reversed'):`<div class="acts">${act('How','how',x.id,'line')}${act('Refund','refund',x.id,'line')}${act('Reverse','reverse',x.id,'line')}</div>`]})),[2,3],'No payments yet. Record the first one when the client pays.'))}`};
 PG['admin-payments']=()=>{const L=[...D.payments].sort((a,b)=>b.d.localeCompare(a.d)).filter(x=>has(S.q.pm,CL(PR(x.pr).c).name,x.ref,PR(x.pr).name));
@@ -2225,7 +2177,6 @@ function profilePage(adm){
   const done=chk.filter(c=>c[0]).length,next=va?null:chk.find(c=>!c[0]);
   const steps=adm?'':`<div class="sh-steps"><span class="sh-pets" aria-hidden="true">${chk.map((c,n)=>`<i class="${n<done?'on':''}"></i>`).join('')}</span><b>${done===chk.length?'All set. You are ready to be paid.':done+' of '+chk.length+' steps done'}</b>${!next?'':next[2]?`<label class="btn sm" for="f-${next[2]}">${next[1]}</label>`:`<button type="button" class="btn sm" data-act="referral">${next[1]}</button>`}</div>`;
   /* Header for the studio's settings and the partners' profile: the photo sits in one petal of the logo, the photo actions in the other. */
-  const nmw=(nm1?parts.slice(0,-1).join(' ').length*.56+.22:0)+parts[parts.length-1].length*.52;
   const hero=`<section class="shero">
    <div class="sh-mark"><svg viewBox="238 212 236 284" aria-hidden="true"><defs><clipPath id="sh-clip"><path d="${PETAL_A}"/></clipPath></defs>
      <g class="sh-a"><path d="${PETAL_A}" fill="${u?'#443968':'#8e65e5'}"/>${u?`<image href="${esc(u)}" x="318" y="216" width="156" height="224" preserveAspectRatio="xMidYMid slice" clip-path="url(#sh-clip)"/>`:`<text x="396" y="350" text-anchor="middle">${esc(inits(name||email))}</text>`}</g>
@@ -2233,7 +2184,7 @@ function profilePage(adm){
     <input type="file" id="photo-in" class="vh" accept="image/jpeg,image/png,image/webp" aria-label="${u?'Change photo':'Upload photo'}">
     <label class="sh-hit" for="photo-in" title="${u?'Change photo':'Upload photo'}"><span>${ic('pencil',16)}${u?'Change<br>photo':'Upload<br>photo'}</span></label></div>
    <div class="sh-id"><p class="sh-eye">${!adm?'Growth partner':MEP.role==='accounts'?'Accounts':'Studio owner'}${active?`<span>${VERIFIED}Active</span>`:''}</p>
-    <h2 style="--w:${nmw.toFixed(2)}">${nm1}<em>${nm2}</em></h2>
+    <h2 style="--w:${nmW(name||email.split('@')[0])}">${nm1}<em>${nm2}</em></h2>
     <div class="sh-meta"><span>${fmtEmail(email)}</span>${city?`<span>${esc(city)}</span>`:''}${joined?`<span>${adm?'Since':'Partner since'} ${jd}</span>`:''}${u?'<button type="button" data-act="photodel">Remove photo</button>':''}</div>${steps}</div>
   </section>`;
   const tiles=adm?`<div class="tiles ptiles">${tile('t-lemon','users','Active partners',String(D.partners.filter(x=>x.st==='Active').length),'In your team','','admin-partners')}${tile('','wallet','Paid out',g(sumBy(D.payouts.filter(x=>!x.void),x=>x.amt)),'To all partners','','admin-payouts')}${tile('t-sage','clock','Hold period',D.hold+' days','Before payout','','admin-settings')}${tile('t-olive','shield','Your role',MEP.role==='accounts'?'Accounts':'Owner','Full access','','admin-settings')}</div>`
@@ -2290,9 +2241,13 @@ const netOf=a=>a.kind==='bank'?'bank':/mtn/i.test(a.provider)?'mtn':/telecel|vod
 const spaced=n=>{const s=String(n||'').replace(/\s/g,'');return /^0\d{9}$/.test(s)?s.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3'):s.replace(/(.{4})(?=.)/g,'$1 ')};
 const relD=d=>{const s=String(d||'').slice(0,10);if(!s)return'';const n=Math.round((new Date(TODAY+'T00:00:00')-new Date(s+'T00:00:00'))/864e5);return n===0?'Today':n===1?'Yesterday':n>1&&n<7?n+' days ago':dfmt(s)};
 const nmSplit=n=>{const w=String(n||'').trim().split(/\s+/);return w.length>1?esc(w.slice(0,-1).join(' '))+' <em>'+esc(w[w.length-1])+'</em>':'<em>'+esc(w[0]||'')+'</em>'};
-const dban=o=>`<section class="phero dban">${o.av?`<span class="dav">${o.av}</span>`:''}<div class="ph-id"><span class="ph-eye">${o.eye}</span><h2>${o.title}</h2>${o.chips&&o.chips.length?`<div class="ph-chips">${o.chips.map(c=>`<span>${c}</span>`).join('')}</div>`:''}${o.acts?`<div class="ph-acts">${o.acts}</div>`:''}</div>${o.side?`<div class="ph-r dside">${o.side}</div>`:''}</section>`;
-const dsum=(lab,val,foot)=>`<div class="ds-t"><span>${lab}</span><b>${val}</b>${foot?`<small>${foot}</small>`:''}</div>`;
-const dring=(pc,lab,foot)=>`<div class="pring" style="--p:${Math.min(100,Math.max(0,pc))}"><span><b>${Math.round(pc)}%</b></span></div><div class="ds-t"><span>${lab}</span>${foot?`<small>${foot}</small>`:''}</div>`;
+/* How wide a name sets, in ems, so the large title fits its header on one line. */
+const nmW=n=>{const w=String(n||'').trim().split(/\s+/);return ((w.length>1?w.slice(0,-1).join(' ').length*.56+.22:0)+w[w.length-1].length*.52).toFixed(2)};
+/* Header of one partner, client or project: photo, initials or icon in one petal of the logo, a short status in the other. */
+const dban=o=>`<section class="shero"><div class="sh-mark sh-still"><svg viewBox="238 212 236 284" aria-hidden="true"><defs><clipPath id="sh-clip"><path d="${PETAL_A}"/></clipPath></defs><path d="${PETAL_A}" fill="${o.pic?'#443968':'#8e65e5'}"/>${o.pic?`<image href="${esc(o.pic)}" x="318" y="216" width="156" height="224" preserveAspectRatio="xMidYMid slice" clip-path="url(#sh-clip)"/>`:o.icon?'':`<text x="396" y="350" text-anchor="middle">${esc(inits(o.name))}</text>`}<path class="sh-b" d="${PETAL_B}"/></svg>${o.icon?`<span class="sh-ic">${ic(o.icon,56,1.4)}</span>`:''}<span class="sh-tag">${o.dot?`<i class="sdot s-${o.dot}"></i>`:''}<span>${o.tag}</span></span></div>
+  <div class="sh-id"><p class="sh-eye">${o.eye}</p><h2 class="${o.name.length>26?'sh-long':''}" style="--w:${nmW(o.name)}">${nmSplit(o.name)}</h2>${o.meta.length?`<div class="sh-meta">${o.meta.map(c=>`<span>${c}</span>`).join('')}</div>`:''}
+  <div class="sh-foot">${o.acts?`<div class="sh-acts">${o.acts}</div>`:''}<div class="sh-stat"><span>${o.stat[0]}</span><b>${o.stat[1]}</b><small>${o.stat[2]}</small></div></div></div></section>`;
+const slug=t=>esc(t).toLowerCase().replace(/\s+/g,'-');
 const dtile=(cls,icon,lab,val,foot)=>`<div class="tile ${cls}"><span class="th"><span class="ti">${ic(icon,17)}</span>${lab}</span><b>${val}</b><span class="tf"><span>${foot||'&nbsp;'}</span></span></div>`;
 const dtiles=a=>`<div class="tiles dtiles">${a.join('')}</div>`;
 const chips=(k,opts,cur)=>`<div class="fchips" role="group">${opts.map(o=>`<button type="button" class="fchip${o[0]===cur?' on':''}" data-act="fchip" data-id="${k}:${o[0]}" aria-pressed="${o[0]===cur}">${o[1]}<b>${o[2]}</b></button>`).join('')}</div>`;
@@ -2301,11 +2256,9 @@ ACT.fchip=function(v){const i=v.indexOf(':');S.chip[v.slice(0,i)]=v.slice(i+1);c
 const pEmpty=(i,t,s)=>`<div class="pempty"><span class="pe-ic">${ic(i,18)}</span><div><b>${t}</b><p>${s}</p></div></div>`;
 function pHead(id){const p=P(id),rem=p.st==='Removed',on=!rem&&!!(D.online&&D.online.has(id)),pic=D.avById&&D.avById[id],tel=ghTel(p.phone);
   const since=p.joined?new Date(p.joined).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'';
-  const qa=rem?'':`${p.email?`<a class="btn sm lemon" href="mailto:${esc(p.email)}">${ic('mail',15)} Email</a>`:''}${p.phone?`<a class="btn sm ghost" href="tel:+${tel}">${ic('phone',15)} Call</a><a class="btn sm ghost" href="https://wa.me/${tel}" target="_blank" rel="noopener">${ic('wa',15)} WhatsApp</a>`:''}`;
-  const avh=`${pic?`<img src="${esc(pic)}" alt="">`:`<span>${inits(p.name)}</span>`}${on?'<i class="ph-on" title="Online now"></i>':''}`;
-  return dban({av:avh,eye:(rem?'Former partner':'Growth partner')+(since?' · since '+since:''),title:nmSplit(p.name),
-    chips:[`<i class="sdot s-${esc(pSt(p)).toLowerCase().replace(/\s+/g,'-')}"></i>${esc(pSt(p))}`,...(on?['<i class="sdot s-online"></i>Online now']:[]),...(p.city?[ic('pin',14)+esc(p.city)]:[])],
-    acts:qa,side:dsum('Still owed',g(bal(id)),'Earned '+g(earned(id))+' in total')})}
+  const qa=rem?'':`${p.email?`<a class="btn sm" href="mailto:${esc(p.email)}">${ic('mail',15)} Email</a>`:''}${p.phone?`<a class="btn sm ghost" href="tel:+${tel}">${ic('phone',15)} Call</a><a class="btn sm ghost" href="https://wa.me/${tel}" target="_blank" rel="noopener">${ic('wa',15)} WhatsApp</a>`:''}`;
+  return dban({pic,name:p.name,dot:slug(pSt(p)),tag:esc(pSt(p)),eye:(rem?'Former partner':'Growth partner')+(on?'<span><i class="sdot s-online"></i>Online now</span>':''),
+    meta:[...(p.city?[esc(p.city)]:[]),...(since?['Partner since '+since]:[])],acts:qa,stat:['Still owed',g(bal(id)),'Earned '+g(earned(id))+' in total']})}
 function pInvite(id,inv){const first=esc(pFirst(P(id).name));
   return `<div class="pban" role="status"><span class="pb-ic">${ic('mail',20)}</span><div class="pb-tx"><b>${first} hasn't accepted the invitation yet</b><p>Emailed ${sentD(inv.at)}. It may be in Spam, or the link has expired. Send a fresh one on WhatsApp.</p></div><button type="button" class="btn" data-act="relink" data-id="${id}">${ic('wa',16)} Send a new link</button></div>`}
 function pContact(id){const p=P(id),inv=D.invites.some(x=>x.id===id);if(p.st==='Removed')return'';
@@ -2357,9 +2310,8 @@ const pluralize=(n,w)=>n+' '+w+(n===1?'':'s');
 PG.clientD=(id,adm)=>{const c=CL(id);if(!c||(!adm&&c.p!==ME))return adm?PG['admin-clients']():PG['partner-clients']();
   const prs=D.projects.filter(x=>x.c===id),pays=D.payments.filter(x=>CL(PR(x.pr).c).id===id).sort((a,b)=>b.d.localeCompare(a.d)),pa=P(c.p),live=prs.filter(x=>x.st==='In progress').length;
   const top=adm?`<div class="pha">${back('admin-clients','Clients')}<span class="grow"></span>${act('Reassign','reassign',id,'white')}<button class="btn pink" data-act="project" type="button">${ic('plus',16)} New project</button></div>`:`<div class="pha">${back('partner-clients','My clients')}</div>`;
-  const ban=dban({av:`<span>${inits(c.name)}</span>`,eye:'Client'+(adm?' · brought in by '+esc(pa.name):''),title:nmSplit(c.name),
-    chips:[...(c.contact?[ic('user',14)+esc(c.contact)]:[]),ic('layers',14)+pluralize(prs.length,'project'),...(pays[0]?[ic('clock',14)+'Last paid '+dfmt(pays[0].d)]:[])],
-    side:dsum('Paid so far',g(cPaid(c)),pluralize(pays.length,'payment'))});
+  const ban=dban({name:c.name,tag:pluralize(prs.length,'project'),eye:'Client'+(adm?' brought in by '+esc(pa.name):''),
+    meta:[...(c.contact?['Contact: '+esc(c.contact)]:[]),...(pays[0]?['Last paid '+dfmt(pays[0].d)]:[])],stat:['Paid so far',g(cPaid(c)),pluralize(pays.length,'payment')]});
   const prc=prs.length?`<div class="dlist">${prs.map(x=>{const got=sumBy(D.payments.filter(y=>y.pr===x.id),net),pc=x.budget?Math.min(100,Math.round(got/x.budget*100)):0;return `<${adm?`a href="#admin-project-${x.id}"`:'div'} class="drow"><span class="dri">${ic('layers',17)}</span><span class="drm"><b>${esc(x.name)}</b><small>${g(x.budget)} budget · ${pct(x.rate)} commission</small><span class="dbar"><i style="width:${pc}%"></i></span></span><span class="drs">${stTag(x.st)}<small>${pc}% paid</small></span></${adm?'a':'div'}>`}).join('')}</div>`:'<div class="empty">No projects yet.</div>';
   return `${top}${ban}${dtiles([dtile('t-lemon','card','Paid so far',gs(cPaid(c)),pluralize(pays.length,'payment')),dtile('','pct',adm?'Commission':'You earned',gs(cCom(c)),adm?'To '+esc(pFirst(pa.name)):'From this client'),dtile('t-sage','layers','Projects',String(prs.length),live?live+' in progress':'None in progress'),dtile('t-olive','user',adm?'Partner':'Contact',`<span class="tt">${esc(adm?pa.name:(c.contact||'—'))}</span>`,adm?esc(pSt(pa)):'Client contact')])}
   <div class="dgrid2">${card('Projects',prc)}${card('Payments',payRows(pays))}</div>`};
