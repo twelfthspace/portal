@@ -72,6 +72,16 @@ function db(): PDO {
     $p->exec('PRAGMA user_version = 1');
     $p->exec('COMMIT');
   }
+  /* Steps for a database that already holds records. Each runs once, in order. */
+  if ((int)$p->query('PRAGMA user_version')->fetchColumn() < 2) {
+    $p->exec('BEGIN IMMEDIATE');
+    if ((int)$p->query('PRAGMA user_version')->fetchColumn() < 2) { /* another visitor may have just done it */
+      foreach (['contact', 'phone'] as $c) $p->exec("ALTER TABLE referrals ADD COLUMN $c TEXT");
+      $p->exec('CREATE TABLE IF NOT EXISTS lead_queue (referral_id TEXT PRIMARY KEY REFERENCES referrals (id) ON DELETE CASCADE, tries INT NOT NULL DEFAULT 0, next_at INT NOT NULL DEFAULT 0)');
+      $p->exec('PRAGMA user_version = 2');
+    }
+    $p->exec('COMMIT');
+  }
   return $p;
 }
 /* practice: a copy to try out. last: the real portal, waiting for the owner's first sign-in to bring the records over. live: in use. */
