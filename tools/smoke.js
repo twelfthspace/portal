@@ -160,7 +160,9 @@ async function run(who) {
     await page.selectOption('#f-kind', 'bank'); await page.waitForTimeout(150);
     writes.push('bank form: branch=' + await page.evaluate(() => !!document.querySelector('#f-branch')) + ' label=' + await page.textContent('label[for=f-provider]'));
     const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
-    await page.setInputFiles('#photo-in', { name: 'me.png', mimeType: 'image/png', buffer: png }); await page.waitForTimeout(800);
+    await page.setInputFiles('#photo-in', { name: 'me.png', mimeType: 'image/png', buffer: png }); await page.waitForSelector('#mbg.open .fit-st');
+    writes.push('photo fit step: ' + await page.textContent('#mform h2')); await page.fill('.fit-z input', '40');
+    await page.click('#mform button[type=submit]'); await page.waitForTimeout(800);
     await page.screenshot({ path: path.join(outdir, 'partner-profile.png'), fullPage: true });
     await page.evaluate(() => { location.hash = 'partner-referrals' }); await page.waitForTimeout(150);
     await page.click('button[data-act=referral]'); await page.fill('#f-biz', 'Tema Prints');
