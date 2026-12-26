@@ -1,6 +1,6 @@
 # Twelfth Space Growth Partner portal
 
-Private portal for the studio and its invited Growth Partners. The page itself is a static site (GitHub Pages). Everything private lives in Supabase and is protected by Row Level Security: the page's code is public, the data is not.
+Private portal for the studio and its invited Growth Partners, on our own server at Hostinger. Merging to `main` publishes `site/` there within about a minute.
 
 - Supabase project: `twelfth-space-portal` (`bflvfcvltkpyshnedgtf`, eu-west-3)
 - API URL: `https://bflvfcvltkpyshnedgtf.supabase.co`
@@ -14,11 +14,26 @@ Private portal for the studio and its invited Growth Partners. The page itself i
 | `supabase/functions/partner-admin/` | Edge Function for invite, revoke invite, suspend, reactivate, remove. Already deployed. |
 | `supabase/functions/send-notification-email/` | Emails each portal notification through Resend. Called by the database when a notification is created. Needs the `RESEND_API_KEY` and `EMAIL_FROM` secrets. |
 | `supabase/tests/rls_smoke_test.sql` | Access-rule test. Run it in the SQL editor; it always rolls back and prints results as an error. |
-| `site/index.html` | The live portal page. Published by `.github/workflows/pages.yml` on every push to `main`. |
+| `site/index.html` | The live portal page. Published to Hostinger through the `hostinger` branch on every push to `main`. |
 | `tools/make_live.py` | One-time conversion of the design preview into the first live page. `site/index.html` is now edited directly. |
 | `site/supabase-2.49.4.js` | Our own copy of supabase-js (npm `@supabase/supabase-js@2.49.4`, `dist/umd/supabase.js`), so opening the portal does not depend on a third site. To update it, add the new file under its new version number and change the script line in `index.html`. |
 | `tools/connection_test.js` | Headless test of reconnecting: what the page does when Supabase cannot be reached, with everything mocked. |
 | `tools/smoke.js` | Headless browser test with Supabase mocked: signs in as admin and partner and opens every page. |
+
+## The version on our own server
+
+Used by `partners.twelfthspace.com` since 26 December 2026. The Supabase project keeps the old copy as a fallback; nothing new is written there. The Supabase parts further down describe that old copy.
+
+| Path | What it does |
+| --- | --- |
+| `site/index.php` | Serves `index.html` with `cloud.js` in place of the Supabase library. The page itself is the same file for both versions. |
+| `site/cloud.js` | Offers the page the same calls (`from`, `rpc`, `auth`, `storage`, `channel`) and sends them to `api.php`. |
+| `site/api.php`, `site/file.php` | Everything the page asks for; photos and chat files. |
+| `site/private/rules.php` | Who may read and change what, the money rules, notifications. A new table, column or function must be added here too. |
+| `site/private/lib.php`, `move.php` | Storage (SQLite), sessions, email, daily backups; copying the records from Supabase. |
+| `tools/server/run.sh` | Tests all of it on your machine: `sh tools/server/run.sh`, and `sh tools/server/run.sh page.js` in a browser. |
+
+Records are kept in `portal-data` beside `public_html`, never in this repository. The first time the owner signs in, the records are copied from Supabase (`copied.json` there proves the copy). `portal-next.twelfthspace.com` is a separate practice copy that follows its own branch.
 
 ## Rules the database enforces
 
@@ -53,7 +68,3 @@ await sb.functions.invoke('partner-admin', { body: { action: 'invite', email, fu
 6. Optional on paid plans: turn on leaked password protection.
 
 Invite and reset links expire according to Auth's email link expiry setting (24 hours at most). The page says 24 hours for invites and 1 hour for resets.
-
-## Publishing on GitHub Pages
-
-In the repo: **Settings → Pages → Source: GitHub Actions**. Pages from a private repository needs a paid GitHub plan, and the published site is public either way. That is fine: the page holds no data, and sign-in plus RLS guard everything.
