@@ -1472,6 +1472,17 @@ const ACT={
  signout(){sb.auth.signOut()},
  pcancel(){render();toast('Changes discarded')},
  signoutall(){modal('Log out of all devices','You will be signed out here and on every other phone or computer.','','Log out everywhere',async()=>{const {error}=await sb.auth.signOut({scope:'global'});if(error)return nice(error);return''},'pink')},
+ password(){modal('Change password','You stay signed in here. Your other devices are signed out.',pw('Current password','cur')+pw('New password','new')+rulesHtml('')+pw('Confirm new password','new2')+'<div class="hint">Forgot your current password? Sign out, then press Forgot password on the sign-in page.</div>','Change password',async f=>{
+  if(!f.cur)return'Enter your current password.';
+  const bad=pwRules(f.new||'').find(x=>!x[1]);if(bad)return'Your new password needs: '+bad[0].toLowerCase()+'.';
+  if(f.new!==f.new2)return'The two new passwords do not match.';
+  if(f.new===f.cur)return'Choose a password that is different from your current one.';
+  const {data:{session}}=await sb.auth.getSession();if(!session)return'You have been signed out. Sign in again first.';
+  const chk=await sb.auth.signInWithPassword({email:session.user.email,password:f.cur});
+  if(chk.error)return /invalid login/i.test(chk.error.message)?'Your current password is not right.':nice(chk.error);
+  const {error}=await sb.auth.updateUser({password:f.new});if(error)return nice(error);
+  const out=await sb.auth.signOut({scope:'others'});
+  toast(out.error?'Password changed. To sign out other devices, use Log out everywhere.':'Password changed');return''})},
  deskalerts(){if(!('Notification' in window)){toast('This browser does not support desktop alerts.');return}Notification.requestPermission().then(r=>{toast(r==='granted'?'Desktop alerts are on for this browser.':'Desktop alerts were not allowed.');render()})},
  remove(id){const p=P(id),cs=D.clients.filter(c=>c.p===id).length,b=bal(id);
   modal('Remove '+esc(p.name),'For someone who has left. Use Suspend instead if they might come back.',
@@ -2111,7 +2122,7 @@ function profilePage(adm){
     <div class="pf">${two(ro('Invitation links','Work once and expire after 24 hours'),ro('Public sign-up','Off. Invitation only'))}</div></div>`:''}
    <div class="pfoot"><div class="err" id="perr" role="alert"></div><button type="button" class="btn line" data-act="pcancel">Cancel</button><button class="btn" type="submit">Save changes</button></div>
   </form></section></div>
-  <div class="pcolm">${wallet}<section class="card psafe"><span class="psi">${ic('shield',18)}</span><div><h3>Log out of all devices</h3><p>Lost a phone or used a shared computer? Sign out everywhere, including here.</p></div><button type="button" class="btn line" data-act="signoutall">${ic('logout',15)} Log out everywhere</button></section></div></div>`}
+  <div class="pcolm">${wallet}${va?'':`<section class="card psafe"><span class="psi">${ic('lock',18)}</span><div><h3>Change password</h3><p>Choose a new password for signing in to the portal.</p></div><button type="button" class="btn line" data-act="password">${ic('lock',15)} Change password</button></section>`}<section class="card psafe"><span class="psi">${ic('shield',18)}</span><div><h3>Log out of all devices</h3><p>Lost a phone or used a shared computer? Sign out everywhere, including here.</p></div><button type="button" class="btn line" data-act="signoutall">${ic('logout',15)} Log out everywhere</button></section></div></div>`}
 PG['partner-profile']=()=>profilePage(false);
 
 /* ---------- router + shell ---------- */
