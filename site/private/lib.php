@@ -111,7 +111,7 @@ function headers_out(): void {
   header('Cache-Control: no-store');
 }
 /* Written here, never taken from the request, because it goes into emailed links. */
-function portal_url(): string { return !live() ? 'http://127.0.0.1:' . $_SERVER['SERVER_PORT'] . '/' : (real() ? 'https://partners.twelfthspace.com/' : 'https://portal-next.twelfthspace.com/'); }
+function portal_url(): string { return !live() ? 'http://127.0.0.1:' . $_SERVER['SERVER_PORT'] . '/' : 'https://partners.twelfthspace.com/'; }
 
 /* ---- sessions ---- */
 function cookie_set(string $v, int $until): void {

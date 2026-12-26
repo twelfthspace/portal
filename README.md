@@ -35,9 +35,9 @@ People join by invitation from the owner. Someone who cannot sign in uses Forgot
 
 ### Approved referrals go to Leads
 
-Approving a referral also adds it to Leads (leads.twelfthspace.com) with the partner's name, email and phone. `site/private/leads.php` sends it after the page has its answer, and tries again later if Leads does not answer. The key is in `portal-data/leads-key.txt`, the same as `PORTAL_KEY` in Leads; until it is there, approved referrals wait. The practice copy sends nothing.
+Approving a referral also adds it to Leads (leads.twelfthspace.com) with the partner's name, email and phone. `site/private/leads.php` sends it after the page has its answer, and tries again later if Leads does not answer. The key is in `portal-data/leads-key.txt`, the same as `PORTAL_KEY` in Leads; until it is there, approved referrals wait.
 
-Records are kept in `portal-data` beside `public_html`, never in this repository. `portal-next.twelfthspace.com` is a separate practice copy that follows its own branch.
+Records are kept in `portal-data` beside `public_html`, never in this repository.
 
 ## Rules the database enforces
 
