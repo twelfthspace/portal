@@ -1,9 +1,9 @@
 // Invitation links: the owner makes a fresh link for someone who never accepted, and the invitee
 // opens it, sees an Accept button (nothing is redeemed until they press it), and lands on Set up your account.
-// node tools/invite_test.js site/index.html <dir with supabase.js>
+// node tools/invite_test.js site/index.html
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const [pagePath, sbdir] = process.argv.slice(2);
+const [pagePath] = process.argv.slice(2);
 const html = fs.readFileSync(pagePath, 'utf8');
 const ADM = '00000000-0000-4000-8000-000000000001', FRA = '00000000-0000-4000-8000-000000000009';
 const T = '2026-11-04T10:36:14.919Z', TOKEN = 'a'.repeat(56);
@@ -17,10 +17,10 @@ const check = (ok, what) => { (ok ? out : fail).push((ok ? 'ok   ' : 'FAIL ') + 
 async function open(meId, url, opts = {}) {
   const browser = await chromium.launch();
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 860 } })).newPage();
+  page.setDefaultTimeout(6000);
   const st = { me: meId, verify: 0, calls: [], errors: [] };
   page.on('pageerror', e => st.errors.push(e.message));
-  await page.route('https://portal.test/**', r => r.fulfill({ contentType: 'text/html', body: html }));
-  await page.route('https://cdn.jsdelivr.net/**', r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(path.join(sbdir, path.basename(new URL(r.request().url()).pathname))) }));
+  await page.route('https://portal.test/**', r => { const f = path.join(path.dirname(pagePath), path.basename(new URL(r.request().url()).pathname)); return /\/supabase-[\d.]+\.js$/.test(r.request().url()) ? r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(f) }) : r.fulfill({ contentType: 'text/html', body: html }); });
   await page.route('https://fonts.googleapis.com/**', r => r.fulfill({ contentType: 'text/css', body: '' }));
   await page.route('https://bflvfcvltkpyshnedgtf.supabase.co/**', r => {
     const u = new URL(r.request().url()), m = r.request().method(), acc = r.request().headers()['accept'] || '';
@@ -82,7 +82,7 @@ async function open(meId, url, opts = {}) {
     await page.setViewportSize({ width: 1280, height: 860 });
     const ban = await page.textContent('.pban');
     check(ban.includes("hasn't accepted the invitation yet") && ban.includes('Emailed 4 Nov'), 'partner page banner says the invitation was not accepted, emailed 4 Nov');
-    check((await page.textContent('.phd')).includes('Invited') && (await page.textContent('.pset')).includes('0 of 5'), 'header shows Invited and setup shows 0 of 5');
+    check((await page.textContent('#view')).includes('Invited') && (await page.textContent('#view')).includes('0 of 5'), 'header shows Invited and setup shows 0 of 5');
     check(!(await page.isVisible('.pwal [data-chat]')), 'no "Ask her to add it" chat button before she has joined');
     await page.click('.pban [data-act=relink]'); await page.waitForTimeout(200);
     await page.fill('#f-wa', '024 123 4567');
