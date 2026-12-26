@@ -1010,6 +1010,24 @@ th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 .sh-acts{display:flex;flex-wrap:wrap;gap:8px}.sh-acts .btn{height:44px;padding:0 18px;border-radius:999px;font-size:14px}.sh-acts .btn.ghost{background:rgba(255,255,255,.55);color:#443968;border-color:transparent}.sh-acts .btn.ghost:hover{background:#fff}
 .sh-stat{display:grid;gap:2px}@media (min-width:1000px){.sh-acts+.sh-stat{text-align:right}}.sh-stat span{font-size:14px;font-weight:600}.sh-stat b{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.2vw,46px);line-height:1.05;white-space:nowrap;font-variant-numeric:lining-nums}.sh-stat small{font-size:13.5px}
 @media (max-width:720px){.sh-foot{margin-top:14px;gap:18px}.sh-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));width:100%}.sh-acts .btn{padding:0 10px;justify-content:center}}
+/* Studio team */
+.team{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,4vw,72px);margin-top:18px;padding:clamp(28px,3vw,44px) clamp(28px,3.4vw,56px) clamp(28px,3vw,40px);border-radius:32px;color:#443968;background:linear-gradient(248deg,#c4a4fb 0%,#d2b8ff 34%,#dedcf8 72%,#f8f5ff 100%)}
+.tm-h h2{margin:0 0 22px;font-family:var(--hfont);font-size:clamp(44px,4.6vw,68px);font-weight:600;line-height:.95;letter-spacing:-.045em}.tm-h h2 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.02em}
+.tm-h p{font-size:15px;line-height:1.5}.tm-h p+p{margin-top:8px}.tm-h p b{font-weight:600}
+.tm-l{--u:clamp(.78px,.068vw,.95px);display:flex;flex-wrap:wrap;gap:30px 26px;align-items:flex-start}
+.tm-l li{width:max(calc(156*var(--u)),174px);min-width:0}.tm-l li.tm-own{width:calc(236*var(--u))}
+.tm-pic{position:relative;height:calc(284*var(--u))}.tm-pic svg:not(.ic){display:block;height:calc(232*var(--u));width:calc(156*var(--u));overflow:visible}.tm-own .tm-pic svg:not(.ic){height:100%;width:100%}
+.tm-a{fill:#8e65e5}.tm-b{fill:#443968;transition:fill .15s}.tm-pic text{font-family:var(--serif);font-size:68px;fill:#fff}
+.tm-pic button{position:absolute;left:0;top:48%;width:62%;height:52%;border-radius:40px;color:#f8f5ff}.tm-pic button span{position:absolute;left:47%;top:54%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.15;font-weight:600;text-align:left;white-space:nowrap}
+.tm-pic:has(button:hover) .tm-b{fill:#5a4c88}
+.tm-inv .tm-a{fill:rgba(255,255,255,.6)}.tm-inv .tm-pic text{fill:#443968}.tm-off .tm-pic{opacity:.5;filter:grayscale(1)}
+.tm-tx{margin-top:14px}.tm-l li:not(.tm-own) .tm-tx{margin-top:calc(14px - 52*var(--u))}
+.tm-tx b,.tm-tx>span,.tm-tx small{display:block;overflow-wrap:anywhere}.tm-tx b{font-size:17px;font-weight:600;line-height:1.25}.tm-tx>span{margin-top:3px;font-size:14px;font-weight:500}.tm-tx small{margin-top:3px;font-size:13px;line-height:1.35}
+.tm-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tm-acts .btn{border:0;border-radius:999px;background:rgba(255,255,255,.6)}.tm-acts .btn:hover{background:#fff}
+@media (min-width:721px){.tm-solo{grid-template-columns:minmax(0,1fr) auto;align-items:center}.tm-solo .tm-h{container-type:inline-size}.tm-solo .tm-h h2{font-size:clamp(56px,16.5cqi,148px);margin-bottom:28px;white-space:nowrap}.tm-solo .tm-h p{max-width:560px}.tm-solo .tm-l{--u:clamp(.85px,.072vw,1.06px)}}
+@media (min-width:721px) and (max-width:999px){.team:not(.tm-solo){grid-template-columns:minmax(0,1fr)}.tm-h p{max-width:560px}}
+@media (max-width:370px){.tm-l li:not(.tm-own){--u:.8px}}
+@media (max-width:720px){.team{grid-template-columns:minmax(0,1fr);padding:26px 20px 24px;border-radius:26px;background:linear-gradient(345deg,#c4a4fb 0%,#d2b8ff 40%,#dedcf8 75%,#f8f5ff 100%)}.tm-l{--u:.92px;gap:26px 14px}.tm-l li{width:calc(50% - 7px)}.tm-l li.tm-own{width:100%}.tm-own .tm-pic{width:calc(236*var(--u))}}
 
 /* Fit your photo */
 .fit{margin-top:18px;display:grid;gap:18px}
@@ -1629,11 +1647,12 @@ const isStaffRole=r=>r==='admin'||r==='accounts';
 const isOwner=()=>!!MEP&&MEP.role==='admin'&&!S.viewAs;
 const OWNER_ACTS=['invite','relink','revoke','suspend','remove','rate','reassign','chnew','chedit','staffadd','staffsus','staffrem'];
 OWNER_ACTS.forEach(k=>{const f=ACT[k];if(f)ACT[k]=function(...a){if(!isOwner()){toast('Only the owner can do this.');return}return f.apply(this,a)}});
+/* Studio team: each person is a petal of the logo. The owner's petal carries the dark "add" petal, so the two make the full mark. */
 function teamCard(){const own=isOwner(),L=D.staff.filter(x=>x.st!=='Removed').sort((a,b)=>(a.role==='admin'?0:1)-(b.role==='admin'?0:1));
-  const row=x=>`<div>${who(x.name,x.email,pIdx(x.id))}<span class="grow"></span><div class="acts">${tag(x.role==='admin'?'Owner':'Accounts',x.role==='admin'?'sun':'sky')}${x.st!=='Active'?stTag(x.st):''}${own&&x.role==='accounts'?act(x.st==='Active'?'Suspend':'Reactivate','staffsus',x.id,'line')+act('Remove','staffrem',x.id,'line'):''}</div></div>`;
-  return `<section class="pcard"><h2 class="ptitle2">Studio team</h2><div class="prow"><div class="pl"><h3>Who runs the portal</h3><p>The owner has full control. Accounts staff handle payments, payouts, clients, projects, referrals and messages, but can't manage people, rates or settings.</p></div>
-  <div class="pf"><div class="list">${L.map(row).join('')}${D.staffInvites.map(i=>`<div>${who(i.name,i.email,3)}<span class="grow"></span><div class="acts">${tag('Invited','sun')}${own?act('New link','relink',i.id,'soft')+act('Revoke','revoke',i.id,'line'):''}</div></div>`).join('')}</div>
-  ${own?`<div class="mact" style="justify-content:flex-start;margin-top:14px"><button type="button" class="btn" data-act="staffadd">${ic('plus',16)} Add staff member</button></div>`:''}</div></div></section>`}
+  const petal=(name,pic,k,full)=>`<svg viewBox="${full?'238 212 236 284':'318 212 156 232'}" aria-hidden="true"><defs><clipPath id="tm-${k}"><path d="${PETAL_A}"/></clipPath></defs><path class="tm-a" d="${PETAL_A}"/>${pic?`<image href="${esc(pic)}" x="318" y="216" width="156" height="224" preserveAspectRatio="xMidYMid slice" clip-path="url(#tm-${k})"/>`:`<text x="396" y="350" text-anchor="middle">${esc(inits(name))}</text>`}${full?`<path class="tm-b" d="${PETAL_B}"/>`:''}</svg>`;
+  const person=(x,k,line,acts,cls='')=>{const add=own&&k==='p0';return `<li class="${add?'tm-own ':''}${cls}"><div class="tm-pic">${petal(x.name,D.avById[x.id],k,add)}${add?`<button type="button" data-act="staffadd"><span>${ic('plus',16)}Add<br>staff</span></button>`:''}</div><div class="tm-tx"><b>${esc(x.name)}</b><span>${line}</span><small>${fmtEmail(x.email)}</small>${acts?`<div class="tm-acts">${acts}</div>`:''}</div></li>`};
+  return `<section class="team${L.length+D.staffInvites.length===1?' tm-solo':''}"><div class="tm-h"><h2>Studio <em>team</em></h2><p><b>The owner</b> has full control.</p><p><b>Accounts staff</b> handle payments, payouts, clients, projects, referrals and messages. They can't manage people, rates or settings.</p></div>
+  <ul class="tm-l">${L.map((x,n)=>person(x,'p'+n,(x.role==='admin'?'Owner':'Accounts')+(x.st!=='Active'?', '+esc(x.st.toLowerCase()):''),own&&x.role==='accounts'?act(x.st==='Active'?'Suspend':'Reactivate','staffsus',x.id,'line')+act('Remove','staffrem',x.id,'line'):'',x.st!=='Active'?'tm-off':'')).join('')}${D.staffInvites.map((x,n)=>person(x,'i'+n,'Invited '+esc(relD(x.at).replace(/^[TY]/,c=>c.toLowerCase())),own?act('New link','relink',x.id,'line')+act('Revoke','revoke',x.id,'line'):'','tm-inv')).join('')}</ul></section>`}
 ACT.staffadd=function(){if(!isOwner()){toast('Only the owner can do this.');return}
   modal('Add an Accounts staff member','They can handle payments, payouts, clients, projects, referrals and messages. They cannot manage people, rates or settings.',field('Full name','name')+field('Email address','email',{type:'email'})+field('How to send it','how',{opts:[['link','Give me a link to send on WhatsApp (recommended)'],['email','Email the invitation for me']]})+field('WhatsApp number (optional)','wa',{type:'tel',inputmode:'tel',ph:'024 123 4567',hint:'Opens WhatsApp straight to their chat. Not saved.'}),'Send invitation',async f=>{
   const n=f.name.trim(),m=f.email.trim().toLowerCase();if(!n)return'Enter their name.';if(!MAIL.test(m))return'Enter a valid email address.';if(badWa(f.wa))return badWa(f.wa);
