@@ -971,10 +971,6 @@ th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 .pring{--p:0;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#d2b8ff calc(var(--p)*1%),rgba(248,245,255,.16) 0)}
 .pring>span{width:86px;height:86px;border-radius:50%;background:#443968;display:grid;place-content:center;text-align:center}
 .pring b{font-family:'Libre Caslon Text',Georgia,serif;font-size:28px;font-weight:400;line-height:1}.pring small{font-size:11px;opacity:.7}
-.pchk{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px}
-.pchk li{display:flex;align-items:center;gap:9px;opacity:.6}.pchk li.ok{opacity:1}
-.pchk i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed rgba(248,245,255,.5)}
-.pchk li.ok i{background:#d2b8ff;color:#443968;border:0}
 .ptiles{margin-bottom:18px}
 .pgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
 .pcolm{display:grid;gap:18px;min-width:0}
@@ -1016,13 +1012,15 @@ th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 .sh-id h2{margin:10px 0 20px -.035em;font-family:var(--hfont);font-weight:600;font-size:clamp(44px,calc(97cqi / var(--w)),148px);line-height:.98;letter-spacing:-.045em;overflow-wrap:anywhere;text-wrap:balance}
 .sh-id h2 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.02em}
 .sh-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:15px;font-weight:500}
+.sh-steps{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px;font-size:15px}.sh-steps b{font-weight:600}
+.sh-pets{display:flex;padding-right:4px}.sh-pets i{width:19px;height:28px;margin-right:4px;border-radius:50%;transform:rotate(-16deg);background:rgba(255,255,255,.6)}.sh-pets i.on{background:#443968}
+.sh-steps .btn{border-radius:999px;padding:0 18px;font-size:14px;height:40px;cursor:pointer}
 .sh-meta>span{min-width:0;overflow-wrap:anywhere}
 .sh-meta button{min-height:40px;margin-left:auto;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.55);font-size:14px;font-weight:600;transition:background .15s}.sh-meta button:hover{background:#fff}
-@media (max-width:720px){.shero{flex-direction:column;align-items:stretch;gap:18px;padding:24px 20px 20px;border-radius:26px;background:linear-gradient(165deg,#c4a4fb 0%,#d2b8ff 40%,#dedcf8 75%,#f8f5ff 100%)}.sh-mark{width:min(230px,66vw);align-self:center}.sh-id{flex:none}.sh-id h2{margin:8px 0 14px -.03em}.sh-meta{flex-direction:column;align-items:flex-start;gap:4px;font-size:14.5px}.sh-meta button{min-height:44px;width:100%;margin:12px 0 0}}
+@media (max-width:720px){.shero{flex-direction:column;align-items:stretch;gap:18px;padding:24px 20px 20px;border-radius:26px;background:linear-gradient(165deg,#c4a4fb 0%,#d2b8ff 40%,#dedcf8 75%,#f8f5ff 100%)}.sh-mark{width:min(230px,66vw);align-self:center}.sh-id{flex:none;display:flex;flex-direction:column}.sh-id h2{margin:8px 0 14px -.03em}.sh-meta{display:contents;font-size:14.5px}.sh-meta>span{font-size:14.5px;font-weight:500;margin-bottom:4px}.sh-meta button{order:1;min-height:44px;width:100%;margin:12px 0 0}.sh-steps{margin-top:16px}.sh-steps .btn{width:100%;height:44px;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.sh-mark:hover *{transform:none}.sh-mark:hover .sh-hit span{transform:translate(-50%,-50%)}}
 
 /* Profile banner on phones: centred header, slim progress summary */
-.ph-sum{display:none}
 @media (max-width:720px){
  .phero{padding:24px 18px 18px;gap:18px;text-align:center}
  .ph-l{flex-direction:column;align-items:center;gap:14px;width:100%}
@@ -1040,10 +1038,7 @@ th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
  .ph-acts .btn{height:42px;width:100%;justify-content:center}
  .ph-r{align-self:stretch;flex-direction:row;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;text-align:left}
  .pring{width:58px;height:58px;flex:none}.pring>span{width:44px;height:44px}.pring b{font-size:15px}.pring small{display:none}
- .pchk{display:none}
- .ph-sum{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
- .ph-sum b{font-size:14.5px;font-weight:600}.ph-sum small{font-size:12.5px;opacity:.75;line-height:1.35}
- .ph-bar{display:block;height:6px;border-radius:99px;background:rgba(248,245,255,.16);margin-top:6px;overflow:hidden}.ph-bar i{display:block;height:100%;border-radius:inherit;background:#d2b8ff}
+
  .ph-team{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:12px}.ph-team b{font-size:40px;flex:none}.ph-team span{flex:1;min-width:0;max-width:none}.ph-team .btn{margin:0;flex:none}
 }
 .pgrid+*{margin-top:18px}
@@ -2154,31 +2149,21 @@ function profilePage(adm){
   const lock=ic('shield',15);
   const ro=(lab,val)=>`<div class="fld"><label>${lab}</label><div class="rov">${lock}<span>${val}</span></div></div>`;
   const parts=String(name||email.split('@')[0]).trim().split(/\s+/),nm1=parts.length>1?esc(parts.slice(0,-1).join(' '))+' ':'',nm2=esc(parts[parts.length-1]);
-  const mp=P(ME)||{},chk=adm?[]:[['Your name',!!name,''],['Phone number',!!phone,'fullname'],['City or town',!!city,'city'],['Payout details',!!D.pay[ME],'pay'],['First client submitted',D.refs.some(x=>x.p===ME),'ref']];
-  const done=chk.filter(c=>c[1]).length,pc=adm?100:Math.round(done/chk.length*100);
-  const chips=[[ic('mail',14),fmtEmail(email)],city?[ic('home',14),esc(city)]:null,joined?[ic('clock',14),'Partner since '+jd]:null].filter(Boolean);
-  /* Studio settings header: the photo sits in one petal of the logo, the photo actions in the other. */
-  const nmw=(nm1?parts.slice(0,-1).join(' ').length*.56+.22:0)+parts[parts.length-1].length*.45;
-  const hero=adm?`<section class="shero">
+  /* Partners: one small petal per setup step, filled when done, and a button for the next one. */
+  const chk=adm?[]:[[!!name,'Add your name','fullname'],[!!phone,'Add your phone number','phone'],[!!city,'Add your city','city'],[!!D.pay[ME],'Add payout details','acct'],[D.refs.some(x=>x.p===ME),'Submit your first client','']];
+  const done=chk.filter(c=>c[0]).length,next=va?null:chk.find(c=>!c[0]);
+  const steps=adm?'':`<div class="sh-steps"><span class="sh-pets" aria-hidden="true">${chk.map((c,n)=>`<i class="${n<done?'on':''}"></i>`).join('')}</span><b>${done===chk.length?'All set. You are ready to be paid.':done+' of '+chk.length+' steps done'}</b>${!next?'':next[2]?`<label class="btn sm" for="f-${next[2]}">${next[1]}</label>`:`<button type="button" class="btn sm" data-act="referral">${next[1]}</button>`}</div>`;
+  /* Header for the studio's settings and the partners' profile: the photo sits in one petal of the logo, the photo actions in the other. */
+  const nmw=(nm1?parts.slice(0,-1).join(' ').length*.56+.22:0)+parts[parts.length-1].length*.52;
+  const hero=`<section class="shero">
    <div class="sh-mark"><svg viewBox="238 212 236 284" aria-hidden="true"><defs><clipPath id="sh-clip"><path d="${PETAL_A}"/></clipPath></defs>
      <g class="sh-a"><path d="${PETAL_A}" fill="${u?'#443968':'#8e65e5'}"/>${u?`<image href="${esc(u)}" x="318" y="216" width="156" height="224" preserveAspectRatio="xMidYMid slice" clip-path="url(#sh-clip)"/>`:`<text x="396" y="350" text-anchor="middle">${esc(inits(name||email))}</text>`}</g>
      <path class="sh-b" d="${PETAL_B}"/></svg>
     <input type="file" id="photo-in" class="vh" accept="image/jpeg,image/png,image/webp" aria-label="${u?'Change photo':'Upload photo'}">
     <label class="sh-hit" for="photo-in" title="${u?'Change photo':'Upload photo'}"><span>${ic('pencil',16)}${u?'Change<br>photo':'Upload<br>photo'}</span></label></div>
-   <div class="sh-id"><p class="sh-eye">${MEP.role==='accounts'?'Accounts':'Studio owner'}${active?`<span>${VERIFIED}Active</span>`:''}</p>
+   <div class="sh-id"><p class="sh-eye">${!adm?'Growth partner':MEP.role==='accounts'?'Accounts':'Studio owner'}${active?`<span>${VERIFIED}Active</span>`:''}</p>
     <h2 style="--w:${nmw.toFixed(2)}">${nm1}<em>${nm2}</em></h2>
-    <div class="sh-meta"><span>${fmtEmail(email)}</span>${city?`<span>${esc(city)}</span>`:''}${joined?`<span>Since ${jd}</span>`:''}${u?'<button type="button" data-act="photodel">Remove photo</button>':''}</div></div>
-  </section>`:`<section class="phero">
-   <div class="ph-l">
-    <label class="pav" for="photo-in" title="Change photo">${u?`<img src="${esc(u)}" alt="Profile photo">`:`<span>${inits(name||email)}</span>`}<span class="pcam">${ic('pencil',14)}</span></label><input type="file" id="photo-in" class="vh" accept="image/jpeg,image/png,image/webp">
-    <div class="ph-id"><span class="ph-eye">Growth partner${active?' · Active':''}</span>
-     <h2>${nm1}<em>${nm2}</em>${active?VERIFIED:''}</h2>
-     <div class="ph-chips">${chips.map(c=>`<span>${c[0]}${c[1]}</span>`).join('')}</div>
-     <div class="ph-acts"><label class="btn sm lemon" for="photo-in">${ic('pencil',14)} ${u?'Change photo':'Upload photo'}</label>${u?act('Remove photo','photodel','','ghost'):''}</div></div>
-   </div>
-   <div class="ph-r"><div class="pring" style="--p:${pc}"><span><b>${pc}%</b><small>complete</small></span></div>
-     <ul class="pchk">${chk.map(c=>`<li class="${c[1]?'ok':''}"><i>${c[1]?ic('ok',12,2.6):''}</i>${c[0]}</li>`).join('')}</ul>
-     <div class="ph-sum"><b>${pc===100?'Profile complete':'Profile '+pc+'% complete'}</b><small>${pc===100?'You are ready to be paid.':'Still to add: '+chk.filter(c=>!c[1]).map(c=>c[0].toLowerCase()).join(', ')+'.'}</small><span class="ph-bar"><i style="width:${pc}%"></i></span></div></div>
+    <div class="sh-meta"><span>${fmtEmail(email)}</span>${city?`<span>${esc(city)}</span>`:''}${joined?`<span>${adm?'Since':'Partner since'} ${jd}</span>`:''}${u?'<button type="button" data-act="photodel">Remove photo</button>':''}</div>${steps}</div>
   </section>`;
   const tiles=adm?`<div class="tiles ptiles">${tile('t-lemon','users','Active partners',String(D.partners.filter(x=>x.st==='Active').length),'In your team','','admin-partners')}${tile('','wallet','Paid out',g(sumBy(D.payouts.filter(x=>!x.void),x=>x.amt)),'To all partners','','admin-payouts')}${tile('t-sage','clock','Hold period',D.hold+' days','Before payout','','admin-settings')}${tile('t-olive','shield','Your role',MEP.role==='accounts'?'Accounts':'Owner','Full access','','admin-settings')}</div>`
    :`<div class="tiles ptiles">${tile('t-lemon','pct','Total earned',g(earned(ME)),'All time','','partner-commissions')}${tile('','wallet','Balance',g(bal(ME)),'Waiting to be paid','','partner-payments')}${tile('t-sage','brief','My clients',String(mineC().length),first?'First paid '+dfmt(first):'No payments yet','','partner-clients')}${tile('t-olive','send','Referrals',String(D.refs.filter(x=>x.p===ME).length),'Submitted','','partner-referrals')}</div>`;
