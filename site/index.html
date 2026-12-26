@@ -416,8 +416,11 @@ body.authmode,html:has(body.authmode){background:var(--canvas)}
 .acard h1{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
 .alinks{margin-top:14px;text-align:center;font-weight:500}.alinks a{text-decoration:underline}
 .apre{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-.pw{position:relative}.pw input{padding-right:72px}
-.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;padding:10px;color:var(--dark)}
+.pw{position:relative}.fld .pw input[name]{padding-right:84px}.pw input::-ms-reveal{display:none}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;line-height:1;min-width:58px;min-height:34px;padding:0 12px;border-radius:999px;background:#d2b8ff;color:#443968}
+.pw button:hover{background:#c4a4fb}.pw button:focus-visible{outline:2px solid #8e65e5;outline-offset:2px}
+/* saved details filled in by the browser keep the portal's colours */
+.fld input:-webkit-autofill,.fld input:-webkit-autofill:hover,.fld input:-webkit-autofill:focus{-webkit-text-fill-color:#443968;caret-color:#443968;box-shadow:0 0 0 100px #f7f7f0 inset}
 .rl-list{margin-top:10px;display:flex;flex-direction:column;gap:4px}
 .rl{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}.rl.ok{color:var(--ok)}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px}
@@ -489,7 +492,7 @@ body.authmode,html:has(body.authmode){background:#0f0c1a}
 .ar .fld input:focus,.ar .fld textarea:focus{background:#27213a;border-color:#928daa}
 .ar .fld input[readonly]{opacity:.75}
 .ar .hint{color:#938fa5}
-.ar .pw button{color:#e9e6fa}
+.ar .fld input:-webkit-autofill,.ar .fld input:-webkit-autofill:hover,.ar .fld input:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;box-shadow:0 0 0 100px #221d33 inset}
 .ar .chk{color:#d3cfe7}
 .ar .err{color:#ff9d8a}
 .ar .btn.wide{background:#fff;color:#191527;border-color:#fff;height:46px;justify-content:center;padding:0 18px}
