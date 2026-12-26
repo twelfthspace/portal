@@ -403,6 +403,13 @@ function people(array $in): array {
       if (!$l['invited_at'] || $l['last_sign_in_at']) throw new No('This person has already accepted. They can sign in, or use Forgot password.', 409);
       if ($p['status'] !== 'active') throw new No('Reactivate this person before sending a new link.', 409);
       return invite_link($id, ($in['send_email'] ?? false) === true);
+    case 'password_link':
+      /* For someone who cannot get in and does not get the email. The owner passes it on; the history keeps who made it. */
+      if (!$p || $p['role'] === 'admin') throw new No('Person not found.', 404);
+      if ($p['status'] !== 'active') throw new No('Reactivate this person before sending a link.', 409);
+      if (!$l['last_sign_in_at']) throw new No('This person has not accepted their invitation yet. Send a new invitation link instead.', 409);
+      audit('update', 'profiles', $p, $p, 'New password link made for them');
+      return ['link' => portal_url() . '#recover=' . new_link($id, 'reset', 3 * 86400) . '&type=recovery'];
     case 'revoke_invite':
       if (!$l) throw new No('Invitation not found.', 404);
       if (!$l['invited_at'] || $l['last_sign_in_at']) throw new No('This person has already accepted. Suspend them instead.', 409);

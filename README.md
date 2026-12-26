@@ -2,9 +2,7 @@
 
 Private portal for the studio and its invited Growth Partners, on our own server at Hostinger. Merging to `main` publishes `site/` there within about a minute.
 
-- Supabase project: `twelfth-space-portal` (`bflvfcvltkpyshnedgtf`, eu-west-3)
-- API URL: `https://bflvfcvltkpyshnedgtf.supabase.co`
-- Browser key: the **publishable** key (`sb_publishable_...`). It is safe in the page. Never put a `sb_secret_...` key in the page or the repo.
+The portal does not use Supabase any more. It ran there until 26 December 2026; `supabase/` and the parts below that mention it describe that old version, whose project (`bflvfcvltkpyshnedgtf`) is paused.
 
 ## What is where
 
@@ -22,7 +20,7 @@ Private portal for the studio and its invited Growth Partners, on our own server
 
 ## The version on our own server
 
-Used by `partners.twelfthspace.com` since 26 December 2026. The Supabase project keeps the old copy as a fallback; nothing new is written there. The Supabase parts further down describe that old copy.
+Used by `partners.twelfthspace.com` since 26 December 2026.
 
 | Path | What it does |
 | --- | --- |
@@ -30,14 +28,16 @@ Used by `partners.twelfthspace.com` since 26 December 2026. The Supabase project
 | `site/cloud.js` | Offers the page the same calls (`from`, `rpc`, `auth`, `storage`, `channel`) and sends them to `api.php`. |
 | `site/api.php`, `site/file.php` | Everything the page asks for; photos and chat files. |
 | `site/private/rules.php` | Who may read and change what, the money rules, notifications. A new table, column or function must be added here too. |
-| `site/private/lib.php`, `move.php` | Storage (SQLite), sessions, email, daily backups; copying the records from Supabase. |
+| `site/private/lib.php` | Storage (SQLite), sessions, email, daily backups. |
 | `tools/server/run.sh` | Tests all of it on your machine: `sh tools/server/run.sh`, and `sh tools/server/run.sh page.js` in a browser. |
+
+People join by invitation from the owner. Someone who cannot sign in uses Forgot password, or the owner makes them a link with **New password link** on their page.
 
 ### Approved referrals go to Leads
 
 Approving a referral also adds it to Leads (leads.twelfthspace.com) with the partner's name, email and phone. `site/private/leads.php` sends it after the page has its answer, and tries again later if Leads does not answer. The key is in `portal-data/leads-key.txt`, the same as `PORTAL_KEY` in Leads; until it is there, approved referrals wait. The practice copy sends nothing.
 
-Records are kept in `portal-data` beside `public_html`, never in this repository. The first time the owner signs in, the records are copied from Supabase (`copied.json` there proves the copy). `portal-next.twelfthspace.com` is a separate practice copy that follows its own branch.
+Records are kept in `portal-data` beside `public_html`, never in this repository. `portal-next.twelfthspace.com` is a separate practice copy that follows its own branch.
 
 ## Rules the database enforces
 

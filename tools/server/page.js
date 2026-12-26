@@ -1,6 +1,6 @@
 // The real page in a real browser on the server version. sh run.sh page.js [screens folder]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
-const [URL_, , DATA, shots] = process.argv.slice(2);
+const [URL_, DATA, shots] = process.argv.slice(2);
 let bad = 0; const ok = (n, y, g) => { if (!y) bad++; console.log((y ? 'ok   ' : 'FAIL ') + n + (y ? '' : ' :: ' + JSON.stringify(g))); };
 const mail = to => fs.readFileSync(path.join(DATA, 'outbox.txt'), 'utf8').trim().split('\n').map(JSON.parse).filter(m => m.to === to).pop().text;
 (async () => {
@@ -18,7 +18,9 @@ const mail = to => fs.readFileSync(path.join(DATA, 'outbox.txt'), 'utf8').trim()
   const t0 = Date.now(); await own.reload(); ok('opens again without signing in', await at(own, 'admin-dashboard')); await own.waitForFunction(() => /Accra Bakery|Ama/.test(document.body.innerText)); console.log('     reload to records: ' + (Date.now() - t0) + ' ms');
   const n = []; own.on('request', r => { if (/api\.php/.test(r.url())) n.push(r.url().split('do=')[1]); }); await own.reload(); await at(own, 'admin-dashboard'); await own.waitForTimeout(500); ok('few requests to open', n.filter(x => x !== 'live').length <= 6, n);
   for (const r of ['partners', 'clients', 'projects', 'payments', 'payouts', 'referrals', 'messages', 'announcements', 'reports', 'settings']) { await go(own, 'admin-' + r); }
-  const ama = await open('', 390); await signIn(ama, 'ama@studio.test', 'Ama-pass-1'); ok('partner signs in on a phone', await at(ama, 'partner-dashboard')); await shot(ama, 'partner');
+  const ama = await open('', 390); await signIn(ama, 'ama@studio.test', 'Ama-pass-1'); await ama.waitForTimeout(900); ok('told to choose a new password', /choose a new password once/.test(await ama.textContent('#auth')));
+  await go(own, 'admin-partner-00000000-0000-4000-8000-0000000000a2'); await own.click('[data-act=pwlink]'); await own.waitForTimeout(200); await shot(own, 'pwlink1'); await own.locator('#mbg button[type=submit]').click(); await own.waitForSelector('#linkbox'); await shot(own, 'pwlink'); const way = await own.inputValue('#linkbox'); await own.keyboard.press('Escape');
+  await ama.goto('about:blank'); await ama.goto(URL_ + '/' + way.split('/').pop()); await ama.waitForSelector('#resetform'); for (const i of await ama.locator('#resetform input').all()) await i.fill('Ama-pass-1'); await ama.click('#resetform button[type=submit]'); await ama.waitForTimeout(1200); await shot(ama, 'pwdone'); await ama.goto('about:blank'); await ama.goto(URL_ + '/'); ok('partner gets in with the link, on a phone', await at(ama, 'partner-dashboard')); await shot(ama, 'partner');
   for (const r of ['clients', 'projects', 'commissions', 'payments', 'referrals', 'messages', 'announcements', 'profile']) { await go(ama, 'partner-' + r); }
   // live chat, both ways
   await go(own, 'admin-messages~general'); await go(ama, 'partner-messages~general'); await ama.waitForTimeout(3500);

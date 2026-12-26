@@ -1,7 +1,7 @@
 // The rules, tried directly against the server as the owner, accounts staff, two partners and nobody.
-// node rules.js <portal url> <old url> <data folder>
+// node rules.js <portal url> <data folder>
 const fs = require('fs'), path = require('path');
-const [URL_, OLD, DATA] = process.argv.slice(2);
+const [URL_, DATA] = process.argv.slice(2);
 let bad = 0, n = 0;
 const ok = (name, yes, got) => { n++; if (!yes) { bad++; console.log('FAIL ' + name + ' :: ' + JSON.stringify(got)); } };
 class Who {
@@ -24,17 +24,17 @@ const day = k => new Date(Date.now() - k * 864e5).toISOString().slice(0, 10);
 const box = () => fs.existsSync(path.join(DATA, 'outbox.txt')) ? fs.readFileSync(path.join(DATA, 'outbox.txt'), 'utf8').trim().split('\n').map(JSON.parse) : [];
 (async () => {
   const own = new Who, ama = new Who, kojo = new Who, esi = new Who, no = new Who; let r;
-  // ---- first sign-in brings the records over
+  // ---- signing in
   r = await own.in('owner@studio.test', 'wrong'); ok('wrong old password', r.s === 400 && /Invalid login/.test(r.e), r);
-  r = await ama.in('ama@studio.test', 'Ama-pass-1'); ok('a partner cannot start the copy', r.s === 403, r);
-  await fetch(OLD + '/break?t=payments'); r = await own.in('owner@studio.test', 'Owner-pass1'); ok('a table that fails stops the copy', r.s === 502, r); await fetch(OLD + '/break?t=');
   r = await own.in('owner@studio.test', 'Owner-pass1'); ok('owner signs in', r.s === 200, r);
   const AMA = '00000000-0000-4000-8000-0000000000a2', J1 = '20000000-0000-4000-8000-000000000001', C1 = '10000000-0000-4000-8000-000000000001';
-  const cp = JSON.parse(fs.readFileSync(path.join(DATA, 'copied.json'))); ok('copy is recorded', cp.stage === 'live' && cp.tables.profiles.rows === 3 && cp.files.length === 2 && cp.tables.audit_log.rows === 1, cp);
   ok('commission rounds down', (await own.get('payments'))[0].commission === 30000);
-  r = await ama.in('ama@studio.test', 'nope'); ok('partner wrong old password', r.s === 400, r);
-  r = await ama.in('ama@studio.test', 'Ama-pass-1'); ok('partner signs in with the old password', r.s === 200 && ama.id === AMA, r);
-  ok('and gets their own old notifications', (await ama.get('notifications')).length === 1, await ama.get('notifications'));
+  r = await ama.in('ama@studio.test', 'Ama-pass-1'); ok('someone from before the move is told what to do', r.s === 403 && /choose a new password once/.test(r.e), r);
+  r = await own.people({ action: 'password_link', user_id: AMA }); ok('the owner makes a password link', /#recover=[a-f0-9]{64}&type=recovery$/.test(r.d.link), r); const way = r.d.link.match(/recover=([a-f0-9]{64})/)[1];
+  r = await ama.raw('recover', { token: way }); ama.id = r.d.user && r.d.user.id; ok('the link lets them in', r.s === 200 && ama.id === AMA, r); r = await ama.raw('password', { password: 'Ama-pass-1' }); ok('they choose a password', r.s === 200, r);
+  r = await new Who().raw('recover', { token: way }); ok('that link works once', r.s === 410, r); r = await ama.in('ama@studio.test', 'nope'); ok('partner wrong password', r.s === 400, r); r = await ama.in('ama@studio.test', 'Ama-pass-1'); ok('partner signs in', r.s === 200, r);
+  r = await ama.people({ action: 'password_link', user_id: own.id }); ok('only the owner makes password links', r.s === 403, r); r = await own.people({ action: 'password_link', user_id: own.id }); ok('and none for the owner', r.s === 404, r);
+  r = await own.people({ action: 'password_link', user_id: '00000000-0000-4000-8000-0000000000a3' }); ok('nor for someone still invited', r.s === 409, r); ok('the link is in the history, not its secret', (x => /New password link/.test(x) && !x.includes(way))(JSON.stringify(await own.get('audit_log'))));
   const raw = JSON.stringify(await own.raw('read', { many: ['profiles', 'notifications', 'audit_log', 'payout_accounts'].map(table => ({ table })) })); ok('no secrets in answers', !/email_token|\$2y\$|"hash"|"n":/.test(raw), raw.slice(0, 300));
   // ---- people
   r = await own.people({ action: 'invite', full_name: 'Kojo Boateng', email: 'Kojo@studio.test', send_email: false }); ok('invite by link', /#join=[a-f0-9]{64}$/.test(r.d.link), r); const link = r.d.link.split('=')[1], KOJO = r.d.user_id;
