@@ -975,7 +975,6 @@ th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 .pchk li{display:flex;align-items:center;gap:9px;opacity:.6}.pchk li.ok{opacity:1}
 .pchk i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed rgba(248,245,255,.5)}
 .pchk li.ok i{background:#d2b8ff;color:#443968;border:0}
-.ph-team{flex-direction:column;align-items:flex-start;gap:6px}.ph-team b{font-family:'Libre Caslon Text',Georgia,serif;font-size:56px;font-weight:400;line-height:1}.ph-team span{font-size:13px;opacity:.75;max-width:160px}.ph-team .btn{margin-top:8px}
 .ptiles{margin-bottom:18px}
 .pgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
 .pcolm{display:grid;gap:18px;min-width:0}
@@ -999,6 +998,28 @@ th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 @media (max-width:1100px){.phero{flex-direction:column;align-items:stretch}.ph-r{align-self:flex-start}}
 @media (max-width:720px){.phero{padding:26px 20px;border-radius:26px}.ph-l{flex-direction:column;align-items:flex-start;gap:16px}.phero .pav{width:104px;height:104px}.ph-r{align-self:stretch;padding:18px;gap:16px}.pring{width:92px;height:92px}.pring>span{width:70px;height:70px}.pring b{font-size:22px}.psec{padding:22px 20px}.pform-card .pfoot{padding:16px 20px}}
 @media (max-width:560px){.ptiles .tile b{font-size:clamp(22px,6.6vw,30px);white-space:nowrap;overflow:visible;text-overflow:clip}}
+
+/* Portal settings header: photo inside the logo's petals, name set large */
+.shero{display:flex;align-items:center;gap:clamp(24px,3.4vw,56px);padding:26px clamp(28px,3.4vw,56px) 26px clamp(24px,2.8vw,44px);border-radius:32px;margin-bottom:18px;background:linear-gradient(112deg,#c4a4fb 0%,#d2b8ff 34%,#dedcf8 72%,#f8f5ff 100%);color:#443968}
+.sh-mark{position:relative;flex:none;width:clamp(200px,17.5vw,250px);aspect-ratio:236/284}
+.sh-mark svg:not(.ic){display:block;width:100%;height:100%;overflow:visible}
+.sh-a,.sh-b{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.sh-b{fill:#443968}
+.sh-mark text{font-family:var(--serif);font-size:68px;fill:#fff}
+.sh-hit{position:absolute;inset:0;cursor:pointer;border-radius:40px;color:#f8f5ff}
+.sh-hit span{position:absolute;left:29%;top:76%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.15;font-weight:600;white-space:nowrap;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.sh-mark:hover .sh-a{transform:translate(4px,-5px)}.sh-mark:hover .sh-b{transform:translate(-4px,4px)}.sh-mark:hover .sh-hit span{transform:translate(calc(-50% - 4px),calc(-50% + 4px))}}
+.sh-mark input:focus-visible~.sh-hit{outline:2px solid #443968;outline-offset:4px}
+.sh-id{flex:1;min-width:0;container-type:inline-size}
+.sh-eye{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;font-size:16px;font-weight:600}
+.sh-eye span{display:inline-flex;align-items:center;gap:6px;font-weight:500}.sh-eye .pver{color:#443968;width:19px;height:19px}
+.sh-id h2{margin:10px 0 20px -.035em;font-family:var(--hfont);font-weight:600;font-size:clamp(44px,calc(97cqi / var(--w)),148px);line-height:.98;letter-spacing:-.045em;overflow-wrap:anywhere;text-wrap:balance}
+.sh-id h2 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.02em}
+.sh-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:15px;font-weight:500}
+.sh-meta>span{min-width:0;overflow-wrap:anywhere}
+.sh-meta button{min-height:40px;margin-left:auto;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.55);font-size:14px;font-weight:600;transition:background .15s}.sh-meta button:hover{background:#fff}
+@media (max-width:720px){.shero{flex-direction:column;align-items:stretch;gap:18px;padding:24px 20px 20px;border-radius:26px;background:linear-gradient(165deg,#c4a4fb 0%,#d2b8ff 40%,#dedcf8 75%,#f8f5ff 100%)}.sh-mark{width:min(230px,66vw);align-self:center}.sh-id{flex:none}.sh-id h2{margin:8px 0 14px -.03em}.sh-meta{flex-direction:column;align-items:flex-start;gap:4px;font-size:14.5px}.sh-meta button{min-height:44px;width:100%;margin:12px 0 0}}
+@media (prefers-reduced-motion:reduce){.sh-mark:hover *{transform:none}.sh-mark:hover .sh-hit span{transform:translate(-50%,-50%)}}
 
 /* Profile banner on phones: centred header, slim progress summary */
 .ph-sum{display:none}
@@ -2115,6 +2136,7 @@ document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.clo
 document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('.hmain,.hthr');if(!z)return;z.classList.remove('drop');const f=z.querySelector('.hcmp');if(!f||!e.dataTransfer.files.length)return;e.preventDefault();addFiles(f.dataset.ctx,[...e.dataTransfer.files])});
 /* ================= end messaging hub ================= */
 const VERIFIED=`<svg class="pver" viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="Active account"><title>Active account</title><path fill="currentColor" d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const PETAL_A='M462.27,309.42c-17.34-58.82-60.95-97.8-97.4-87.05-36.45,10.75-51.95,67.14-34.61,125.96.29,1,.61,1.97.92,2.96,17.91,57.15,60.64,94.65,96.48,84.09,11.17-3.29,20.36-10.88,27.25-21.5,15.6-24.04,19.39-63.66,7.36-104.46Z',PETAL_B='M427.66,435.39c-35.84,10.56-78.57-26.94-96.48-84.09-.78.25-1.56.47-2.35.73-58.26,19.14-95.88,63.92-84.02,100.02,11.86,36.11,68.7,49.86,126.97,30.73,42.2-13.86,73.54-41.17,83.13-68.89-6.89,10.62-16.08,18.21-27.25,21.5Z';
 const payoutInner=()=>{const p=P(ME),a=D.pay[ME]||{},k=S.payKind||a.kind||'momo';const provOpts=k==='momo'?MOMO_NETS:GH_BANKS;
   return `${D.pay[ME]?`<div class="paybox"><div class="small muted">Currently paid to</div><b>${esc(KINDS[a.kind])}</b><div>${payLine(a,true)}</div><div class="small muted" style="margin-top:4px">Last changed ${dfmt(String(a.updated_at).slice(0,10))}</div></div>`:''}<form id="payform" novalidate>${field('Payment method','kind',{opts:[['momo','Mobile Money'],['bank','Bank account']],val:k})}${field(k==='momo'?'Network':'Bank','provider',{val:a.kind===k?a.provider:'',ph:k==='momo'?'MTN MoMo':'GCB Bank',ac:'off'})}<datalist id="provlist">${provOpts.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>${two(field(k==='momo'?'Mobile Money number':'Account number','acct',{val:'',inputmode:'numeric',ph:k==='momo'?'024 123 4567':'Account number',ac:'off'}),field('Type the number again','acct2',{val:'',inputmode:'numeric',ac:'off'}))}${field(k==='momo'?'Name on the Mobile Money account':'Account name','aname',{val:a.kind===k?a.account_name:p.name,ac:'off'})}${k==='bank'?field('Branch (optional)','branch',{val:a.branch||'',ac:'off'}):''}<div class="hint">Only you and the studio can see these details. The studio is told whenever they change.</div><div class="err" id="payerr" role="alert"></div><div class="mact" style="justify-content:flex-start"><button class="btn" type="submit">${D.pay[ME]?'Update payout details':'Save payout details'}</button></div></form>`};
 function profilePage(adm){
@@ -2134,19 +2156,29 @@ function profilePage(adm){
   const parts=String(name||email.split('@')[0]).trim().split(/\s+/),nm1=parts.length>1?esc(parts.slice(0,-1).join(' '))+' ':'',nm2=esc(parts[parts.length-1]);
   const mp=P(ME)||{},chk=adm?[]:[['Your name',!!name,''],['Phone number',!!phone,'fullname'],['City or town',!!city,'city'],['Payout details',!!D.pay[ME],'pay'],['First client submitted',D.refs.some(x=>x.p===ME),'ref']];
   const done=chk.filter(c=>c[1]).length,pc=adm?100:Math.round(done/chk.length*100);
-  const chips=[[ic('mail',14),fmtEmail(email)],city?[ic('home',14),esc(city)]:null,joined?[ic('clock',14),(adm?'Since ':'Partner since ')+jd]:null].filter(Boolean);
-  const hero=`<section class="phero">
+  const chips=[[ic('mail',14),fmtEmail(email)],city?[ic('home',14),esc(city)]:null,joined?[ic('clock',14),'Partner since '+jd]:null].filter(Boolean);
+  /* Studio settings header: the photo sits in one petal of the logo, the photo actions in the other. */
+  const nmw=(nm1?parts.slice(0,-1).join(' ').length*.56+.22:0)+parts[parts.length-1].length*.45;
+  const hero=adm?`<section class="shero">
+   <div class="sh-mark"><svg viewBox="238 212 236 284" aria-hidden="true"><defs><clipPath id="sh-clip"><path d="${PETAL_A}"/></clipPath></defs>
+     <g class="sh-a"><path d="${PETAL_A}" fill="${u?'#443968':'#8e65e5'}"/>${u?`<image href="${esc(u)}" x="318" y="216" width="156" height="224" preserveAspectRatio="xMidYMid slice" clip-path="url(#sh-clip)"/>`:`<text x="396" y="350" text-anchor="middle">${esc(inits(name||email))}</text>`}</g>
+     <path class="sh-b" d="${PETAL_B}"/></svg>
+    <input type="file" id="photo-in" class="vh" accept="image/jpeg,image/png,image/webp" aria-label="${u?'Change photo':'Upload photo'}">
+    <label class="sh-hit" for="photo-in" title="${u?'Change photo':'Upload photo'}"><span>${ic('pencil',16)}${u?'Change<br>photo':'Upload<br>photo'}</span></label></div>
+   <div class="sh-id"><p class="sh-eye">${MEP.role==='accounts'?'Accounts':'Studio owner'}${active?`<span>${VERIFIED}Active</span>`:''}</p>
+    <h2 style="--w:${nmw.toFixed(2)}">${nm1}<em>${nm2}</em></h2>
+    <div class="sh-meta"><span>${fmtEmail(email)}</span>${city?`<span>${esc(city)}</span>`:''}${joined?`<span>Since ${jd}</span>`:''}${u?'<button type="button" data-act="photodel">Remove photo</button>':''}</div></div>
+  </section>`:`<section class="phero">
    <div class="ph-l">
     <label class="pav" for="photo-in" title="Change photo">${u?`<img src="${esc(u)}" alt="Profile photo">`:`<span>${inits(name||email)}</span>`}<span class="pcam">${ic('pencil',14)}</span></label><input type="file" id="photo-in" class="vh" accept="image/jpeg,image/png,image/webp">
-    <div class="ph-id"><span class="ph-eye">${adm?(MEP.role==='accounts'?'Accounts':'Studio owner'):'Growth partner'}${active?' · Active':''}</span>
+    <div class="ph-id"><span class="ph-eye">Growth partner${active?' · Active':''}</span>
      <h2>${nm1}<em>${nm2}</em>${active?VERIFIED:''}</h2>
      <div class="ph-chips">${chips.map(c=>`<span>${c[0]}${c[1]}</span>`).join('')}</div>
      <div class="ph-acts"><label class="btn sm lemon" for="photo-in">${ic('pencil',14)} ${u?'Change photo':'Upload photo'}</label>${u?act('Remove photo','photodel','','ghost'):''}</div></div>
    </div>
-   ${adm?`<div class="ph-r ph-team"><b>${D.partners.filter(x=>x.st==='Active').length}</b><span>active partners in your team</span><a class="btn sm lemon" href="#admin-partners">${ic('users',14)} See partners</a></div>`
-   :`<div class="ph-r"><div class="pring" style="--p:${pc}"><span><b>${pc}%</b><small>complete</small></span></div>
+   <div class="ph-r"><div class="pring" style="--p:${pc}"><span><b>${pc}%</b><small>complete</small></span></div>
      <ul class="pchk">${chk.map(c=>`<li class="${c[1]?'ok':''}"><i>${c[1]?ic('ok',12,2.6):''}</i>${c[0]}</li>`).join('')}</ul>
-     <div class="ph-sum"><b>${pc===100?'Profile complete':'Profile '+pc+'% complete'}</b><small>${pc===100?'You are ready to be paid.':'Still to add: '+chk.filter(c=>!c[1]).map(c=>c[0].toLowerCase()).join(', ')+'.'}</small><span class="ph-bar"><i style="width:${pc}%"></i></span></div></div>`}
+     <div class="ph-sum"><b>${pc===100?'Profile complete':'Profile '+pc+'% complete'}</b><small>${pc===100?'You are ready to be paid.':'Still to add: '+chk.filter(c=>!c[1]).map(c=>c[0].toLowerCase()).join(', ')+'.'}</small><span class="ph-bar"><i style="width:${pc}%"></i></span></div></div>
   </section>`;
   const tiles=adm?`<div class="tiles ptiles">${tile('t-lemon','users','Active partners',String(D.partners.filter(x=>x.st==='Active').length),'In your team','','admin-partners')}${tile('','wallet','Paid out',g(sumBy(D.payouts.filter(x=>!x.void),x=>x.amt)),'To all partners','','admin-payouts')}${tile('t-sage','clock','Hold period',D.hold+' days','Before payout','','admin-settings')}${tile('t-olive','shield','Your role',MEP.role==='accounts'?'Accounts':'Owner','Full access','','admin-settings')}</div>`
    :`<div class="tiles ptiles">${tile('t-lemon','pct','Total earned',g(earned(ME)),'All time','','partner-commissions')}${tile('','wallet','Balance',g(bal(ME)),'Waiting to be paid','','partner-payments')}${tile('t-sage','brief','My clients',String(mineC().length),first?'First paid '+dfmt(first):'No payments yet','','partner-clients')}${tile('t-olive','send','Referrals',String(D.refs.filter(x=>x.p===ME).length),'Submitted','','partner-referrals')}</div>`;
