@@ -1693,7 +1693,7 @@ document.addEventListener('submit',async e=>{
     if(error){busy(false);if(/banned/i.test(error.message)){location.hash='suspended';return}return aerr(/invalid login/i.test(error.message)?'That email and password do not match.':nice(error))}
     const ok=await startSession();busy(false);if(ok)location.hash=ROLE+'-dashboard';return}
   if(id==='forgotform'){const em=(f.email||'').trim().toLowerCase();if(!MAIL.test(em))return aerr('Enter a valid email address.');
-    busy(true);await sb.auth.resetPasswordForEmail(em,{redirectTo:BASE});busy(false);AS.sent=true;authShow('forgot');return}
+    busy(true);const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:BASE});busy(false);if(error)return aerr(/rate limit|security purposes|too many/i.test(error.message)?'Too many reset emails were asked for. Wait a while, then try again.':nice(error));AS.sent=true;authShow('forgot');return}
   if(id==='acceptform'&&(!(f.fn||'').trim()||!(f.ln||'').trim()))return aerr('Enter your first and last name.');
   const bad=pwRules(f.new||'').find(x=>!x[1]);
   if(bad)return aerr('Your password needs: '+bad[0].toLowerCase()+'.');
