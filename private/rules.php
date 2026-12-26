@@ -227,7 +227,10 @@ function add_row(string $table, array $in): array {
       $new = put($table, $base + $r + ['sender_id' => $me] + $at);
       if ($me === $to) notify_admins(name_of($me) . ' sent you a message', "admin-messages~dm-$to"); else notify($to, 'New message from the studio', 'partner-messages~dm');
       return $new;
-    case 'message_reactions': need(can_see((string)($r['message_type'] ?? ''), (string)($r['message_id'] ?? ''))); return put($table, $base + $r + ['user_id' => $me] + $at);
+    case 'message_reactions': need(can_see((string)($r['message_type'] ?? ''), (string)($r['message_id'] ?? '')));
+      // A reaction is an emoji and nothing else: no letters, digits, punctuation or spaces.
+      if (!is_string($r['emoji'] ?? null) || preg_match('/^[^\x00-\x7F\p{L}\p{N}\p{P}\p{Z}\p{Cc}]{1,16}$/Du', $r['emoji']) !== 1) throw new No('Choose an emoji.');
+      return put($table, $base + $r + ['user_id' => $me] + $at);
     case 'payout_accounts': return payout_account($r, null);
     case 'announcement_reads': need(is_active()); run('INSERT INTO announcement_reads (announcement_id, user_id, read_at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING', [$r['announcement_id'] ?? '', $me, now()]); return [];
     case 'channel_reads': run('INSERT INTO channel_reads (user_id, channel_id, last_read_at) VALUES (?, ?, ?) ON CONFLICT (user_id, channel_id) DO UPDATE SET last_read_at = excluded.last_read_at', [$me, $r['channel_id'] ?? '', now()]); return [];

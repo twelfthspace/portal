@@ -2255,7 +2255,7 @@ function attsHtml(atts){if(!atts||!atts.length)return'';
   ${rest.map(a=>{const u=furl(a.path),ext=(a.name.split('.').pop()||'file').toUpperCase().slice(0,5);return `<a class="hfile" ${u?`href="${esc(u)}&download=${encodeURIComponent(a.name)}"`:''} target="_blank" rel="noopener"><span class="hfi">${ext}</span><span class="hfn"><b>${esc(a.name)}</b><small>${fmtSize(a.size||0)}</small></span>${ic('dl',16)}</a>`}).join('')}</div>`}
 
 function reactsHtml(key){const L=D.reacts[key]||[];if(!L.length)return'';const g={};L.forEach(r=>{(g[r.e]=g[r.e]||[]).push(r.u)});
-  return `<div class="hreacts">${Object.entries(g).map(([e,us])=>`<button type="button" class="hre ${us.includes(realMe())?'me':''}" data-react="${key}|${e}" title="${esc(us.map(nameOfId).join(', '))}" aria-label="${e} ${us.length}, react">${e}<span>${us.length}</span></button>`).join('')}<button type="button" class="hre add" data-emopick="react|${key}" aria-label="Add a reaction">${ic('smile',15)}<span>+</span></button></div>`}
+  return `<div class="hreacts">${Object.entries(g).map(([e,us])=>[esc(e),us]).map(([e,us])=>`<button type="button" class="hre ${us.includes(realMe())?'me':''}" data-react="${key}|${e}" title="${esc(us.map(nameOfId).join(', '))}" aria-label="${e} ${us.length}, react">${e}<span>${us.length}</span></button>`).join('')}<button type="button" class="hre add" data-emopick="react|${key}" aria-label="Add a reaction">${ic('smile',15)}<span>+</span></button></div>`}
 
 function msgHtml(m,ctx,compact){
   const key=m.type+':'+m.id,mine=isMe(m.sid),adm=role()==='admin',isAdm=isStaffRole(roleOfId(m.sid));
@@ -2320,9 +2320,9 @@ function hubMain(){const adm=role()==='admin',t=S.hub.t;
   const online=[...D.online].filter(id=>D.dir.some(p=>p.id===id)).length;
   if(t==='act'){const L=actItems();
     return hubHead('For <em>you</em>','Mentions, replies and reactions')+`<div class="hscroll"><div class="hact">${L.map(x=>{const m=x.m,c=m.type==='community'?D.allChannels.find(c=>c.id===m.ch):null,where=c?'#'+c.name:'Direct message',key=m.type==='community'?'ch:'+m.ch+'|'+(m.parent||''):'dm:'+m.pid+'|';
-      const what=x.k==='mention'?`${ic('at',14)} Mention in ${esc(where)}`:x.k==='reply'?`${ic('reply',14)} Reply in ${esc(where)}`:`${x.r.e} reaction in ${esc(where)}`;
+      const what=x.k==='mention'?`${ic('at',14)} Mention in ${esc(where)}`:x.k==='reply'?`${ic('reply',14)} Reply in ${esc(where)}`:`${esc(x.r.e)} reaction in ${esc(where)}`;
       const who=x.k==='react'?x.r.u:m.sid;
-      return `<button type="button" class="hai" data-goto="${key}|${m.id}"><span class="hai-w">${what}<time>${dayLab(x.at)} ${hhmm(x.at)}</time></span><span class="hai-b">${hav(who,1)}<span><b>${esc(nameOfId(who))}</b>${x.k==='react'?` reacted ${x.r.e} to your message`:''}<span class="hai-t">${esc((String(m.body||'').replace(/[*`]/g,'')||(m.atts.length?'Shared a file':'')).slice(0,180))}</span></span></span></button>`}).join('')||`<div class="hopn"><h3>All <em>caught up</em></h3><p>When someone mentions you, replies or reacts, you see it here.</p></div>`}</div></div>`}
+      return `<button type="button" class="hai" data-goto="${key}|${m.id}"><span class="hai-w">${what}<time>${dayLab(x.at)} ${hhmm(x.at)}</time></span><span class="hai-b">${hav(who,1)}<span><b>${esc(nameOfId(who))}</b>${x.k==='react'?` reacted ${esc(x.r.e)} to your message`:''}<span class="hai-t">${esc((String(m.body||'').replace(/[*`]/g,'')||(m.atts.length?'Shared a file':'')).slice(0,180))}</span></span></span></button>`}).join('')||`<div class="hopn"><h3>All <em>caught up</em></h3><p>When someone mentions you, replies or reacts, you see it here.</p></div>`}</div></div>`}
   if(t==='ann'){const body=(PG[(adm?'admin':'partner')+'-announcements'])();return hubHead('Studio <em>news</em>',adm?'Every partner sees these':'',adm?`<button type="button" class="btn sm line" data-act="announce">Write one</button>`:'')+`<div class="hscroll hann">${body}</div>`}
   if(t==='ch'){const c=D.allChannels.find(c=>c.id===S.hub.id);if(!c)return hubHead('Channel not found','')+'<div class="hscroll"></div>';
     const list=D.cm.filter(m=>m.ch===c.id&&!m.parent),can=!c.archived&&(!c.admin_only||adm);
