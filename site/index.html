@@ -1020,6 +1020,16 @@ th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 @media (max-width:720px){.shero{flex-direction:column;align-items:stretch;gap:18px;padding:24px 20px 20px;border-radius:26px;background:linear-gradient(165deg,#c4a4fb 0%,#d2b8ff 40%,#dedcf8 75%,#f8f5ff 100%)}.sh-mark{width:min(230px,66vw);align-self:center}.sh-id{flex:none;display:flex;flex-direction:column}.sh-id h2{margin:8px 0 14px -.03em}.sh-meta{display:contents;font-size:14.5px}.sh-meta>span{font-size:14.5px;font-weight:500;margin-bottom:4px}.sh-meta button{order:1;min-height:44px;width:100%;margin:12px 0 0}.sh-steps{margin-top:16px}.sh-steps .btn{width:100%;height:44px;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.sh-mark:hover *{transform:none}.sh-mark:hover .sh-hit span{transform:translate(-50%,-50%)}}
 
+/* Fit your photo */
+.fit{margin-top:18px;display:grid;gap:18px}
+.fit-st{position:relative;width:min(100%,340px,48vh);aspect-ratio:1;margin:0 auto;border-radius:26px;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+.fit-st:active{cursor:grabbing}
+.fit-st canvas,.fit-st svg{position:absolute;inset:0;width:100%;height:100%;display:block}.fit-st svg{pointer-events:none;fill:rgba(210,184,255,.72)}
+@media (max-height:660px){.fit{margin-top:12px;gap:8px}.fit-st{width:min(100%,33vh)}}
+.fit-c{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.fit-z{flex:1 1 200px;display:flex;align-items:center;gap:14px;font-weight:600;font-size:14px}.fit-z input{flex:1;min-width:0;height:40px;margin:0;accent-color:#443968;cursor:pointer}
+.fit-p{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}.fit-p canvas{width:52px;height:52px;border-radius:50%;flex:none}
+
 /* Profile banner on phones: centred header, slim progress summary */
 @media (max-width:720px){
  .phero{padding:24px 18px 18px;gap:18px;text-align:center}
@@ -1361,19 +1371,42 @@ const GH_BANKS=['Absa Bank Ghana','Access Bank Ghana','ADB','Bank of Africa','Ca
 const maskNo=n=>n?'•••• '+String(n).slice(-4):'';
 const payLine=(a,full)=>a?`${esc(a.provider)} · ${full?esc(a.account_number):maskNo(a.account_number)} · ${esc(a.account_name)}${a.branch?' · '+esc(a.branch):''}`:'Not added yet';
 const meAv=()=>D.avById[ME]||'';
-async function shrink(file){const img=await new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('That file is not an image we can read.'))};i.src=u});
-  const s=Math.min(img.naturalWidth,img.naturalHeight),c=document.createElement('canvas');c.width=c.height=400;
-  c.getContext('2d').drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,400,400);
-  return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('Could not prepare the photo.')),'image/jpeg',0.86))}
+/* Fit a photo in the frame: drag to move, slider / pinch / wheel to zoom. The saved picture is a square: the profile
+   petal shows its middle, the round pictures elsewhere show all of it. Empty edges get a soft copy of the photo. */
+const PIC=800;
+async function loadPic(file){const img=await new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('That file is not an image we can read.'))};i.src=u});
+  const k=Math.min(1,2000/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c}
+function fitPhoto(pic,save){
+  const cover=PIC/Math.min(pic.width,pic.height),min=Math.min(PIC/Math.max(pic.width,pic.height),cover*.7),max=cover*3;
+  modal('Fit your photo','Drag the photo until your face sits inside the frame.',`<div class="fit"><div class="fit-st" tabindex="0" role="group" aria-label="Photo position. Use the arrow keys to move it."><canvas width="${PIC}" height="${PIC}"></canvas><svg viewBox="284 216 224 224" aria-hidden="true"><path fill-rule="evenodd" d="M284,216h224v224h-224z${PETAL_A}"/></svg></div>
+   <div class="fit-c"><label class="fit-z"><span>Zoom</span><input type="range" min="0" max="100" step="1"></label><div class="fit-p"><canvas width="144" height="144"></canvas><span>In messages and the menu</span></div></div></div>`,'Save photo',
+   ()=>new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('Could not prepare the photo.')),'image/jpeg',.88)).then(save));
+  const st=$('.fit-st'),cv=st.querySelector('canvas'),sm=$('.fit-p canvas'),zr=$('.fit-z input'),x=cv.getContext('2d'),sx=sm.getContext('2d');
+  const soft=document.createElement('canvas');soft.width=soft.height=12;{const m=Math.min(pic.width,pic.height);soft.getContext('2d').drawImage(pic,(pic.width-m)/2,(pic.height-m)/2,m,m,0,0,12,12)}
+  let z=cover,px=(PIC-pic.width*z)/2,py=(PIC-pic.height*z)*(pic.height>pic.width?.2:.5);
+  const hold=(v,len)=>Math.min(Math.max(v,Math.min(0,PIC-len)),Math.max(0,PIC-len));
+  const draw=()=>{const w=pic.width*z,h=pic.height*z;px=hold(px,w);py=hold(py,h);x.imageSmoothingQuality='high';x.drawImage(soft,0,0,PIC,PIC);x.drawImage(pic,px,py,w,h);sx.drawImage(cv,0,0,144,144);zr.value=Math.round(Math.log(z/min)/Math.log(max/min)*100)};
+  const zoom=(n,cx=PIC/2,cy=PIC/2)=>{n=Math.min(max,Math.max(min,n));px=cx-(cx-px)*n/z;py=cy-(cy-py)*n/z;z=n;draw()};
+  const at=e=>{const r=st.getBoundingClientRect();return [(e.clientX-r.left)/r.width*PIC,(e.clientY-r.top)/r.height*PIC]},P2=new Map();
+  st.onpointerdown=e=>{st.setPointerCapture(e.pointerId);P2.set(e.pointerId,at(e))};
+  st.onpointermove=e=>{const a=P2.get(e.pointerId);if(!a)return;const b=at(e),o=[...P2].find(q=>q[0]!==e.pointerId);
+    if(o){const c=o[1],d0=Math.hypot(a[0]-c[0],a[1]-c[1]),d1=Math.hypot(b[0]-c[0],b[1]-c[1]);px+=(b[0]-a[0])/2;py+=(b[1]-a[1])/2;zoom(z*d1/(d0||1),(b[0]+c[0])/2,(b[1]+c[1])/2)}else{px+=b[0]-a[0];py+=b[1]-a[1];draw()}
+    P2.set(e.pointerId,b)};
+  st.onpointerup=st.onpointercancel=e=>P2.delete(e.pointerId);
+  st.addEventListener('wheel',e=>{e.preventDefault();zoom(z*Math.exp(-e.deltaY*.002),...at(e))},{passive:false});
+  st.onkeydown=e=>{const d={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}[e.key];if(!d)return;e.preventDefault();px+=d[0];py+=d[1];draw()};
+  zr.oninput=()=>zoom(min*Math.pow(max/min,zr.value/100));
+  draw()}
 async function uploadPhoto(file){
   if(!/^image\/(jpeg|png|webp)$/.test(file.type)){toast('Choose a JPG, PNG or WebP photo.');return}
   if(file.size>15*1024*1024){toast('That photo is too large. Choose one under 15 MB.');return}
-  toast('Uploading photo…');
-  try{const blob=await shrink(file),path=ME+'/avatar-'+Date.now()+'.jpg',old=MEP&&MEP.avatar_path;
+  let pic;try{pic=await loadPic(file)}catch(e){toast(nice(e));return}
+  fitPhoto(pic,async blob=>{const path=ME+'/avatar-'+Date.now()+'.jpg',old=MEP&&MEP.avatar_path;
     const {error}=await sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(error)throw error;
     await q(sb.from('profiles').update({avatar_path:path}).eq('id',ME));
     if(old)sb.storage.from('avatars').remove([old]).then(()=>{});
-    await reload();toast('Photo updated');render()}catch(e){toast(nice(e))}}
+    await reload();toast('Photo updated')})}
 const photoCard=()=>{const n=S.viewAs?P(ME).name:(MEP?MEP.full_name||MEP.email:''),u=meAv();return card('Profile photo',`<div class="photo"><span class="ph" style="background:${AVC[0]}">${u?`<img src="${esc(u)}" alt="Your profile photo">`:inits(n)}</span><div><p class="muted small" style="margin-bottom:10px">A clear photo of your face helps the studio and other partners recognise you. JPG, PNG or WebP.</p><div class="acts"><label class="btn sm pink" for="photo-in" style="cursor:pointer">${u?'Change photo':'Upload photo'}</label><input type="file" id="photo-in" accept="image/jpeg,image/png,image/webp">${u?act('Remove','photodel','','line'):''}</div></div></div>`)};
 let RT=null;
 function alertMe(t,link){toast(t);try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden){const n=new Notification('Twelfth Space',{body:t,icon:'favicon.png',tag:'ts-'+Date.now()});n.onclick=()=>{window.focus();if(link)location.hash=link;n.close()}}}catch(_){}}
