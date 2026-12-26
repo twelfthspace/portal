@@ -1,8 +1,6 @@
-// A stand-in for the old Supabase project: two people, a few records and files. node old.js <port>
-const http = require('http');
+// Made-up records for the tests, as JSON. seed.php puts them in an empty portal.
 const OWNER = '00000000-0000-4000-8000-0000000000a1', AMA = '00000000-0000-4000-8000-0000000000a2', T = '2026-12-01T10:00:00.123456+00:00';
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
-const pass = { 'owner@studio.test': ['Owner-pass1', OWNER], 'ama@studio.test': ['Ama-pass-1', AMA] };
 const prof = (id, role, full_name, email, avatar_path) => ({ id, role, status: 'active', full_name, email, phone: null, city: null, created_at: T, account_mask: null, avatar_path, notify_email: true, notify_alerts: true });
 const C1 = '10000000-0000-4000-8000-000000000001', CH = '30000000-0000-4000-8000-000000000001', J1 = '20000000-0000-4000-8000-000000000001';
 const data = {
@@ -17,18 +15,6 @@ const data = {
   community_messages: [], message_reactions: [], payout_accounts: [{ partner_id: AMA, kind: 'momo', provider: 'MTN MoMo', account_number: '0240000001', account_name: 'Ama Mensah', branch: null, updated_at: T, updated_by: AMA }],
   audit_log: [{ id: 7, at: T, actor_id: OWNER, action: 'update', entity: 'projects', entity_id: J1, reason: 'Agreed', old_row: { rate_bp: 1000 }, new_row: { rate_bp: 1500 } }],
 };
-const own = id => ({ notifications: [{ id: '9' + id.slice(1), user_id: id, text: 'An old one', link: 'admin-messages', read_at: null, created_at: T, emailed_at: null, email_token: 'x' }], channel_reads: [{ user_id: id, channel_id: CH, last_read_at: T }], announcement_reads: [] });
-let broken = '';
-http.createServer((q, r) => {
-  let b = ''; q.on('data', d => b += d).on('end', () => {
-    const u = new URL(q.url, 'http://x'), json = (v, s = 200) => { r.writeHead(s, { 'Content-Type': 'application/json' }); r.end(JSON.stringify(v)); }, who = (q.headers.authorization || '').replace('Bearer tok-', '');
-    if (u.pathname === '/break') { broken = u.searchParams.get('t'); return json({}); }
-    if (u.pathname === '/auth/v1/token') { const x = JSON.parse(b), p = pass[x.email]; return p && p[0] === x.password ? json({ access_token: 'tok-' + p[1], user: { id: p[1], email: x.email } }) : json({ error_code: 'invalid_credentials' }, 400); }
-    if (u.pathname === '/auth/v1/logout') { r.writeHead(204); return r.end(); }
-    if (u.pathname.endsWith('/rpc/pending_invitations')) return json([{ id: '00000000-0000-4000-8000-0000000000a3', email: 'nii@studio.test', full_name: 'Nii Waiting', invited_at: T, role: 'partner' }]);
-    if (u.pathname.startsWith('/storage/v1/object/authenticated/')) return u.pathname.includes('/avatars/') ? r.end(PNG) : r.end('hello');
-    const t = u.pathname.split('/').pop(), off = +u.searchParams.get('offset');
-    if (t === broken) return json({}, 500);
-    json(((own(who)[t]) || (who === OWNER ? data[t] : []) || []).slice(off, off + 500));
-  });
-}).listen(+process.argv[2], '127.0.0.1');
+data.notifications = [{ id: '9' + OWNER.slice(1), user_id: OWNER, text: 'An old one', link: 'admin-messages', read_at: null, created_at: T }];
+data.channel_reads = [{ user_id: OWNER, channel_id: CH, last_read_at: T }];
+console.log(JSON.stringify({ data, png: PNG.toString('base64') }));

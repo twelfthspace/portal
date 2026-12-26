@@ -719,7 +719,7 @@ select:hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
   .rt td.act{justify-content:flex-end;padding-top:10px}
   .rt td.act:empty{display:none}
 }
-body.not-owner [data-act="invite"],body.not-owner [data-act="revoke"],body.not-owner [data-act="relink"],body.not-owner [data-act="suspend"],body.not-owner [data-act="remove"],body.not-owner [data-act="rate"],body.not-owner [data-act="reassign"],body.not-owner [data-act="chnew"],body.not-owner [data-act="chedit"],body.not-owner [data-act="staffadd"],body.not-owner [data-act="staffsus"],body.not-owner [data-act="staffrem"]{display:none!important}
+body.not-owner [data-act="invite"],body.not-owner [data-act="revoke"],body.not-owner [data-act="relink"],body.not-owner [data-act="pwlink"],body.not-owner [data-act="suspend"],body.not-owner [data-act="remove"],body.not-owner [data-act="rate"],body.not-owner [data-act="reassign"],body.not-owner [data-act="chnew"],body.not-owner [data-act="chedit"],body.not-owner [data-act="staffadd"],body.not-owner [data-act="staffsus"],body.not-owner [data-act="staffrem"]{display:none!important}
 /* partner profile */
 .pprof{display:flex;flex-direction:column;gap:16px;container-type:inline-size}
 .pcols{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
@@ -1880,7 +1880,7 @@ function chat(r){
 const annSorted=()=>[...D.ann].sort((a,b)=>(b.pin-a.pin)||b.d.localeCompare(a.d));
 const isStaffRole=r=>r==='admin'||r==='accounts';
 const isOwner=()=>!!MEP&&MEP.role==='admin'&&!S.viewAs;
-const OWNER_ACTS=['invite','relink','revoke','suspend','remove','rate','reassign','chnew','chedit','staffadd','staffsus','staffrem'];
+const OWNER_ACTS=['invite','relink','pwlink','revoke','suspend','remove','rate','reassign','chnew','chedit','staffadd','staffsus','staffrem'];
 OWNER_ACTS.forEach(k=>{const f=ACT[k];if(f)ACT[k]=function(...a){if(!isOwner()){toast('Only the owner can do this.');return}return f.apply(this,a)}});
 /* Studio team: each person is a petal of the logo. The owner's petal carries the dark "add" petal, so the two make the full mark. */
 function teamCard(){const own=isOwner(),L=D.staff.filter(x=>x.st!=='Removed').sort((a,b)=>(a.role==='admin'?0:1)-(b.role==='admin'?0:1));
@@ -1915,6 +1915,12 @@ ACT.relink=function(id){if(!isOwner()){toast('Only the owner can do this.');retu
     await reload();
     if(d&&d.link){linkReady(i.name,d.link,D.staffInvites.some(x=>x.id===id)?' When they accept, they join as Accounts staff.':'',f.wa);render();return{keep:true}}
     toast('Invitation emailed again to '+i.email+'. Ask them to check Spam and Promotions.');render();return''})};
+/* for a partner who cannot sign in: the owner passes the link on, so it does not depend on email */
+ACT.pwlink=function(id){const p=P(id),fn=pFirst(p.name);
+  modal('New password link for '+esc(p.name),'They open it and choose a new password. It works once, for 3 days. Send it only to them: whoever opens it can sign in as them.','','Make the link',async()=>{
+    let d;try{d=await callAdmin({action:'password_link',user_id:id})}catch(e){return nice(e)}
+    const to=ghTel(p.phone),msg='Hi '+fn+', the Twelfth Space partner portal has a new home. Open this link and choose a new password:\n'+d.link+'\n\nThe link works once, for 3 days. Please do not share it.';D.newlink=d.link;
+    info('Password link ready',`<p class="muted">Send this to ${esc(p.name)} only. It works once, for 3 days.</p><div class="fld"><textarea id="linkbox" rows="3" readonly>${esc(d.link)}</textarea></div><div class="mact" style="justify-content:flex-start;flex-wrap:wrap"><button type="button" class="btn soft" data-act="copylink" data-id="new">${ic('copy',15)} Copy link</button><a class="btn" href="https://wa.me/${to}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('wa',15)} ${to?'Send to '+esc(fn)+' on WhatsApp':'Send on WhatsApp'}</a></div>`);return{keep:true}})};
 ACT.joinnow=async function(){const tok=JOIN;if(!tok){location.replace('#accept-invite-expired');return}
   const b=document.querySelector('[data-act=joinnow]');if(b){b.disabled=true;b.textContent='Checking your invitation…'}
   try{if(ME)await sb.auth.signOut({scope:'local'})}catch(_){}
@@ -2474,7 +2480,7 @@ const kv=rows=>`<div class="kv">${rows.map(r=>`<div${r[2]?` class="${r[2]}"`:''}
 const cPaid=c=>sumBy(D.payments.filter(x=>CL(PR(x.pr).c).id===c.id),x=>x.amt);
 const cCom=c=>sumBy(D.payments.filter(x=>CL(PR(x.pr).c).id===c.id),com);
 PG.partnerD=id=>{const p=P(id);if(!p)return PG['admin-partners']();const inv=D.invites.find(x=>x.id===id),gone=p.st==='Removed',a=D.pay[id],set=!gone&&!inv&&pSteps(id).some(x=>!x[0]),fresh=!gone&&!earned(id)&&!D.refs.some(r=>r.p===id)&&!D.clients.some(c=>c.p===id)&&!D.payouts.some(x=>x.p===id);
-  return `<div class="pha">${back('admin-partners','Partners')}<span class="grow"></span>${gone?'':act('View as partner','viewas',id,'white')+act(p.st==='Active'?'Suspend':'Reactivate','suspend',id,'white')+act('Remove','remove',id,'line')}</div>
+  return `<div class="pha">${back('admin-partners','Partners')}<span class="grow"></span>${gone?'':act('View as partner','viewas',id,'white')+(inv||p.st!=='Active'?'':act('New password link','pwlink',id,'white'))+act(p.st==='Active'?'Suspend':'Reactivate','suspend',id,'white')+act('Remove','remove',id,'line')}</div>
   ${pHead(id)}${inv?pInvite(id,inv):''}
   ${fresh?'':`<section class="sec"><div class="sec-h"><h2>From referral to <em>payout</em></h2></div>${moneyFlow(id,1)}</section>`}
   ${set?pReady(id,fresh):''}

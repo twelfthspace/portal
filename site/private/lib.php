@@ -85,8 +85,8 @@ function db(): PDO {
   }
   return $p;
 }
-/* practice: a copy to try out. last: the real portal, waiting for the owner's first sign-in to bring the records over. live: in use. */
-function stage(): string { return real() ? meta_get('stage', 'last') : 'practice'; }
+/* practice: a copy to try out. live: the real portal. */
+function stage(): string { return real() ? 'live' : 'practice'; }
 function run(string $sql, array $a = []): PDOStatement { $s = db()->prepare($sql); $s->execute($a); return $s; }
 function row(string $sql, array $a = []): ?array { return run($sql, $a)->fetch() ?: null; }
 function rows(string $sql, array $a = []): array { return run($sql, $a)->fetchAll(); }
