@@ -7,7 +7,7 @@ RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-RewriteCond %{HTTP_HOST} !^(partners|portal-next)\.twelfthspace\.com$ [NC]
+RewriteCond %{HTTP_HOST} !^partners\.twelfthspace\.com$ [NC]
 RewriteRule ^ https://partners.twelfthspace.com/ [L,R=301]
 # Only these can be opened. index.php serves index.html; private/ is for the server alone.
 RewriteRule ^index\.html$ index.php [L]

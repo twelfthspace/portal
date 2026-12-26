@@ -1,5 +1,0 @@
-# Only for the practice copy (portal-next.twelfthspace.com), which publishes this whole repository.
-# The real portal publishes just site/. Everything is looked for inside site/, so nothing else here can be opened.
-RewriteEngine On
-RewriteRule ^site/ - [L]
-RewriteRule ^(.*)$ site/$1 [L]
