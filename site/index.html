@@ -416,8 +416,9 @@ body.authmode,html:has(body.authmode){background:var(--canvas)}
 .acard h1{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
 .alinks{margin-top:14px;text-align:center;font-weight:500}.alinks a{text-decoration:underline}
 .apre{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-.pw{position:relative}.fld .pw input[name]{padding-right:56px}.pw input::-ms-reveal{display:none}
-.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;background:#d2b8ff;color:#443968}
+.pw{position:relative;--r:14px;--gap:6px;--eye:32px}.fld .pw input[name]{padding-right:calc(var(--eye) + 18px)}.pw input::-ms-reveal{display:none}
+/* the eye button takes the box's own corners: same gap on the top, right and bottom */
+.pw button{position:absolute;right:var(--gap);top:var(--gap);bottom:var(--gap);display:grid;place-items:center;width:var(--eye);padding:0;border-radius:calc(var(--r) - var(--gap));background:#d2b8ff;color:#443968}
 .pw button:hover{background:#c4a4fb}.pw button:focus-visible{outline:2px solid #8e65e5;outline-offset:2px}
 /* saved details filled in by the browser keep the portal's colours */
 .fld input:-webkit-autofill,.fld input:-webkit-autofill:hover,.fld input:-webkit-autofill:focus{-webkit-text-fill-color:#443968;caret-color:#443968;box-shadow:0 0 0 100px #f7f7f0 inset}
@@ -1121,6 +1122,7 @@ a.drow:hover{background:#eae8f7}
   .ar h1{font-size:30px;margin-bottom:10px}
   .ar .acard>.muted{font-size:14.5px;line-height:1.55;margin-bottom:18px}
   .ar .fld{margin-top:20px;gap:8px}.ar .fld label{font-size:13.5px}
+  .ar .pw{--r:16px;--eye:40px}
   .ar .fld input,.ar .fld select,.ar .fld textarea{min-height:52px;border-radius:16px;font-size:16px;padding:13px 16px}
   .ar .btn.wide{height:54px;margin-top:30px;font-size:15px}
   .ar .alinks{margin-top:22px}
@@ -1213,7 +1215,25 @@ function parseMoney(s){s=String(s||'').replace(/[,\s]/g,'').replace(/^GHS/i,'');
 /* ---------- live data (Supabase) ---------- */
 const SB_URL='https://bflvfcvltkpyshnedgtf.supabase.co',SB_KEY='sb_publishable_G6saB-vGvsaXFFuP38v1sA_KmD6NzRB';
 const BOOT_HASH=location.hash,BASE=location.origin+location.pathname;let JOIN=null;
-const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+/* Short connection drops: requests that are safe to repeat (reading, and signing in) are tried again quietly.
+   Anything that saves is sent once only, so a payment can never be recorded twice. */
+const REPEAT=/\/auth\/v1\/token\?grant_type=password|\/storage\/v1\/object\/sign\/|\/rpc\/(community_directory|pending_invitations)$/,WAITS=[500,1500,3000];
+async function sbFetch(u,o){
+  const m=((o&&o.method)||'GET').toUpperCase(),safe=(m==='GET'||m==='HEAD'||REPEAT.test(String(u)))&&!(o&&o.signal);
+  if(!safe)return fetch(u,o);
+  for(let k=0;;k++){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+    try{return await fetch(u,Object.assign({},o,{signal:c.signal}))}
+    catch(e){if(k>=WAITS.length||c.signal.aborted)throw new TypeError('Failed to fetch')}
+    finally{clearTimeout(t)}
+    await new Promise(z=>setTimeout(z,WAITS[k]))}}
+const isNet=e=>!!e&&(e.name==='AuthRetryableFetchError'||/Failed to fetch|NetworkError|Load failed|Failed to send a request/i.test(String(e.message||e)));
+/* say which part is not working: this device's internet, or the portal's server */
+const why=async e=>{if(!isNet(e))return nice(e);
+  if(navigator.onLine===false)return'This device is offline. Connect to the internet and try again.';
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);
+  try{const r=await fetch(BASE+'favicon.svg?check='+Date.now(),{cache:'no-store',signal:c.signal});if(r.ok)return'Your internet is working, but the portal\'s server is not answering on this connection. Wait a minute and try again.'}catch(_){}finally{clearTimeout(t)}
+  return'Your internet connection seems to have dropped. Check it and try again.'};
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{global:{fetch:sbFetch},auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const PST={not_started:'Not started',in_progress:'In progress',on_hold:'On hold',completed:'Completed',cancelled:'Cancelled'};
 const PM={mobile_money:'Mobile money',bank_transfer:'Bank transfer',cash:'Cash'};
 const RST={pending:'Pending review',flagged:'Flagged',approved:'Approved',rejected:'Rejected'};
@@ -1229,7 +1249,7 @@ const nice=e=>{const m=String((e&&e.message)||e||'');
   if(/account_mask/.test(m))return'Enter only a masked account such as ****1234.';
   if(/violates check constraint/.test(m))return'Some of these details are not valid. Check them and try again.';
   if(/JWT|refresh token/i.test(m))return'Your session has expired. Sign in again.';
-  if(/Failed to fetch|NetworkError|Load failed/i.test(m))return'Could not reach the server. Check your connection and try again.';
+  if(isNet(e))return'The portal\'s server did not answer. Wait a moment and try again.';
   return m||'Something went wrong. Try again.'};
 const ENT={profiles:'partner',settings:'settings',clients:'client',projects:'project',payments:'payment',payouts:'payout',adjustments:'adjustment',referrals:'referral',announcements:'announcement',community_messages:'community message'};
 function describe(a){const n=a.new_row||{},o=a.old_row||{},r=a.action==='delete'?o:n,lab=r.full_name||r.name||r.business||r.title||r.code||r.reference||'',e=ENT[a.entity]||a.entity,L=lab?' '+lab:'';
@@ -1482,8 +1502,8 @@ const ACT={
   if(f.new===f.cur)return'Choose a password that is different from your current one.';
   const {data:{session}}=await sb.auth.getSession();if(!session)return'You have been signed out. Sign in again first.';
   const chk=await sb.auth.signInWithPassword({email:session.user.email,password:f.cur});
-  if(chk.error)return /invalid login/i.test(chk.error.message)?'Your current password is not right.':nice(chk.error);
-  const {error}=await sb.auth.updateUser({password:f.new});if(error)return nice(error);
+  if(chk.error)return /invalid login/i.test(chk.error.message)?'Your current password is not right.':await why(chk.error);
+  const {error}=await sb.auth.updateUser({password:f.new});if(error)return await why(error);
   const out=await sb.auth.signOut({scope:'others'});
   toast(out.error?'Password changed. To sign out other devices, use Log out everywhere.':'Password changed');return''})},
  deskalerts(){if(!('Notification' in window)){toast('This browser does not support desktop alerts.');return}Notification.requestPermission().then(r=>{toast(r==='granted'?'Desktop alerts are on for this browser.':'Desktop alerts were not allowed.');render()})},
@@ -1654,6 +1674,7 @@ const AUTHCFG={
  'forgot':{h:'Let us get you back in',d:'Reset links work once and expire in 1 hour.',s:['Enter your email','Check your inbox','Choose a new password'],a:0},
  'reset':{h:'Nearly there',d:'Choose a strong password you have not used before.',s:['Enter your email','Check your inbox','Choose a new password'],a:2},
  'accept-invite-expired':{h:'Need a new link?',d:'Invitation links work once, so ask the studio for another.',s:['Tell us your email','The studio approves','A new link arrives'],a:0},
+ 'offline':{h:'One moment',d:'Your records are safe while the portal reconnects.',s:['You are signed in','Reach the server','Open the portal'],a:1},
  'suspended':{h:'Your account is paused',d:'Your records and earnings are safe while it is.',s:['Ask for a review','The studio replies','Back to work'],a:0}};
 const authCard=(h,sub,body)=>{const c=AUTHCFG[AS.r]||AUTHCFG.signin;return `<div class="aw"><section class="al"><div class="alogo"><img src="${document.querySelector('.logo-full').src}" alt="Twelfth Space"></div><div class="al-b"><div class="al-t"><h2>${accent(c.h)}</h2><p>${c.d}</p></div><ol class="steps">${c.s.map((x,k)=>`<li class="${k===c.a?'on':''}"><span>${k+1}</span>${x}</li>`).join('')}</ol></div></section><section class="ar"><div class="acard"><h1>${h}</h1>${sub?`<p class="muted">${sub}</p>`:''}${body}</div></section></div>`};
 const toSignin='<div class="alinks"><a href="#signin">Back to sign in</a></div>';
@@ -1678,13 +1699,29 @@ function authShow(r){
   $('#auth').innerHTML=h;window.scrollTo(0,0);
   return true}
 const aerr=m=>{const e=$('#aerr');if(e)e.textContent=m};
+/* Signed in, but the server cannot be reached: wait here and keep trying. Never show the sign-in page for this. */
+let OFFL=null;
+function showOffline(){
+  AS={r:'offline'};document.body.classList.add('authmode');closeRail();
+  $('#auth').innerHTML=authCard('Reconnecting','You are still signed in. The portal opens by itself as soon as it connects.',`<p class="muted" id="offmsg" role="status">Trying to reach the portal's server…</p><button type="button" class="btn wide" data-act="reconnect" style="margin-top:16px">Try now</button>`);
+  why(new TypeError('Failed to fetch')).then(m=>{const x=$('#offmsg');if(x)x.textContent=m.replace(/ Wait a minute.*/,"")})}
+function goOffline(then){OFFL={then:then||(()=>{}),n:0,t:0,busy:false};showOffline();waitOnline()}
+function waitOnline(){clearTimeout(OFFL.t);OFFL.t=setTimeout(reconnect,Math.min(30000,4000*++OFFL.n))}
+async function reconnect(){
+  const o=OFFL;if(!o||o.busy)return;o.busy=true;clearTimeout(o.t);const b=$('[data-act=reconnect]');if(b){b.disabled=true;b.textContent='Trying…'}
+  let ok='offline';try{const {data,error}=await sb.auth.getSession();ok=data.session?await startSession():isNet(error)?'offline':false}catch(_){}
+  o.busy=false;if(ok==='offline'){showOffline();waitOnline();return}
+  OFFL=null;if(ok)o.then();render()}
+ACT.reconnect=()=>{reconnect()};
+window.addEventListener('online',()=>{if(OFFL)reconnect()});
 async function startSession(){
-  const {data:{user}}=await sb.auth.getUser();if(!user)return false;
+  const {data:{user},error:ue}=await sb.auth.getUser();if(!user)return isNet(ue)?'offline':false;
   const {data:p,error}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
-  if(error||!p){await sb.auth.signOut();toast('This account is not set up for the portal.');return false}
+  if(error)return'offline';
+  if(!p){await sb.auth.signOut();toast('This account is not set up for the portal.');return false}
   if(p.status!=='active'){location.hash='suspended';await sb.auth.signOut();return false}
   ME=user.id;MEP=p;ROLE=p.role==='partner'?'partner':'admin';
-  try{await loadAll()}catch(e){toast(nice(e))}
+  try{await loadAll()}catch(e){if(isNet(e)){ME=null;MEP=null;ROLE=null;resetD();return'offline'}toast(nice(e))}
   startAlerts();startChatLive();
   return true}
 document.addEventListener('submit',async e=>{
@@ -1693,16 +1730,17 @@ document.addEventListener('submit',async e=>{
   if(id==='signinform'){const em=(f.email||'').trim().toLowerCase();
     if(!MAIL.test(em))return aerr('Enter a valid email address.');
     if(!(f.cur||''))return aerr('Enter your password.');
-    busy(true);const {error}=await sb.auth.signInWithPassword({email:em,password:f.cur});
-    if(error){busy(false);if(/banned/i.test(error.message)){location.hash='suspended';return}return aerr(/invalid login/i.test(error.message)?'That email and password do not match.':nice(error))}
-    const ok=await startSession();busy(false);if(ok)location.hash=ROLE+'-dashboard';return}
+    busy(true);btn.textContent='Signing in…';const {error}=await sb.auth.signInWithPassword({email:em,password:f.cur});
+    const msg=error&&isNet(error)?await why(error):'';
+    if(error){busy(false);btn.textContent='Sign in';if(msg)return aerr(msg);if(/banned/i.test(error.message)){location.hash='suspended';return}return aerr(/invalid login/i.test(error.message)?'That email and password do not match.':nice(error))}
+    const ok=await startSession();busy(false);btn.textContent='Sign in';if(ok==='offline')return goOffline();if(ok)location.hash=ROLE+'-dashboard';return}
   if(id==='forgotform'){const em=(f.email||'').trim().toLowerCase();if(!MAIL.test(em))return aerr('Enter a valid email address.');
-    busy(true);const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:BASE});busy(false);if(error)return aerr(/rate limit|security purposes|too many/i.test(error.message)?'Too many reset emails were asked for. Wait a while, then try again.':nice(error));AS.sent=true;authShow('forgot');return}
+    busy(true);const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:BASE});busy(false);if(error)return aerr(/rate limit|security purposes|too many/i.test(error.message)?'Too many reset emails were asked for. Wait a while, then try again.':await why(error));AS.sent=true;authShow('forgot');return}
   if(id==='acceptform'&&(!(f.fn||'').trim()||!(f.ln||'').trim()))return aerr('Enter your first and last name.');
   const bad=pwRules(f.new||'').find(x=>!x[1]);
   if(bad)return aerr('Your password needs: '+bad[0].toLowerCase()+'.');
   if(f.new2!==undefined&&f.new!==f.new2)return aerr('The two passwords do not match.');
-  if(id==='resetform'){busy(true);const {error}=await sb.auth.updateUser({password:f.new});busy(false);if(error)return aerr(nice(error));AS.done=true;authShow('reset');return}
+  if(id==='resetform'){busy(true);const {error}=await sb.auth.updateUser({password:f.new});busy(false);if(error)return aerr(await why(error));AS.done=true;authShow('reset');return}
   if(!f.terms)return aerr('Please agree to the terms to continue.');
   const full=((f.fn||'').trim()+' '+(f.ln||'').trim()).trim();busy(true);
   const {error}=await sb.auth.updateUser({password:f.new,data:{full_name:full}});
@@ -2285,6 +2323,7 @@ const notesPage=()=>{const L=notesFor(role()),un=L.filter(n=>n.n).length,home=ro
 PG['admin-notifications']=notesPage;PG['partner-notifications']=notesPage;
 function render_(){
   CUR_Q=null;if(!BOOTED)return;route=location.hash.slice(1);document.body.classList.toggle('not-owner',!!MEP&&MEP.role==='accounts');
+  if(!ME&&OFFL){if(!$('#offmsg'))showOffline();return}
   if(!ME){if(!OPEN_ROUTES.includes(route)){location.replace('#signin');return}authShow(route);return}
   if(!(route.startsWith(role()+'-')||route==='reset'||route==='accept-invite'||route==='join')){location.replace('#'+role()+'-dashboard');return}
   if(hubRoute(route))return;
@@ -2400,9 +2439,12 @@ async function boot(){
   $('#auth').innerHTML='<div class="aw"><section class="ar" style="grid-column:1/-1"><div class="acard"><p class="muted">Loading the portal…</p></div></section></div>';
   const jm=/^#join=([A-Za-z0-9_-]{16,256})$/.exec(BOOT_HASH);if(jm){JOIN=jm[1];history.replaceState(null,'',BASE+'#join')}
   const lt=(/[#&]type=([a-z]+)/.exec(BOOT_HASH)||[])[1],le=/[#&]error(_code)?=/.test(BOOT_HASH);
-  let sess=null;try{sess=(await sb.auth.getSession()).data.session}catch(_){}
-  BOOTED=true;S.open=false;
-  if(sess&&await startSession()){if(lt==='invite')location.replace('#accept-invite');else if(lt==='recovery')location.replace('#reset')}
+  const slow=setTimeout(()=>{const x=$('#auth .muted');if(x)x.textContent='Still connecting. This is taking longer than usual…'},5000);
+  let sess=null,off=false;try{const {data,error}=await sb.auth.getSession();sess=data.session;off=!sess&&isNet(error)}catch(_){}
+  const after=()=>{if(lt==='invite')location.replace('#accept-invite');else if(lt==='recovery')location.replace('#reset')};
+  const ok=sess?await startSession():off?'offline':false;clearTimeout(slow);BOOTED=true;S.open=false;
+  if(ok==='offline'){goOffline(after);return}
+  if(ok)after();
   else if(le)location.replace('#'+(lt==='recovery'?'forgot':'accept-invite-expired'));
   render();
 }
