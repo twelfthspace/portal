@@ -108,6 +108,7 @@ async function run(who) {
     await page.evaluate(() => { location.hash = 'admin-payments' }); await page.waitForTimeout(200);
     writes.push('accounts can record payments: ' + await page.evaluate(() => [...document.querySelectorAll('[data-act=payment]')].some(b => b.offsetParent !== null)));
     await page.evaluate(() => { location.hash = 'admin-partners' }); await page.waitForTimeout(200);
+    await page.evaluate(() => { location.hash = 'admin-partner-' + document.querySelector('.face[href]')?.getAttribute('href').split('partner-').pop() }); await page.waitForTimeout(200);
     writes.push('accounts can view as partner: ' + await page.evaluate(() => [...document.querySelectorAll('[data-act=viewas]')].some(b => b.offsetParent !== null)));
   } else if (me.role === 'admin') {
     await page.evaluate(() => { location.hash = 'admin-settings' }); await page.waitForTimeout(250);
