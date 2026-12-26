@@ -1402,6 +1402,8 @@ a.drow:hover{background:#eae8f7}
 .hbar{padding:7px;gap:0;margin-left:auto}.hib{width:40px;height:44px;border-radius:14px}.hib:hover{background:#fff}.hbar [data-atins],.hhint{display:none}.hsend{width:46px;height:46px;border-radius:17px;margin-left:6px}
 .hcmp-off{border:0;background:#f4f3fa;margin:0 22px 22px;border-radius:24px;padding:17px 20px}.htyping{padding:0 28px}
 .hann{padding:6px 22px 22px}.hub .ptop{display:none}.hub .post .tag{margin-left:0}.hub .posts .post,.hub .posts .post:first-child{background:#f4f3fa;border-radius:28px}.hub .posts .post:first-child h2,.hub .posts .post h2{font-size:clamp(24px,2.4vw,34px)}
+@media (min-width:900px){.canvas:has(.hub){padding-bottom:22px}#view:has(.hub){padding-bottom:0}.hub,.hub.th{min-height:380px;height:calc(100dvh - 192px)}}
+@media (min-width:900px) and (max-height:860px){#view:has(.hub) .ptitle{display:none}.hub,.hub.th{height:calc(100dvh - 118px)}.hday{margin:14px 28px 10px}}
 @media (max-width:1279px){.hub.th{grid-template-columns:minmax(0,1fr) minmax(300px,350px)}}
 @media (max-width:1100px){.hub{grid-template-columns:270px minmax(0,1fr)}}
 @media (max-width:899px){.hub,.hub.th{grid-template-columns:minmax(0,1fr);border-radius:30px;height:calc(100dvh - 180px)}.hside{padding:14px 10px}
@@ -2208,7 +2210,9 @@ function hubSnap(){const ae=document.activeElement,b=$('#hmsgs'),t=$('#hthb');
   return {f:ae&&ae.classList&&ae.classList.contains('hin')?{c:ae.dataset.ctx,s:ae.selectionStart,e:ae.selectionEnd}:null,
     near:b?b.scrollHeight-b.scrollTop-b.clientHeight<90:true,st:b?b.scrollTop:0,tnear:t?t.scrollHeight-t.scrollTop-t.clientHeight<90:true,tst:t?t.scrollTop:0,key:S._hk,th:S._th}}
 function hubRestore(s){const b=$('#hmsgs'),t=$('#hthb');
-  if(b)b.scrollTop=(s.key!==hubKey()||s.near||S._stick)?b.scrollHeight:s.st;
+  if(b){const end=s.key!==hubKey()||s.near||S._stick;b.scrollTop=end?b.scrollHeight:s.st;
+    /* letters and photos that arrive late make the conversation taller: stay on the newest message until the reader scrolls */
+    if(end){let on=true;const down=()=>{if(on&&b.isConnected)b.scrollTop=b.scrollHeight};['wheel','touchmove','keydown'].forEach(e=>b.addEventListener(e,()=>{on=false},{passive:true,once:true}));requestAnimationFrame(down);setTimeout(down,300);setTimeout(down,1200);if(document.fonts)document.fonts.ready.then(down)}}
   if(t)t.scrollTop=(s.th!==S.thread||s.tnear||S._stick)?t.scrollHeight:s.tst;
   S._hk=hubKey();S._th=S.thread;S._stick=false;
   document.querySelectorAll('.hin').forEach(grow);
