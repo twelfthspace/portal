@@ -33,7 +33,7 @@ const SCHEMA = [
   "clients (id TEXT PRIMARY KEY, name TEXT NOT NULL CHECK (length(trim(name)) > 0), contact TEXT, email TEXT, partner_id TEXT NOT NULL REFERENCES profiles (id), created_at TEXT NOT NULL)",
   "projects (id TEXT PRIMARY KEY, client_id TEXT NOT NULL REFERENCES clients (id), name TEXT NOT NULL CHECK (length(trim(name)) > 0), budget INT NOT NULL CHECK (budget > 0), rate_bp INT NOT NULL CHECK (rate_bp BETWEEN 1 AND 10000), status TEXT NOT NULL DEFAULT 'not_started' CHECK (status IN ('not_started','in_progress','on_hold','completed','cancelled')), created_at TEXT NOT NULL)",
   /* partner_id and rate_bp are copied from the project when the payment is recorded, so later changes never rewrite past commission */
-  "payments (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects (id), partner_id TEXT NOT NULL REFERENCES profiles (id), rate_bp INT NOT NULL CHECK (rate_bp BETWEEN 1 AND 10000), received_on TEXT NOT NULL, amount INT NOT NULL CHECK (amount > 0), tax INT NOT NULL DEFAULT 0 CHECK (tax >= 0), refunded INT NOT NULL DEFAULT 0 CHECK (refunded >= 0), reversed INT NOT NULL DEFAULT 0, method TEXT NOT NULL CHECK (method IN ('mobile_money','bank_transfer','cash')), reference TEXT NOT NULL CHECK (length(trim(reference)) > 0), commission INT GENERATED ALWAYS AS (CASE WHEN reversed THEN 0 ELSE max(0, amount - tax - refunded) * rate_bp / 10000 END) VIRTUAL, recorded_by TEXT, created_at TEXT NOT NULL, CHECK (tax <= amount), CHECK (refunded <= amount - tax))",
+  "payments (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects (id), partner_id TEXT NOT NULL REFERENCES profiles (id), rate_bp INT NOT NULL CHECK (rate_bp BETWEEN 1 AND 10000), received_on TEXT NOT NULL, amount INT NOT NULL CHECK (amount > 0), tax INT NOT NULL DEFAULT 0 CHECK (tax >= 0), refunded INT NOT NULL DEFAULT 0 CHECK (refunded >= 0), reversed INT NOT NULL DEFAULT 0, method TEXT NOT NULL CHECK (method IN ('mobile_money','bank_transfer','cash')), reference TEXT NOT NULL CHECK (length(trim(reference)) > 0), commission INT NOT NULL DEFAULT 0, recorded_by TEXT, created_at TEXT NOT NULL, CHECK (tax <= amount), CHECK (refunded <= amount - tax))",
   "payouts (id TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE, partner_id TEXT NOT NULL REFERENCES profiles (id), paid_on TEXT NOT NULL, amount INT NOT NULL CHECK (amount > 0), method TEXT NOT NULL CHECK (method IN ('mobile_money','bank_transfer')), reference TEXT NOT NULL CHECK (length(trim(reference)) > 0), account_mask TEXT, voided INT NOT NULL DEFAULT 0, recorded_by TEXT, created_at TEXT NOT NULL)",
   "adjustments (id TEXT PRIMARY KEY, partner_id TEXT NOT NULL REFERENCES profiles (id), amount INT NOT NULL CHECK (amount <> 0), reason TEXT NOT NULL CHECK (length(trim(reason)) >= 3), created_on TEXT NOT NULL, created_by TEXT, created_at TEXT NOT NULL)",
   "referrals (id TEXT PRIMARY KEY, partner_id TEXT NOT NULL REFERENCES profiles (id), business TEXT NOT NULL CHECK (length(trim(business)) > 0), email TEXT, budget INT NOT NULL DEFAULT 0 CHECK (budget >= 0), status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','flagged','approved','rejected')), decision_note TEXT, client_id TEXT REFERENCES clients (id), created_at TEXT NOT NULL)",
@@ -56,6 +56,7 @@ function db(): PDO {
   if ($p) return $p;
   $dir = data_dir();
   if (!is_dir($dir)) mkdir($dir, 0700, true);
+  if (live()) { ini_set('log_errors', '1'); ini_set('error_log', "$dir/errors.txt"); }
   $p = new PDO("sqlite:$dir/portal.sqlite", null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
   $p->exec('PRAGMA busy_timeout = 10000');
   $p->exec('PRAGMA foreign_keys = ON');
@@ -65,6 +66,9 @@ function db(): PDO {
     foreach (SCHEMA as $t) $p->exec("CREATE TABLE IF NOT EXISTS $t");
     foreach (['payments_method_ref ON payments (method, lower(reference))', 'payouts_method_ref ON payouts (method, lower(reference))'] as $i) $p->exec("CREATE UNIQUE INDEX IF NOT EXISTS $i");
     foreach (['payments (partner_id)', 'messages (partner_id, created_at)', 'community_messages (channel_id, created_at)', 'notifications (user_id, n)', 'message_reactions (message_type, message_id)', 'attempts (k, at)'] as $n => $i) $p->exec("CREATE INDEX IF NOT EXISTS ix$n ON $i");
+    /* Commission always follows the payment. Triggers, because the server's SQLite may be too old for generated columns. */
+    foreach (['i' => 'INSERT', 'u' => 'UPDATE OF amount, tax, refunded, reversed, rate_bp'] as $n => $on)
+      $p->exec("CREATE TRIGGER IF NOT EXISTS commission_$n AFTER $on ON payments BEGIN UPDATE payments SET commission = CASE WHEN reversed THEN 0 ELSE max(0, amount - tax - refunded) * rate_bp / 10000 END WHERE id = new.id; END");
     $p->exec('PRAGMA user_version = 1');
     $p->exec('COMMIT');
   }
@@ -179,7 +183,10 @@ function keep_day(): void {
   if (is_file($f)) return;
   if (!is_dir($dir)) mkdir($dir, 0700, true);
   $tmp = $f . '.' . bin2hex(random_bytes(4));
-  run('VACUUM INTO ?', [$tmp]); rename($tmp, $f);
+  $from = new SQLite3(data_dir() . '/portal.sqlite', SQLITE3_OPEN_READONLY); $to = new SQLite3($tmp);
+  $done = $from->backup($to); $from->close(); $to->close();
+  if (!$done) { @unlink($tmp); throw new Exception('the daily copy failed'); }
+  rename($tmp, $f);
   $all = glob("$dir/portal-*.sqlite"); sort($all);
   foreach (array_slice($all, 0, -KEEP_DAYS) as $x) unlink($x);
 }
