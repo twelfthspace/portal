@@ -1313,24 +1313,13 @@ a.drow:hover{background:#eae8f7}
 .wallet.w-bank{background:#443968!important;color:#f8f5ff!important}
 .wallet::before,.wallet::after{display:none!important}
 /* statement */
-.statement .sthead{padding:26px 28px;margin:-6px -6px 0;border-radius:24px;background:linear-gradient(135deg,#d2b8ff 0%,#ebe0ff 55%,#f8f5ff 100%)}
-.statement .sthead h2{font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:-.02em}
-.statement .sthead .eyebrow{color:#443968;font-weight:600}
-.statement>.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0!important}
-.statement>.kv>div{border-radius:20px;padding:16px 18px;background:var(--canvas);border:0}
-.statement>.kv>div:nth-child(2){background:#d6d5f5}.statement>.kv>div:nth-child(4){background:#443968;color:#f8f5ff}.statement>.kv>div:nth-child(4) span{color:rgba(248,245,255,.75)}
-.statement>.kv b{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:22px}
-@media print{.statement .sthead{background:none!important;padding:0;margin:0}.statement>.kv>div{background:none!important;color:#000!important;border:1px solid #ccc}}
 @media (max-width:1100px){.dgrid2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){
  .drow{padding:12px;gap:12px}.dri{width:36px;height:36px}
- .statement>.kv{grid-template-columns:repeat(2,minmax(0,1fr))}
- .statement .sthead{padding:20px}
  .nempty{padding:44px 20px;border-radius:26px}
  .fchip{height:40px;font-size:13.5px;padding-left:14px}
 }
 @media (max-width:560px){.dtiles .tile b{font-size:clamp(22px,6.6vw,30px);overflow:visible;text-overflow:clip}.dtiles .tile b .tt{font-size:20px}}
-@media (max-width:720px){.statement>.kv b{font-size:18px;white-space:nowrap}.statement>.kv>div{padding:14px}}
 
 /* phone sign-in / sign-up: give it room to breathe */
 @media (max-width:900px){
@@ -1377,6 +1366,86 @@ a.drow:hover{background:#eae8f7}
 @keyframes skp{50%{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
 @media (max-width:720px){.sk-r{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-r .sk{height:104px}}
+/* messages */
+.hub{height:calc(100dvh - 218px)}
+.hub{background:none;border:0;border-radius:0;gap:18px;grid-template-columns:330px minmax(0,1fr);overflow:visible}
+.hub.th{grid-template-columns:300px minmax(0,1fr) minmax(300px,360px)}
+.hside{background:none;border:0;padding:0 2px 8px;gap:4px}
+.hs-top{flex-direction:row;gap:10px;padding:0;margin:0;border:0}
+.htl{flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:16px 18px;border-radius:28px;background:#d2b8ff;color:#443968;text-align:left;transition:background .2s,transform .2s}
+.htl+.htl{background:#dedcf8}.htl b{font-family:var(--serif);font-weight:400;font-size:46px;line-height:.85;font-variant-numeric:lining-nums}.htl span{font-size:14px;font-weight:600;line-height:1.15;text-align:right}
+.htl:active{transform:scale(.97)}.htl.on,.htl+.htl.on{background:#443968;color:#fff}
+.hs-h{padding:20px 6px 6px;font:600 24px/1.1 var(--hfont);letter-spacing:-.04em;text-transform:none;color:#443968}.hs-h em{font-family:var(--serif);font-weight:400;font-style:italic;font-size:1.1em;letter-spacing:-.01em}
+.hs-h button{width:44px;height:44px;margin:-8px 0;border-radius:14px;background:#dedcf8}.hs-h button:hover{background:#d2b8ff}
+.hsi{min-height:70px;padding:10px 12px;gap:13px;border-radius:26px;color:#443968;transition:background .2s;flex:none}.hsi:hover{background:#e6e4fa}.hsi.on,.hsi.on:hover{background:#443968;color:#fff}
+.hsi .hava .av,.hhd .hava .av{width:48px;height:48px;font-size:15px}.hsi .nm,.hsi.un .nm{display:grid;gap:2px;font-weight:400;white-space:normal}.hsi .nm b{font-size:16px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hsi .nm small{font-size:14px;color:#6a6286;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsi.un .nm small{color:#443968;font-weight:600}.hsi.on .nm small,.hsi.on time{color:#dedcf8}
+.hsi-r{flex:none;align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:5px}.hsi time{font-size:12.5px;color:#6a6286}.hsi .hcnt{background:#8e65e5;color:#fff;height:22px;min-width:22px}
+.hsh{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#dedcf8;color:#443968;font:400 28px/1 var(--serif)}.hsi:nth-of-type(even) .hsh{background:#d2b8ff}
+.hmain,.hthr{background:#fff;border:0;border-radius:34px;overflow:hidden}
+.hhd{min-height:92px;padding:18px 26px;gap:14px;border:0;background:#d2b8ff}.hthr .hhd{background:#dedcf8}
+.hhd h2{font:600 clamp(24px,2.4vw,34px)/1.1 var(--hfont);letter-spacing:-.045em;color:#443968;display:block}.hhd h2 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em;font-size:1.1em;line-height:.9}
+.hhd p{font-size:14px;color:#443968;margin-top:2px}.hhd .hsh{background:#fff}.hmeta{color:#443968;font-size:14px}.hhd .btn.line,.hhd .ibtn{background:#fff;border:0;min-height:44px}.hhd .btn.line{border-radius:999px;padding:0 18px}.hback{width:44px;height:44px;background:rgba(255,255,255,.6)}
+.hscroll{padding:14px 0 16px}
+.hnote{margin:4px 26px 0;font-size:13.5px;color:#6a6286;max-width:60ch}
+.hopn{padding:clamp(20px,3vw,40px) 26px 18px}.hopn h3{font:600 clamp(36px,4.6vw,66px)/1 var(--hfont);letter-spacing:-.045em;color:#443968;max-width:12ch}.hopn h3 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.02em;font-size:1.08em;line-height:.85}.hopn p{margin-top:12px;font-size:15px;max-width:44ch}
+.hopn-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.hopn-b button{min-height:46px;padding:10px 18px;border-radius:20px 20px 20px 6px;background:#e6e4fa;color:#443968;font-size:15px;font-weight:600;text-align:left;transition:background .2s}.hopn-b button:hover{background:#d2b8ff}
+.hday{margin:22px 26px 12px;font:italic 400 26px/1 var(--serif);color:#443968;justify-content:center}.hday:before,.hday:after{display:none}.hday span{padding:0;border:0;background:none}
+.hmsg{padding:8px 26px;grid-template-columns:40px minmax(0,1fr)}.hmsg.cmp{padding-top:2px;padding-bottom:2px}.hmsg:hover{background:none}
+.hmsg.ment{background:none;box-shadow:none}.hmsg.ment .htx{background:#d2b8ff}
+.hb{display:flex;flex-direction:column;align-items:flex-start}.hh{margin-bottom:5px}.hh .tag{border:0;background:none;padding:0;height:auto}.hh .tag:before,.hh .tag i{display:none}
+.htx{padding:11px 17px 12px;border-radius:8px 24px 24px 24px;background:#eeecfa;font-size:15.5px;line-height:1.45;color:#332a52;max-width:min(620px,92%)}.cmp .htx{border-radius:24px}
+.hmsg.mine{grid-template-columns:minmax(0,1fr)}.mine .hl{display:none}.mine .hb{align-items:flex-end}.mine .hh>b,.mine .hh .tag{display:none}
+.mine .htx{background:#443968;color:#fff;border-radius:24px 24px 8px 24px}.mine .htx a{color:#d2b8ff}.mine .htx code{background:rgba(255,255,255,.18)}.mine .htx .men{background:rgba(255,255,255,.18);color:#fff}.mine .htx .hed{color:#dedcf8}
+.mine .hatts{align-items:flex-end}.mine .hedit{width:min(620px,100%)}
+.hacts{top:-12px;border:0;background:#dedcf8;border-radius:16px;z-index:2}.hacts button{width:36px;height:36px}.hacts button:hover{background:#fff}
+@media (hover:none){.hmsg .hacts,.hmsg:hover .hacts,.hmsg:focus-within .hacts{display:none}.hmsg.tap .hacts{position:static;display:flex;margin:4px 0 0 52px;padding:3px;background:#dedcf8;width:max-content;max-width:100%}.hmsg.mine.tap .hacts{margin:4px 0 0;justify-self:end}.hmsg.tap .hacts button{width:40px;height:40px}}
+.hre{height:34px;border:0;background:#f2f0fb}.hre.me{background:#d2b8ff;border:0}.hre.me span{color:#443968}
+.hrep{padding:6px 12px 6px 4px;min-height:40px}.hrep:hover{background:#f2f0fb;box-shadow:none}.hvoice,.hfile{border:0;background:#f2f0fb;border-radius:24px}.hvoice{padding:8px 16px 8px 8px}.himg{border:0;border-radius:24px}
+.hai{border:0;background:#f2f0fb;border-radius:26px;padding:16px 18px;margin:8px 26px;width:calc(100% - 52px)}.hai:hover{background:#dedcf8}.hai-w{font-size:13.5px}.hai-b>span:last-child{font-size:15px}
+.hcmp,.hcmp:focus-within{margin:0 18px 18px;border:0;border-radius:26px;background:#f2f0fb}.hcmp:focus-within{background:#e6e4fa}.hin{font-size:16px;padding:16px 20px 4px}.hin:focus,.hin:focus-visible{outline:0;box-shadow:none}.hin::placeholder{color:#6a6286}.hbar{padding:4px 10px 10px 12px}.hib{width:42px;height:42px;border-radius:14px}.hib:hover{background:#fff}.hsend{width:48px;height:48px;border-radius:18px}
+.hcmp-off{border:0;background:#f2f0fb;margin:0 18px 18px;border-radius:26px;padding:18px 20px}.hhint{display:none}.hann{padding:18px 22px}.htyping{padding:0 26px}
+@media (max-width:1279px){.hub.th{grid-template-columns:minmax(0,1fr) minmax(300px,360px)}}
+@media (max-width:1100px){.hub{grid-template-columns:270px minmax(0,1fr);gap:14px}.hsi .hava .av,.hsi .hsh{width:42px;height:42px}}
+@media (max-width:899px){.hub,.hub.th{grid-template-columns:minmax(0,1fr);border-radius:0}.hside{padding-bottom:0}
+ .hub.v-list .hsi.on,.hub.v-list .hsi.on:hover{background:none;color:#443968}.hub.v-list .hsi.on:active{background:#e6e4fa}.hub.v-list .hsi.on.un .nm{color:#443968}.hub.v-list .hsi.on .nm small,.hub.v-list .hsi.on time{color:#6a6286}.hub.v-list .htl.on{background:#d2b8ff;color:#443968}.hub.v-list .htl+.htl.on{background:#dedcf8}
+ #view:has(.hub.v-conv) .ptitle,#view:has(.hub.v-thread) .ptitle{display:none}.hub.v-conv,.hub.v-thread,.hub.v-conv.th,.hub.v-thread.th{height:calc(100dvh - 88px)}
+ .canvas:has(.hub){padding-bottom:12px}#view:has(.hub){padding-bottom:0}
+ .hmain,.hthr{border-radius:30px}.hhd{min-height:78px;padding:14px 14px;gap:11px}.hhd h2{font-size:23px}.hhd p{font-size:13.5px}.hhd .btn.line{padding:0 14px;font-size:13.5px}
+ .hmsg{padding:7px 14px}.hmsg.mine{grid-template-columns:minmax(0,1fr)}.hday{margin:18px 14px 10px}.hnote{margin:4px 16px 0}.hopn{padding:20px 16px 14px}.hcmp,.hcmp:focus-within,.hcmp-off{margin:0 10px 10px}.hai{margin:6px 12px;width:calc(100% - 24px)}.hann{padding:12px}}
+.hub .ptop{display:none}.hb,.hatts{min-width:0;max-width:100%}.hatts{width:100%}.hb>*{max-width:100%}.hsi.on.dim .nm{opacity:1}.hvp svg{display:none}.hub .post h2 .tag,.hub .post .tag{margin-left:0}
+@media (max-width:899px){.hvp{width:44px;height:44px;padding:0!important;display:grid!important;place-items:center;flex:none}.hvp svg{display:block}.hvp span{display:none}}
+/* payments */
+.spl{container-type:inline-size;background:#dedcf8;border-radius:34px;padding:clamp(24px,2.8vw,40px);color:#443968;margin-bottom:22px}.spl .wt{margin:0}
+.spl-n{font-family:var(--serif);font-size:min(168px,calc(190cqi / var(--n)));line-height:.95;letter-spacing:-.02em;white-space:nowrap;margin:clamp(14px,2vw,26px) 0 clamp(20px,2.4vw,32px);font-variant-numeric:lining-nums}.spl-n small{display:block;font:600 16px/1 var(--f);letter-spacing:0;margin-bottom:8px}
+.spl-b{display:flex;gap:8px}.spl-b>*{flex:1 1 0;min-width:max-content;padding:20px 24px 18px;border-radius:26px;display:grid;gap:12px;align-content:space-between;min-height:132px;transition:background .2s;animation:splin .6s cubic-bezier(.2,.7,.2,1) both}@keyframes splin{from{flex-grow:.5;opacity:0}}
+.spl-b span{font-size:15px;font-weight:600}.spl-b b{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.8vw,42px);line-height:1;white-space:nowrap;font-variant-numeric:lining-nums}.spl-b b small{font:600 12.5px/1 var(--f);margin-right:6px}
+.spl-s{background:#443968;color:#fff}.spl-p{background:#c4a4fb;color:#443968}a.spl-p:hover{background:#d2b8ff}.spl-o{background:#fff;color:#443968}
+.rcp-h{margin:30px 4px 14px;color:#443968}.rcp-h em{font:italic 400 clamp(34px,3.6vw,50px)/1 var(--serif);letter-spacing:-.02em}
+.rcps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px 16px;align-items:start}
+.rcp{position:relative;color:#443968;background:#fff;border-radius:26px 26px 0 0;overflow:hidden;transform-origin:50% 0;transition:transform .35s cubic-bezier(.2,.7,.2,1);--z:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100%;-webkit-mask:var(--z);mask:var(--z)}
+@media (hover:hover){.rcp:hover{transform:rotate(-1.4deg)}.rcp:nth-child(even):hover{transform:rotate(1.4deg)}.rcp.op:hover{transform:none}}
+.rcp-t{display:flex;flex-direction:column;width:100%;min-height:236px;padding:20px 22px 20px;text-align:left;color:inherit;cursor:pointer}.rcp-t:focus-visible{outline:3px solid #8e65e5;outline-offset:-5px;border-radius:24px}
+.rcp-d{display:flex;align-items:baseline;gap:9px;font-size:14.5px;font-weight:600;margin-bottom:14px}.rcp-d b{font-family:var(--serif);font-weight:400;font-size:46px;line-height:.85;font-variant-numeric:lining-nums}
+.rcp-c{font-size:17px;font-weight:600;line-height:1.25;letter-spacing:-.015em}.rcp-p{margin:4px 0 18px;font-size:14px;line-height:1.35;color:#6a6286;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rcp-a{margin-top:auto;font-family:var(--serif);font-size:44px;line-height:1;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:lining-nums}.rcp-a small{display:block;font:600 12.5px/1 var(--f);margin-bottom:5px;letter-spacing:0}
+.rcp-b{background:#e6e4fa;padding:16px 22px 30px;font-size:14.5px}.rcp-b p b{font-weight:600}.rcps>.rcp:nth-child(3n+2) .rcp-b{background:#d2b8ff}.rcp.op .rcp-b{padding-top:20px}
+.rcp-b dl{display:grid;gap:10px;margin:16px 0}.rcp-b dl div{display:flex;justify-content:space-between;gap:14px}.rcp-b dt{flex:none}.rcp-b dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere;min-width:0}
+.rcp-l{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rcp-l>*{display:grid;place-items:center;min-height:46px;padding:4px 8px;border-radius:16px;background:#443968;color:#fff;font-weight:600;font-size:14px;text-align:center}.rcp-l>*+*{background:#fff;color:#443968}
+.rcp.rv .rcp-a{opacity:.4;text-decoration:line-through;text-decoration-thickness:2px}.rcp-s{position:absolute;right:18px;top:26px;transform:rotate(-12deg);font:italic 400 36px/1 var(--serif);color:#b4532f}.rv .rcp-c,.rv .rcp-p{opacity:.55}.rcps>.rcp.rv .rcp-b{background:#f4e3da}
+@media (max-width:640px){.spl{border-radius:30px}.spl-b{flex-direction:column}.spl-b>*{flex:none;min-width:0;min-height:0;grid-template-columns:1fr auto;align-items:center;padding:18px 20px;border-radius:22px}.spl-b .spl-s{min-height:104px}
+ .rcps{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.rcp.op{grid-column:1/-1}.rcp-t{min-height:226px;padding:16px}.rcp-b{padding:14px 16px 26px}.rcp-d{flex-wrap:wrap;gap:4px 8px;font-size:13.5px}.rcp-c{font-size:16px;overflow-wrap:anywhere}.rcp-a{font-size:34px}.rcp-s{top:24px;right:12px;font-size:30px}.rv .rcp-d{font-size:0}.rcps{grid-auto-flow:dense}}
+@media (max-width:359px){.rcp-t{padding:14px}.rcp-a{font-size:30px}.rcp-s{font-size:23px;top:18px}.spl-b>*{padding:16px}.spl-b b{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.rcp,.spl-b>*{transition:none;animation:none}.rcp:hover{transform:none!important}}
+/* statement */
+.stm{background:#fff;border-radius:34px;overflow:hidden;color:#443968}.stm-h{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;background:#d2b8ff;padding:clamp(24px,3.6vw,48px)}
+.stm-h h2{font:600 clamp(42px,6.4vw,92px)/.95 var(--hfont);letter-spacing:-.05em;overflow-wrap:anywhere}.stm-h h2 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.02em;font-size:1.06em;line-height:.85}.stm-h p{margin-top:12px;font-size:15px;overflow-wrap:anywhere}.stm-p{line-height:1.5;font-weight:600}
+.stm-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:clamp(24px,3vw,40px) clamp(24px,3.6vw,48px) 6px}.stm-n span{font-size:15px;font-weight:600}.stm-n b{display:block;margin-top:8px;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,50px);line-height:1;white-space:nowrap;font-variant-numeric:lining-nums}.stm-n b i{display:block;font:600 13px/1.2 var(--f);margin-bottom:5px}.stm-a{text-align:right}.stm-a i{font:600 12px/1 var(--f);margin-right:3px}
+.stm-m{padding:clamp(26px,3vw,42px) clamp(24px,3.6vw,48px) 0}.stm-m h3{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:12px}.stm-m h3 em{font:italic 400 clamp(32px,3.6vw,50px)/1 var(--serif)}.stm-m h3 span{font-size:15px;font-weight:600;white-space:nowrap}
+.stm-r{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 0;break-inside:avoid}.stm-d{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;font-variant-numeric:lining-nums}.stm-r div b{display:block;font-size:16px;font-weight:600}.stm-r small{display:block;margin-top:2px;font-size:14px;color:#6a6286;overflow-wrap:anywhere}.stm-a{font-family:var(--serif);font-weight:400;font-size:25px;white-space:nowrap;font-variant-numeric:lining-nums}
+.stm-f{padding:clamp(26px,3vw,40px) clamp(24px,3.6vw,48px) clamp(26px,3.4vw,44px);font-size:14px;color:#6a6286;max-width:74ch}
+@media (max-width:640px){.stm-n{grid-template-columns:repeat(2,minmax(0,1fr))}.stm-n div:last-child{grid-column:1/-1;order:-1}.stm-n div:last-child b{font-size:46px}.stm-a i{display:none}.stm-r{grid-template-columns:40px minmax(0,1fr) auto;gap:10px}.stm-d{font-size:30px}.stm-a{font-size:20px}}
+@media print{.stm{border-radius:0}.stm-h{background:none;padding:0 0 18px}.stm-h h2{font-size:44px}.stm-n{grid-template-columns:repeat(3,minmax(0,1fr));padding:0 0 6px}.stm-n b{font-size:28px!important}.stm-m,.stm-f{padding-left:0;padding-right:0}.stm-m h3{break-after:avoid}.stm-m h3 em{font-size:28px}.stm-r{padding:6px 0}.stm-d{font-size:24px}.stm-a{font-size:18px}}
 </style>
 </head>
 <body>
@@ -2171,7 +2240,7 @@ function msgHtml(m,ctx,compact){
   const replies=ctx==='ch'?D.cm.filter(x=>x.parent===m.id):[];
   const ed=S.editing===key;
   const acts=`<div class="hacts" role="toolbar" aria-label="Message actions">${HUB_QUICK.slice(0,3).map(e=>`<button type="button" data-react="${key}|${e}" aria-label="React ${e}">${e}</button>`).join('')}<button type="button" data-emopick="react|${key}" aria-label="More reactions" title="React">${ic('smile',16)}</button>${ctx==='ch'?`<button type="button" data-thread="${m.id}" aria-label="Reply in thread" title="Reply in thread">${ic('reply',16)}</button>`:''}${mine&&m.body?`<button type="button" data-medit="${key}" aria-label="Edit message" title="Edit">${ic('pencil',15)}</button>`:''}${mine||adm?`<button type="button" data-mdel="${key}" aria-label="Delete message" title="Delete">${ic('trash',15)}</button>`:''}</div>`;
-  return `<div class="hmsg ${compact?'cmp':''} ${men?'ment':''} ${ed?'editing':''}" id="m-${m.id}">
+  return `<div class="hmsg ${mine?'mine':''} ${compact?'cmp':''} ${men?'ment':''} ${ed?'editing':''}" id="m-${m.id}">
   <div class="hl">${compact?`<span class="hts">${hhmm(m.at)}</span>`:hav(m.sid)}</div>
   <div class="hb">${compact?'':`<div class="hh"><b>${esc(nameOfId(m.sid))}</b>${isAdm?tag(roleOfId(m.sid)==='accounts'?'Studio · Accounts':'Studio','sky'):''}<time datetime="${new Date(m.at).toISOString()}">${hhmm(m.at)}</time>${m.edited?'<span class="hed">edited</span>':''}</div>`}
    ${ed?`<div class="hedit"><textarea class="hin hedt" data-ctx="edit:${key}" rows="2" aria-label="Edit message">${esc(S.draft['edit:'+key]!=null?S.draft['edit:'+key]:m.body)}</textarea><div class="hedit-b"><span class="muted small">Enter to save · Esc to cancel</span><button type="button" class="btn sm line" data-mcancel="1">Cancel</button><button type="button" class="btn sm" data-msave="${key}">Save</button></div></div>`
@@ -2203,36 +2272,46 @@ function composer(ctx,ph,can,why){
    <button type="submit" class="hsend" aria-label="Send">${ic('send',16)}</button>
   </div></form>`}
 
+/* the last thing said in a conversation, in one plain line */
+const lastLine=L=>{const m=L[L.length-1];if(!m)return null;return{at:m.at,t:(isMe(m.sid)?'You: ':'')+(String(m.body||'').replace(/[*_`]/g,'').replace(/\s+/g,' ').trim().slice(0,90)||'Sent a file')}};
+const shortT=t=>{const l=dayLab(t);return l==='Today'?hhmm(t):l==='Yesterday'?l:new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
 function hubSide(){const adm=role()==='admin',k=hubKey(),au=actUnread(),an=annUnread();
-  const it=(key,inner,n,extra)=>`<button type="button" class="hsi ${k===key?'on':''} ${n?'un':''} ${extra||''}" data-hub="${key}">${inner}${n?`<span class="hcnt">${cap(n)}</span>`:''}</button>`;
-  const dms=adm?D.partners.filter(p=>p.st!=='Removed'||(D.dmByP[p.id]||[]).length).map(p=>it('dm:'+p.id,`${hav(p.id,1)}<span class="nm">${esc(p.name)}</span>`,dmUnread(p.id),p.st!=='Active'?'dim':'')).join('')||'<div class="hs-empty">No partners yet.</div>'
-             :it('dm:'+ME,`${studioId()?hav(studioId(),1):'<span class="hava sm"><span class="av" style="background:var(--dark);color:var(--sand)">TS</span></span>'}<span class="nm">Twelfth Space studio</span>`,dmUnread(ME));
-  return `<div class="hs-top">${it('act',`<span class="hsi-i">${ic('bell',16)}</span><span class="nm">Activity</span>`,au)}${it('ann',`<span class="hsi-i">${ic('megaphone',16)}</span><span class="nm">Announcements</span>`,an)}</div>
-  <div class="hs-h"><span>Channels</span>${adm&&isOwner()?`<button type="button" data-act="chnew" aria-label="Add a channel" title="Add a channel">${ic('plus',15)}</button>`:''}</div>
-  ${D.channels.map(c=>it('ch:'+c.id,`<span class="hsi-i hash">#</span><span class="nm">${esc(c.name)}</span>${c.admin_only?`<span class="hlk" title="Only the studio starts posts">${ic('lock',12)}</span>`:''}`,chUnread(c.id))).join('')}
-  <div class="hs-h"><span>Direct messages</span></div>${dms}`}
+  const it=(key,pre,name,L,n,none,extra)=>{const l=lastLine(L);return `<button type="button" class="hsi ${k===key?'on':''} ${n?'un':''} ${extra||''}" data-hub="${key}" ${k===key?'aria-current="true"':''}>${pre}<span class="nm"><b>${name}</b><small>${l?esc(l.t):none}</small></span><span class="hsi-r">${l?`<time>${shortT(l.at)}</time>`:''}${n?`<span class="hcnt">${cap(n)}</span>`:''}</span></button>`};
+  const tl=(key,name,n)=>`<button type="button" class="htl ${k===key?'on':''}" data-hub="${key}" ${k===key?'aria-current="true"':''}><b>${cap(n)}</b><span>${name}</span></button>`;
+  const dms=adm?D.partners.filter(p=>p.st!=='Removed'||(D.dmByP[p.id]||[]).length).map(p=>it('dm:'+p.id,hav(p.id),esc(p.name),D.dmByP[p.id]||[],dmUnread(p.id),'Say hello',p.st!=='Active'?'dim':'')).join('')||'<div class="hs-empty">No partners yet.</div>'
+             :it('dm:'+ME,studioId()?hav(studioId()):'<span class="hava"><span class="av" style="background:var(--dark);color:var(--sand)">TS</span></span>','Twelfth Space studio',D.dmByP[ME]||[],dmUnread(ME),'Say hello');
+  return `<div class="hs-top">${tl('act','For you',au)}${tl('ann','Studio news',an)}</div>
+  <div class="hs-h"><span>Just <em>us</em></span></div>${dms}
+  <div class="hs-h"><span>Every<em>one</em></span>${adm&&isOwner()?`<button type="button" data-act="chnew" aria-label="Add a channel" title="Add a channel">${ic('plus',17)}</button>`:''}</div>
+  ${D.channels.map(c=>it('ch:'+c.id,`<span class="hsh" aria-hidden="true">#</span>`,esc(c.name)+(c.admin_only?` <span class="hlk" title="Only the studio starts posts">${ic('lock',12)}</span>`:''),D.cm.filter(m=>m.ch===c.id),chUnread(c.id),'Quiet so far')).join('')}`}
 
-function hubHead(title,sub,right){return `<div class="hhd"><button type="button" class="hback" data-hback="list" aria-label="Back to conversations">${ic('back',18)}</button><div class="hhd-t"><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div><span class="grow"></span>${right||''}</div>`}
+/* an empty conversation: a big opener and first lines to tap, which only fill the box */
+const opener=(ctx,h,L,can)=>`<div class="hopn"><h3>${h}</h3>${can?`<div class="hopn-b">${L.map(t=>`<button type="button" data-start="${esc(ctx)}|${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}</div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(b){const v=b.dataset.start,i=v.indexOf('|'),c=v.slice(0,i),n=document.querySelector(`.hin[data-ctx="${c}"]`);if(!n)return;S.draft[c]=n.value=v.slice(i+1)+' ';n.focus();n.setSelectionRange(n.value.length,n.value.length);return}
+  /* on touch screens the reactions show for the message you tap */
+  const m=e.target.closest('.hmsg');if(m&&!e.target.closest('button,a,audio,textarea,label')&&matchMedia('(hover:none)').matches){const on=m.classList.contains('tap');document.querySelectorAll('.hmsg.tap').forEach(x=>x.classList.remove('tap'));if(!on)m.classList.add('tap')}});
+
+function hubHead(title,sub,right,pre){return `<div class="hhd"><button type="button" class="hback" data-hback="list" aria-label="Back to conversations">${ic('back',18)}</button>${pre||''}<div class="hhd-t"><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div><span class="grow"></span>${right||''}</div>`}
 
 function hubMain(){const adm=role()==='admin',t=S.hub.t;
   const online=[...D.online].filter(id=>D.dir.some(p=>p.id===id)).length;
   if(t==='act'){const L=actItems();
-    return hubHead('Activity','Mentions, replies to your posts and reactions')+`<div class="hscroll"><div class="hact">${L.map(x=>{const m=x.m,c=m.type==='community'?D.allChannels.find(c=>c.id===m.ch):null,where=c?'#'+c.name:'Direct message',key=m.type==='community'?'ch:'+m.ch+'|'+(m.parent||''):'dm:'+m.pid+'|';
+    return hubHead('For <em>you</em>','Mentions, replies and reactions')+`<div class="hscroll"><div class="hact">${L.map(x=>{const m=x.m,c=m.type==='community'?D.allChannels.find(c=>c.id===m.ch):null,where=c?'#'+c.name:'Direct message',key=m.type==='community'?'ch:'+m.ch+'|'+(m.parent||''):'dm:'+m.pid+'|';
       const what=x.k==='mention'?`${ic('at',14)} Mention in ${esc(where)}`:x.k==='reply'?`${ic('reply',14)} Reply in ${esc(where)}`:`${x.r.e} reaction in ${esc(where)}`;
       const who=x.k==='react'?x.r.u:m.sid;
-      return `<button type="button" class="hai" data-goto="${key}|${m.id}"><span class="hai-w">${what}<time>${dayLab(x.at)} ${hhmm(x.at)}</time></span><span class="hai-b">${hav(who,1)}<span><b>${esc(nameOfId(who))}</b>${x.k==='react'?` reacted ${x.r.e} to your message`:''}<span class="hai-t">${esc((m.body||(m.atts.length?'Shared a file':'')).slice(0,180))}</span></span></span></button>`}).join('')||`<div class="hwel"><span class="hwel-i">${ic('bell',22)}</span><h3>Nothing here yet</h3><p>When someone mentions you, replies to your post or reacts to your message, it shows up here.</p></div>`}</div></div>`}
-  if(t==='ann'){const body=(PG[(adm?'admin':'partner')+'-announcements'])();return hubHead('Announcements',adm?'Posts every partner sees. Replies come to you as direct messages.':'News from the studio')+`<div class="hscroll hann">${body}</div>`}
+      return `<button type="button" class="hai" data-goto="${key}|${m.id}"><span class="hai-w">${what}<time>${dayLab(x.at)} ${hhmm(x.at)}</time></span><span class="hai-b">${hav(who,1)}<span><b>${esc(nameOfId(who))}</b>${x.k==='react'?` reacted ${x.r.e} to your message`:''}<span class="hai-t">${esc((String(m.body||'').replace(/[*`]/g,'')||(m.atts.length?'Shared a file':'')).slice(0,180))}</span></span></span></button>`}).join('')||`<div class="hopn"><h3>All <em>caught up</em></h3><p>When someone mentions you, replies or reacts, you see it here.</p></div>`}</div></div>`}
+  if(t==='ann'){const body=(PG[(adm?'admin':'partner')+'-announcements'])();return hubHead('Studio <em>news</em>',adm?'Every partner sees these':'',adm?`<button type="button" class="btn sm line" data-act="announce">Write one</button>`:'')+`<div class="hscroll hann">${body}</div>`}
   if(t==='ch'){const c=D.allChannels.find(c=>c.id===S.hub.id);if(!c)return hubHead('Channel not found','')+'<div class="hscroll"></div>';
     const list=D.cm.filter(m=>m.ch===c.id&&!m.parent),can=!c.archived&&(!c.admin_only||adm);
     const right=`<span class="hmeta" title="Members">${ic('users',15)} ${D.dir.length}</span><span class="hmeta" title="Online now"><i class="ondot s"></i> ${online}</span>${adm&&isOwner()?`<button type="button" class="ibtn" data-act="chedit" data-id="${c.id}" aria-label="Channel settings" title="Channel settings">${ic('gear',16)}</button>`:''}`;
-    return hubHead(`# ${esc(c.name)}${c.admin_only?` <span class="hlk">${ic('lock',13)}</span>`:''}`,esc(c.description||''),right)+
-     `<div class="hscroll" id="hmsgs"><div class="hwel"><span class="hwel-i hash">#</span><h3>Welcome to #${esc(c.name)}</h3><p>${esc(c.description||'')}${c.admin_only?' Only the studio starts posts here; everyone can reply in threads.':''} Be kind, and please don't share commission rates, client contracts or account details.</p></div>${msgList(list,'ch')}</div>
+    return hubHead(`${esc(c.name)}${c.admin_only?` <span class="hlk">${ic('lock',13)}</span>`:''}`,esc(c.description||''),right,'<span class="hsh" aria-hidden="true">#</span>')+
+     `<div class="hscroll" id="hmsgs">${list.length?'':opener('ch:'+c.id,`Start <em>${esc(c.name)}</em>`,['Hello everyone,','A quick question:','Good news:'],can)}<p class="hnote">Everyone here can read this. Keep rates, contracts and account details in your private messages.${c.admin_only?' Only the studio starts posts; everyone can reply.':''}</p>${msgList(list,'ch')}</div>
      <div class="htyping" data-ctx="ch:${c.id}" aria-live="polite"></div>${composer('ch:'+c.id,'Message #'+c.name,can,c.archived?'This channel is archived.':'Only the studio can start posts here. You can reply in threads.')}`}
   if(t==='dm'){const pid=S.hub.id,p=P(pid),list=D.dmByP[pid]||[],title=adm?esc(p.name):'Twelfth Space studio';
     const sub=adm?(p.st==='Active'?'Growth Partner':p.st+' partner')+(D.online.has(pid)?' · online now':''):'Private to you and the studio';
-    const right=adm?`<a class="btn sm line" href="#admin-partner-${pid}">View partner</a>`:'';
+    const right=adm?`<a class="btn sm line hvp" href="#admin-partner-${pid}" aria-label="View partner">${ic('user',18)}<span>View partner</span></a>`:'';
     const can=adm?p.st!=='Removed':true;
-    return hubHead(title,sub,right)+`<div class="hscroll" id="hmsgs"><div class="hwel">${adm?hav(pid):(studioId()?hav(studioId()):`<span class="hwel-i">${ic('chat',22)}</span>`)}<h3>${adm?'Your conversation with '+esc(p.name):'Your conversation with the studio'}</h3><p>Only ${adm?esc(p.name.split(' ')[0])+' and the studio':'you and the studio'} can see these messages.</p></div>${msgList(list,'dm')}</div>
+    return hubHead(title,sub,right,adm?hav(pid):studioId()?hav(studioId()):'')+`<div class="hscroll" id="hmsgs">${list.length?'':opener('dm:'+pid,adm?`Say hello to <em>${esc(p.name.split(' ')[0])}</em>`:'Talk to the <em>studio</em>',adm?['How is it going?','I have an update for you:','Can we talk this week?']:['I know a business that needs you:','A question about my commission:','How is my client doing?'],can)}${msgList(list,'dm')}</div>
      <div class="htyping" data-ctx="dm:${pid}"></div>${composer('dm:'+pid,adm?'Message '+p.name.split(' ')[0]:'Message the studio',can,'This partner has left. Messages are kept for your records.')}`}
   return''}
 
@@ -2620,9 +2699,23 @@ ACT.mon=v=>{const i=v.indexOf(':'),k=v.slice(0,i),m=v.slice(i+1);S.mon[k]=S.mon[
 function mons(key,L,get,label){const M=[5,4,3,2,1,0].map(n=>{const d=new Date(TODAY.slice(0,7)+'-15T12:00:00');d.setMonth(d.getMonth()-n);return d.toISOString().slice(0,7)}),sum=m=>sumBy(L.filter(x=>x.d.slice(0,7)===m),get),V=M.map(sum),mx=Math.max(1,...V),cur=S.mon[key]||'',nm=(m,l)=>new Date(m+'-15T12:00:00').toLocaleDateString('en-GB',l?{month:'long',year:'numeric'}:{month:'short'}),A=cur?L.filter(x=>x.d.slice(0,7)===cur):L;
   return {list:A,html:!L.length?'':`<section class="mons"><div class="mons-t"><small>${label}, ${cur?nm(cur,1):'all time'}</small><b>${g(sumBy(A,get))}</b>${cur?`<button type="button" data-act="mon" data-id="${key}:${cur}">Show all time</button>`:''}</div><div class="mons-p">${M.map((m,i)=>`<button type="button" class="${m===cur?'on':''} ${V[i]>0?'':'z'}" aria-pressed="${m===cur}" data-act="mon" data-id="${key}:${m}" aria-label="${nm(m,1)}, ${g(V[i])}" title="${g(V[i])}"><i style="--h:${V[i]>0?Math.round(26+V[i]/mx*62):8}%"></i><span>${nm(m)}</span></button>`).join('')}</div></section>`}}
 const monEmpty='<p class="empty">Nothing in this month.</p>';
-PG['admin-payments']=()=>{const F=D.payments.filter(x=>has(S.q.pm,CL(PR(x.pr).c).name,x.ref,PR(x.pr).name)),m=mons('pm',D.payments,x=>x.rev?0:x.amt,'Received'),L=F.filter(x=>m.list.includes(x)).sort((a,b)=>b.d.localeCompare(a.d));
-  return `${ptop({t:'Client <em>payments</em>',n:D.payments.length,go:['payment','plus','Record<br>payment']})}${m.html}${D.payments.length>8?`<div class="ptl">${searchBox('pm','Search payments')}</div>`:''}
-  ${D.payments.length?(L.length?feedList(L.map(x=>({d:x.d,k:x.rev?'bad':'earn',t:esc(CL(PR(x.pr).c).name),s:`${esc(PR(x.pr).name)}, ${x.rev?'reversed':g(com(x))+' commission'}`,h:'admin-project-'+x.pr,amt:x.rev?`<s>${g(x.amt)}</s>`:g(x.amt)})),S.pfeed==='pm','pm'):S.q.pm?'<p class="empty">No payment matches that.</p>':monEmpty):nil('The first <em>payment</em>','Record it when a client pays. The partner\'s share is worked out for you.','<button type="button" class="btn" data-act="payment">Record payment</button>')}`};
+/* payments: where the money went, then one paper receipt for each payment */
+const cuS=v=>String(v).replace(/^([+−-]?)([A-Z]{3})\s/,'<small>$2</small> $1');
+const mName=(m,y)=>new Date(m+'-15T12:00:00').toLocaleDateString('en-GB',{month:'long'})+(y&&m.slice(0,4)!==TODAY.slice(0,4)?' '+m.slice(0,4):'');
+ACT.rcp=id=>{S.rcp=S.rcp===id?'':id;const y=scrollY;render();scrollTo(0,y);const b=document.querySelector(`[data-act="rcp"][data-id="${id}"]`);if(b)b.focus({preventScroll:true})};
+function receipt(x){const pr=PR(x.pr),cl=CL(pr.c),who=esc(pFirst(P(x.p).name)),op=S.rcp===String(x.id),ln=(l,v)=>`<div><dt>${l}</dt><dd>${v}</dd></div>`;
+  return `<article class="rcp ${x.rev?'rv':''} ${op?'op':''}"><button type="button" class="rcp-t" data-act="rcp" data-id="${x.id}" aria-expanded="${op}"><span class="rcp-d"><b>${+x.d.slice(8,10)}</b>${x.d===TODAY?'Today':new Date(x.d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long'})}</span><span class="rcp-c">${esc(cl.name)}</span><span class="rcp-p">${esc(pr.name)}</span><span class="rcp-a">${cuS(g(x.amt))}</span>${x.rev?'<em class="rcp-s">Reversed</em>':''}</button>
+  <div class="rcp-b"><p>${x.rev?'No commission is due':`${who} earns <b>${g(com(x))}</b>`}</p>${op?`<dl>${x.ref?ln('Reference',esc(x.ref)):''}${x.tax?ln('Tax',g(x.tax)):''}${x.refunded?ln('Refunded',g(x.refunded)):''}${ln('Partner’s rate',pct(x.rate))}${x.rev?'':ln('Studio keeps',g(net(x)-com(x)))}</dl><div class="rcp-l"><a href="#admin-project-${x.pr}">Open project</a><button type="button" data-act="how" data-id="${x.id}">How it adds up</button></div>`:''}</div></article>`}
+PG['admin-payments']=()=>{const all=D.payments,ms=[...new Set(all.map(x=>x.d.slice(0,7)))].sort().reverse(),cur=ms.includes(S.mon.pm)?S.mon.pm:'',M=all.filter(x=>!cur||x.d.slice(0,7)===cur),ok=M.filter(x=>!x.rev),
+    L=M.filter(x=>has(S.q.pm,CL(PR(x.pr).c).name,x.ref,PR(x.pr).name)).sort((a,b)=>b.d.localeCompare(a.d)),got=sumBy(ok,x=>x.amt),c=sumBy(ok,com),off=sumBy(ok,x=>x.amt-net(x)),more=S.pfeed==='pm',sh=more?L:L.slice(0,8),gr=[];
+  sh.forEach(x=>{const m=x.d.slice(0,7),q=gr[gr.length-1];if(q&&q.m===m)q.L.push(x);else gr.push({m,L:[x]})});
+  const tab=(m,l)=>`<button type="button" class="${m===cur?'on':''}" aria-pressed="${m===cur}" data-act="mon" data-id="pm:${m}">${l}</button>`,
+    pt=(k,l,v,h)=>v>0?`<${h?'a':'div'} class="spl-${k}" ${h?`href="#${h}"`:''} style="flex-grow:${(v/got).toFixed(4)}"><span>${l}</span><b>${cuS(g(v))}</b></${h?'a':'div'}>`:'';
+  return `${ptop({t:'Client <em>payments</em>',n:all.length,go:['payment','plus','Record<br>payment']})}
+  ${!all.length?nil('The first <em>payment</em>','Record it when a client pays. The partner\'s share is worked out for you.','<button type="button" class="btn" data-act="payment">Record payment</button>'):`<section class="spl"><div class="wt">${tab('','All time')}${ms.slice(0,6).map(m=>tab(m,mName(m,1))).join('')}</div><p class="spl-n" style="--n:${g(got).length-4}">${cuS(g(got))}</p>${got?`<div class="spl-b">${pt('s','The studio keeps',got-c-off)}${pt('p','Partners earn',c,'admin-commissions')}${pt('o','Tax and refunds',off)}</div>`:''}</section>
+  ${all.length>8?`<div class="ptl">${searchBox('pm','Search payments')}</div>`:''}
+  ${gr.map(q=>`<h2 class="rcp-h"><em>${mName(q.m,1)}</em></h2><div class="rcps">${q.L.map(receipt).join('')}</div>`).join('')||`<p class="empty">${S.q.pm?'No payment matches that.':'Nothing in this month.'}</p>`}
+  ${L.length>8?`<button type="button" class="btn white" style="margin-top:22px" data-act="pfeed" data-id="${more?'':'pm'}">${more?'Show fewer':'Show all '+L.length}</button>`:''}`}`};
 const ledEv=(L,adm)=>L.map(l=>({d:l.d,k:{Accrual:'earn',Payout:'pay',Reversed:'bad'}[l.t]||'adj',t:l.t==='Accrual'?(adm?esc(pFirst(P(l.p).name))+' earned':'You earned'):l.t==='Payout'?(adm?esc(pFirst(P(l.p).name))+' was paid':'The studio paid you'):l.t==='Reversed'?'Payment reversed':'Balance adjusted',s:esc(l.n),amt:(l.a>0?'+':'')+g(l.a),a:l.pid&&l.t==='Accrual'?['how',l.pid]:null}));
 PG['admin-commissions']=()=>{const cur=S.chip.cm||'',all=ledger(),L=all.filter(l=>!cur||l.p===cur),R=sumBy(D.payments,net),C=sumBy(D.payments,com),by=D.partners.map(p=>({p,v:sumBy(D.payments.filter(x=>x.p===p.id),com)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),pc=v=>R?Math.max(1,Math.round(v/R*100)):0;
   return `${ptop({t:'Partner <em>commissions</em>',s:C?`Of every ${curCode()} 100 clients paid, partners earned ${curCode()} ${(C/R*100).toFixed(1).replace(/\.0$/,'')}. Press a partner to see only theirs.`:'',ic:'pct',go:['adjust','sliders','Adjust<br>balance']})}
@@ -2643,10 +2736,14 @@ const csvq=v=>{v=String(v);return /^[=+\-@\t\r]/.test(v)?"'"+v:v},csvrow=a=>a.ma
 ACT.pcsv=function(){const rows=[['Date','Entry','Detail','Amount (GHS)']].concat(ledger().filter(l=>l.p===ME).sort((a,b)=>a.d.localeCompare(b.d)).map(l=>[l.d,l.t,l.n,(l.a/100).toFixed(2)])),t=rows.map(csvrow).join('\n');dl('my-commission-ledger-'+TODAY+'.csv',t)};
 ACT.print=function(){window.print()};
 PG['partner-statement']=()=>{const me=P(ME),f=FS_('st'),L=pick('st',ledger().filter(l=>l.p===ME),l=>l.a).sort((a,b)=>a.d.localeCompare(b.d)),inc=sumBy(L.filter(l=>l.a>0),l=>l.a),out=sumBy(L.filter(l=>l.a<0),l=>l.a);
+  const W={Accrual:'Earned',Payout:'Paid to you',Adjustment:'Adjusted',Reversed:'Reversed'},ms=[];L.forEach(l=>{const m=l.d.slice(0,7),x=ms[ms.length-1];if(x&&x.m===m)x.L.push(l);else ms.push({m,L:[l]})});
+  const cu=v=>String(v).replace(/^([+−-]?)([A-Z]{3})\s/,'<i>$2 </i>$1');
+  const mn=m=>{const d=new Date(m+'-15T12:00:00');return d.toLocaleDateString('en-GB',{month:'long'})+(m.slice(0,4)===TODAY.slice(0,4)?'':' '+m.slice(0,4))};
   return `<div class="pha noprint">${back('partner-commissions','Commissions')}${sel('st','per',PERS,'Period')}<span class="grow"></span><button class="btn pink" type="button" data-act="print">Print or save as PDF</button></div>
-  <section class="card statement"><div class="sthead"><div><p class="eyebrow">Commission statement</p><h2>${esc(me.name)}</h2><p class="muted">${fmtEmail(me.email)}</p></div><div class="stmeta"><span>Period</span><b>${PERS.find(x=>x[0]===f.per)[1]}</b><span>Issued</span><b>${dfmt(TODAY)}</b></div></div>
-  <div class="kv" style="margin:14px 0"><div><span>Commission earned</span><b>${g(inc)}</b></div><div><span>Paid out and deductions</span><b>${g(out)}</b></div><div><span>Net for the period</span><b>${g(inc+out)}</b></div><div><span>Current balance</span><b>${g(bal(ME))}</b></div></div>
-  ${tbl(['Date','Entry','Detail','Amount'],L.map(l=>({c:[dfmt(l.d),lTag(l.t),esc(l.n),(l.a>0?'+':'')+g(l.a)]})),[3],'Nothing in this period.')}<p class="muted small" style="margin-top:14px">Amounts are in Ghana cedis (GHS). Commission is paid after the ${D.hold}-business-day hold. Payouts are made outside the portal.</p></section>`};
+  <section class="stm"><header class="stm-h"><div><h2>${accent(me.name)}</h2><p>${fmtEmail(me.email)}</p></div><p class="stm-p">${PERS.find(x=>x[0]===f.per)[1]}<br>Issued ${dfmt(TODAY)}</p></header>
+  <div class="stm-n"><div><span>You earned</span><b>${cu(g(inc))}</b></div><div><span>Paid out and deducted</span><b>${cu(g(out))}</b></div><div><span>Balance today</span><b>${cu(g(bal(ME)))}</b></div></div>
+  ${ms.map(x=>`<div class="stm-m"><h3><em>${mn(x.m)}</em><span>${g(sumBy(x.L,l=>l.a))}</span></h3>${x.L.map(l=>`<div class="stm-r"><b class="stm-d">${+l.d.slice(8,10)}</b><div><b>${W[l.t]||esc(l.t)}</b><small>${esc(l.n)}</small></div><b class="stm-a">${cu((l.a>0?'+':'')+g(l.a))}</b></div>`).join('')}</div>`).join('')||nil('Nothing in this <em>period</em>','Choose a longer period above.')}
+  <p class="stm-f">${curCode()==='GHS'?'Amounts are in Ghana cedis (GHS).':'Amounts are shown in '+curCode()+', converted from Ghana cedis (GHS).'} Commission is paid after a hold of ${D.hold} business days. Payouts are made outside the portal.</p></section>`};
 /* ---- notifications page ---- */
 ACT.noteall=function(){markNotesRead();toast('All marked as read');render()};
 ACT.noteopen=function(i){const n=notesFor(role())[+i];if(n){n.n=false;sb.from('notifications').update({read_at:nowIso()}).eq('id',n.id).then(()=>{});location.hash=n.h}};
