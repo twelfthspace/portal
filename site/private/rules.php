@@ -118,7 +118,7 @@ function touch_chat(string $table): void { if (in_array($table, CHAT, true)) met
 const CAN_ADD = [
   'clients' => ['name', 'contact', 'email', 'partner_id'], 'projects' => ['client_id', 'name', 'budget', 'rate_bp', 'status'],
   'payments' => ['project_id', 'received_on', 'amount', 'tax', 'method', 'reference'], 'adjustments' => ['partner_id', 'amount', 'reason'],
-  'referrals' => ['business', 'email', 'budget'], 'announcements' => ['title', 'body', 'pinned'], 'announcement_reads' => ['announcement_id'],
+  'referrals' => ['business', 'contact', 'email', 'phone', 'budget'], 'announcements' => ['title', 'body', 'pinned'], 'announcement_reads' => ['announcement_id'],
   'channels' => ['slug', 'name', 'description', 'admin_only', 'position'], 'channel_reads' => ['channel_id', 'last_read_at'],
   'community_messages' => ['channel_id', 'parent_id', 'body', 'attachments', 'mentions'], 'messages' => ['partner_id', 'body', 'attachments'],
   'message_reactions' => ['message_type', 'message_id', 'emoji'], 'payout_accounts' => ['partner_id', 'kind', 'provider', 'account_number', 'account_name', 'branch'],
@@ -237,6 +237,7 @@ function add_row(string $table, array $in): array {
 function add_referral(array $r): array {
   need(is_active());
   $r['business'] = trim((string)($r['business'] ?? '')); $r['email'] = trim(mb_strtolower((string)($r['email'] ?? ''))) ?: null;
+  foreach (['contact' => 120, 'phone' => 40] as $k => $max) $r[$k] = mb_substr(trim((string)($r[$k] ?? '')), 0, $max) ?: null;
   $new = put('referrals', $r + ['partner_id' => uid()]);
   /* The reason names the other partner, so it goes to referral_flags, which only the studio can read. */
   $same = fn(array $x): bool => mb_strtolower($x['name']) === mb_strtolower($new['business']) || ($new['email'] !== null && mb_strtolower((string)$x['email']) === $new['email']);
@@ -348,8 +349,9 @@ function action(string $fn, array $a): mixed {
       change('clients', 'id', $x, ['partner_id' => $a['p_partner']], $r); return null;
     case 'approve_referral':
       need_admin(); $x = $find('referrals', 'p_referral', 'Referral not found.'); if ($x['status'] !== 'pending') throw new No('Only referrals waiting for review can be approved.');
-      $c = put('clients', ['id' => uuid(), 'name' => $x['business'], 'email' => $x['email'], 'partner_id' => $x['partner_id'], 'created_at' => now()]);
+      $c = put('clients', ['id' => uuid(), 'name' => $x['business'], 'contact' => $x['contact'], 'email' => $x['email'], 'partner_id' => $x['partner_id'], 'created_at' => now()]);
       change('referrals', 'id', $x, ['status' => 'approved', 'client_id' => $c['id']]);
+      queue_lead($x['id']);
       notify($x['partner_id'], "Your referral {$x['business']} was approved", 'partner-referrals'); return $c['id'];
     case 'reject_referral':
       need_admin(); $r = reason($a['p_reason'] ?? null); $x = $find('referrals', 'p_referral', $m = 'Referral not found or already decided.'); if (!in_array($x['status'], ['pending', 'flagged'], true)) throw new No($m);

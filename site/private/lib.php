@@ -72,6 +72,17 @@ function db(): PDO {
     $p->exec('PRAGMA user_version = 1');
     $p->exec('COMMIT');
   }
+  /* Steps for a database that already holds records. Each runs once, in order. */
+  if ((int)$p->query('PRAGMA user_version')->fetchColumn() < 2) {
+    if ($p->query('SELECT 1 FROM profiles LIMIT 1')->fetch()) copy_db("$dir/before-version-2-" . gmdate('Ymd-His') . '-' . bin2hex(random_bytes(3)) . '.sqlite');
+    $p->exec('BEGIN IMMEDIATE');
+    if ((int)$p->query('PRAGMA user_version')->fetchColumn() < 2) { /* another visitor may have just done it */
+      foreach (['contact', 'phone'] as $c) $p->exec("ALTER TABLE referrals ADD COLUMN $c TEXT");
+      $p->exec('CREATE TABLE IF NOT EXISTS lead_queue (referral_id TEXT PRIMARY KEY REFERENCES referrals (id) ON DELETE CASCADE, tries INT NOT NULL DEFAULT 0, next_at INT NOT NULL DEFAULT 0)');
+      $p->exec('PRAGMA user_version = 2');
+    }
+    $p->exec('COMMIT');
+  }
   return $p;
 }
 /* practice: a copy to try out. last: the real portal, waiting for the owner's first sign-in to bring the records over. live: in use. */
@@ -177,16 +188,21 @@ function send_mail(): void {
   Post::$out = [];
 }
 
+/* A whole copy of the records. The name appears only once the copy is complete. */
+function copy_db(string $f): void {
+  $tmp = $f . '.' . bin2hex(random_bytes(4));
+  $from = new SQLite3(data_dir() . '/portal.sqlite', SQLITE3_OPEN_READONLY); $to = new SQLite3($tmp);
+  $done = $from->backup($to); $from->close(); $to->close();
+  if (!$done) { @unlink($tmp); throw new Exception('the copy of the records failed'); }
+  rename($tmp, $f);
+}
+
 /* ---- one safe copy a day, taken before the day's first change ---- */
 function keep_day(): void {
   $dir = data_dir() . '/backups'; $f = "$dir/portal-" . today() . '.sqlite';
   if (is_file($f)) return;
   if (!is_dir($dir)) mkdir($dir, 0700, true);
-  $tmp = $f . '.' . bin2hex(random_bytes(4));
-  $from = new SQLite3(data_dir() . '/portal.sqlite', SQLITE3_OPEN_READONLY); $to = new SQLite3($tmp);
-  $done = $from->backup($to); $from->close(); $to->close();
-  if (!$done) { @unlink($tmp); throw new Exception('the daily copy failed'); }
-  rename($tmp, $f);
+  copy_db($f);
   $all = glob("$dir/portal-*.sqlite"); sort($all);
   foreach (array_slice($all, 0, -KEEP_DAYS) as $x) unlink($x);
 }

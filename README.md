@@ -33,6 +33,10 @@ Used by `partners.twelfthspace.com` since 26 December 2026. The Supabase project
 | `site/private/lib.php`, `move.php` | Storage (SQLite), sessions, email, daily backups; copying the records from Supabase. |
 | `tools/server/run.sh` | Tests all of it on your machine: `sh tools/server/run.sh`, and `sh tools/server/run.sh page.js` in a browser. |
 
+### Approved referrals go to Leads
+
+Approving a referral also adds it to Leads (leads.twelfthspace.com) with the partner's name, email and phone. `site/private/leads.php` sends it after the page has its answer, and tries again later if Leads does not answer. The key is in `portal-data/leads-key.txt`, the same as `PORTAL_KEY` in Leads; until it is there, approved referrals wait. The practice copy sends nothing.
+
 Records are kept in `portal-data` beside `public_html`, never in this repository. The first time the owner signs in, the records are copied from Supabase (`copied.json` there proves the copy). `portal-next.twelfthspace.com` is a separate practice copy that follows its own branch.
 
 ## Rules the database enforces

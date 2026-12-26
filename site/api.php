@@ -4,15 +4,17 @@ declare(strict_types=1);
 require __DIR__ . '/private/lib.php';
 require __DIR__ . '/private/rules.php';
 require __DIR__ . '/private/move.php';
+require __DIR__ . '/private/leads.php';
 headers_out();
 header('Content-Type: application/json; charset=utf-8');
 function out(mixed $v, int $code = 200): never {
   http_response_code($code);
   echo json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-  /* Answer first, then send any email, so nobody waits for the mail server. */
-  if (Post::$out && $code < 400) {
+  /* Answer first, then send any email and approved referrals, so nobody waits for another server. */
+  if ($code < 400 && (Post::$out || lead_due())) {
     ignore_user_abort(true);
     foreach (['litespeed_finish_request', 'fastcgi_finish_request'] as $f) if (function_exists($f)) { $f(); break; }
+    send_leads(); /* first, because it may have something to tell the studio */
     send_mail();
   }
   exit;
