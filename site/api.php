@@ -30,6 +30,8 @@ function said(Throwable $e): array {
   return ['Something went wrong. Try again.', 500];
 }
 set_exception_handler(function (Throwable $e) { Post::$out = []; [$m, $c] = said($e); out(['error' => $m], $c); });
+/* The hash of a password nobody knows, checked when there is no such account, so the time taken does not show it. */
+const NOBODY = '$2y$12$4BqgBYN03XsJRH0SZfGZHORRedq9m.PU9KQHmAAVrsOtqlbFG2h4O';
 function text(mixed $v): string { return is_string($v) ? $v : ''; }
 /* bcrypt reads only the first 72 bytes, so nothing longer is accepted. */
 function good_pass(string $p): string {
@@ -69,7 +71,7 @@ if ($do === 'signin') {
       if ($own === null) $wrong();
       old_sign_out($s['token']);
       together(function () use ($p, $pass, $own) { run('UPDATE logins SET pass = ?, old = 0 WHERE id = ?', [password_hash($pass, PASSWORD_BCRYPT, ['cost' => 12]), $p['id']]); bring_own($p['id'], $own); });
-    } elseif (!password_verify($pass, $p['pass'] ?? '$2y$12$C6UzMDM.H6dfI/f/IKcEeO7ZBfQ8kY1mN0u7m9f0m6m8m3b7m5v6S') || !$p) $wrong();
+    } elseif (!password_verify($pass, $p['pass'] ?? NOBODY) || !$p) $wrong();
     if ($p['status'] !== 'active') throw new No('User is banned', 403);
     $id = $p['id'];
   }
@@ -147,6 +149,7 @@ switch ($do) {
   case 'upload':
     $b = text($_GET['bucket'] ?? null); $path = text($_GET['path'] ?? null);
     if (!isset(TYPES[$b]) || !file_may($b, $path, 'add')) throw new No('You are not allowed to do this.', 403);
+    if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > MAX[$b]) throw new No('That file is too large.', 413);
     $tmp = tempnam(data_dir(), 'up'); $n = file_put_contents($tmp, fopen('php://input', 'rb'), 0);
     try { if ($n !== (int)($_SERVER['CONTENT_LENGTH'] ?? -1)) throw new No('The file did not arrive whole. Try again.'); store_file($b, $path, text($_SERVER['CONTENT_TYPE'] ?? null), $tmp); }
     finally { if (is_file($tmp)) unlink($tmp); }

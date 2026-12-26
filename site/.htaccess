@@ -1,16 +1,18 @@
 # Keep this app out of search engines and hide folder listings.
 Header set X-Robots-Tag "noindex, nofollow, noarchive"
 Options -Indexes
-# Always fetch the latest page so updates show up straight away.
-<FilesMatch "\.html$">
-  Header set Cache-Control "no-cache"
-</FilesMatch>
-# Always use HTTPS.
+DirectoryIndex index.php
 RewriteEngine On
-# Never serve the hidden Git folder.
-RewriteRule (^|/)\.git - [F,L]
+# Always use HTTPS, and only the portal's own address.
 RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} !^(partners|portal-next)\.twelfthspace\.com$ [NC]
+RewriteRule ^ https://partners.twelfthspace.com/ [L,R=301]
+# Only these can be opened. index.php serves index.html; private/ is for the server alone.
+RewriteRule ^index\.html$ index.php [L]
+RewriteRule ^((index|api|file)\.php|cloud\.js|[a-z0-9-]+\.(png|svg|ico|webmanifest|json)|robots\.txt|\.well-known/.*)?$ - [L]
+RewriteRule ^ - [F]
 # Browser protections: HTTPS only, no framing by other sites, no content-type
 # guessing, no full address sent to other sites, no camera or location. The microphone is for voice notes in Messages.
 Header always set Strict-Transport-Security "max-age=31536000"

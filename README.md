@@ -20,6 +20,21 @@ Private portal for the studio and its invited Growth Partners. The page itself i
 | `tools/connection_test.js` | Headless test of reconnecting: what the page does when Supabase cannot be reached, with everything mocked. |
 | `tools/smoke.js` | Headless browser test with Supabase mocked: signs in as admin and partner and opens every page. |
 
+## The version on our own server
+
+Being tried out at `portal-next.twelfthspace.com`. The real portal still runs on Supabase until the owner says to switch.
+
+| Path | What it does |
+| --- | --- |
+| `site/index.php` | Serves `index.html` with `cloud.js` in place of the Supabase library. The page itself is the same file for both versions. |
+| `site/cloud.js` | Offers the page the same calls (`from`, `rpc`, `auth`, `storage`, `channel`) and sends them to `api.php`. |
+| `site/api.php`, `site/file.php` | Everything the page asks for; photos and chat files. |
+| `site/private/rules.php` | Who may read and change what, the money rules, notifications. A new table, column or function must be added here too. |
+| `site/private/lib.php`, `move.php` | Storage (SQLite), sessions, email, daily backups; copying the records from Supabase. |
+| `tools/server/run.sh` | Tests all of it on your machine: `sh tools/server/run.sh`, and `sh tools/server/run.sh page.js` in a browser. |
+
+Records are kept in `portal-data` beside `public_html`, never in this repository. **Merging this to `main` is the switch**: the owner's next sign-in at `partners.twelfthspace.com` then takes a final copy from Supabase.
+
 ## Rules the database enforces
 
 - Money is whole pesewas; rates are basis points (1250 = 12.5%).
