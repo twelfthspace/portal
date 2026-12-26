@@ -3,7 +3,6 @@
 declare(strict_types=1);
 require __DIR__ . '/private/lib.php';
 require __DIR__ . '/private/rules.php';
-require __DIR__ . '/private/move.php';
 require __DIR__ . '/private/leads.php';
 headers_out();
 header('Content-Type: application/json; charset=utf-8');
@@ -60,23 +59,12 @@ if ($do === 'signin') {
   if ($email === '' || $pass === '' || strlen($pass) > 200) throw new No('Invalid login credentials');
   if (tries('in', 8, 60)) throw new No('Too many tries. Wait 15 minutes, then try again.', 429);
   $wrong = function () { tried('in'); throw new No('Invalid login credentials'); };
-  if (!row('SELECT 1 FROM profiles')) {
-    try { $id = bring_over($email, $pass); }
-    catch (No $e) { tried('in'); throw $e; }
-    catch (Exception $e) { error_log('portal: ' . $e->getMessage()); throw new No('Your records could not be reached just now. Try again in a minute.', 502); }
-  } else {
-    $p = row('SELECT p.id, p.status, l.pass, l.old FROM profiles p JOIN logins l ON l.id = p.id WHERE p.email = ?', [$email]);
-    if ($p && $p['old'] && $p['pass'] === null) {
-      /* First time here: check the old password where it still is, then keep it here. */
-      try { $s = old_sign_in($email, $pass); $own = $s && $s['id'] === $p['id'] ? read_own($s['token']) : null; }
-      catch (Exception $e) { error_log('portal: ' . $e->getMessage()); throw new No('Your old password could not be checked just now. Try again in a minute, or press Forgot password to choose a new one.', 502); }
-      if ($own === null) $wrong();
-      old_sign_out($s['token']);
-      together(function () use ($p, $pass, $own) { run('UPDATE logins SET pass = ?, old = 0 WHERE id = ?', [password_hash($pass, PASSWORD_BCRYPT, ['cost' => 12]), $p['id']]); bring_own($p['id'], $own); });
-    } elseif (!password_verify($pass, $p['pass'] ?? NOBODY) || !$p) $wrong();
-    if ($p['status'] !== 'active') throw new No('User is banned', 403);
-    $id = $p['id'];
-  }
+  $p = row('SELECT p.id, p.status, l.pass, l.last_sign_in_at FROM profiles p JOIN logins l ON l.id = p.id WHERE p.email = ?', [$email]);
+  /* Someone from before the move who has not chosen a password here yet. */
+  if ($p && $p['pass'] === null && $p['last_sign_in_at'] && $p['status'] === 'active') { tried('in'); throw new No('The portal has moved, so you need to choose a new password once. Press Forgot password, or ask the studio for a link.', 403); }
+  if (!password_verify($pass, $p['pass'] ?? NOBODY) || !$p) $wrong();
+  if ($p['status'] !== 'active') throw new No('User is banned', 403);
+  $id = $p['id'];
   sign_in($id); out(['user' => user(me())]);
 }
 if ($do === 'join' || $do === 'recover') {
