@@ -1,9 +1,9 @@
 // Layout check: opens every page at several screen sizes and reports anything that
 // sticks out of the screen or out of its card. Supabase is mocked with realistic data.
-// node tools/layout.js site/index.html <dir with supabase.js> <screens dir> [--shots]
+// node tools/layout.js site/index.html <screens dir> [--shots]
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const [pagePath, sbdir, outdir, flag] = process.argv.slice(2);
+const [pagePath, outdir, flag] = process.argv.slice(2);
 const html = fs.readFileSync(pagePath, 'utf8');
 const SHOTS = flag === '--shots';
 
@@ -56,8 +56,7 @@ const data = {
 
 if (process.env.EMPTY) { for (const k of Object.keys(data)) if (Array.isArray(data[k]) && k !== 'channels') data[k] = []; profiles.splice(2); profiles[1].phone = null; profiles[1].city = null; }
 async function mock(page, me) {
-  await page.route('https://portal.test/**', r => r.fulfill({ contentType: 'text/html', body: html }));
-  await page.route('https://cdn.jsdelivr.net/**', r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(path.join(sbdir, path.basename(new URL(r.request().url()).pathname))) }));
+  await page.route('https://portal.test/**', r => { const f = path.join(path.dirname(pagePath), path.basename(new URL(r.request().url()).pathname)); return /\/supabase-[\d.]+\.js$/.test(r.request().url()) ? r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(f) }) : r.fulfill({ contentType: 'text/html', body: html }); });
   await page.route('https://fonts.googleapis.com/**', r => r.fulfill({ contentType: 'text/css', body: '' }));
   await page.route('https://bflvfcvltkpyshnedgtf.supabase.co/**', r => {
     const u = new URL(r.request().url()), m = r.request().method(), acc = r.request().headers()['accept'] || '';

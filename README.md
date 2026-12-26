@@ -16,6 +16,7 @@ Private portal for the studio and its invited Growth Partners. The page itself i
 | `supabase/tests/rls_smoke_test.sql` | Access-rule test. Run it in the SQL editor; it always rolls back and prints results as an error. |
 | `site/index.html` | The live portal page. Published by `.github/workflows/pages.yml` on every push to `main`. |
 | `tools/make_live.py` | One-time conversion of the design preview into the first live page. `site/index.html` is now edited directly. |
+| `site/supabase-2.49.4.js` | Our own copy of supabase-js (npm `@supabase/supabase-js@2.49.4`, `dist/umd/supabase.js`), so opening the portal does not depend on a third site. To update it, add the new file under its new version number and change the script line in `index.html`. |
 | `tools/connection_test.js` | Headless test of reconnecting: what the page does when Supabase cannot be reached, with everything mocked. |
 | `tools/smoke.js` | Headless browser test with Supabase mocked: signs in as admin and partner and opens every page. |
 

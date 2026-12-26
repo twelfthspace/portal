@@ -1,8 +1,8 @@
 // Headless smoke test of the live portal page with Supabase mocked out.
-// node smoke.js <index.html> <supabase.js dir> <screens dir>
+// node smoke.js <index.html> <screens dir>
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const [page_, sbdir, outdir] = process.argv.slice(2);
+const [page_, outdir] = process.argv.slice(2);
 const html = fs.readFileSync(page_, 'utf8');
 
 const ADM = '00000000-0000-4000-8000-000000000001', AMA = '00000000-0000-4000-8000-000000000002', KOJO = '00000000-0000-4000-8000-000000000003';
@@ -49,11 +49,7 @@ async function run(who) {
   const errors = [], writes = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
-  await page.route('https://portal.test/**', r => r.fulfill({ contentType: 'text/html', body: html }));
-  await page.route('https://cdn.jsdelivr.net/**', r => {
-    const f = path.join(sbdir, path.basename(new URL(r.request().url()).pathname));
-    r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(f) });
-  });
+  await page.route('https://portal.test/**', r => { const f = path.join(path.dirname(page_), path.basename(new URL(r.request().url()).pathname)); return /\/supabase-[\d.]+\.js$/.test(r.request().url()) ? r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(f) }) : r.fulfill({ contentType: 'text/html', body: html }); });
   await page.route('https://fonts.googleapis.com/**', r => r.fulfill({ contentType: 'text/css', body: '' }));
   await page.route('https://bflvfcvltkpyshnedgtf.supabase.co/**', r => {
     const u = new URL(r.request().url()), m = r.request().method(), acc = r.request().headers()['accept'] || '';

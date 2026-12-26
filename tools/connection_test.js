@@ -1,8 +1,8 @@
 // Headless test of how the portal copes when Supabase cannot be reached. Everything is mocked.
-// node connection_test.js <index.html> <supabase.js dir> [screens dir]
+// node connection_test.js <index.html> [screens dir]
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const [page_, sbdir, outdir] = process.argv.slice(2);
+const [page_, outdir] = process.argv.slice(2);
 const html = fs.readFileSync(page_, 'utf8');
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
 const exp = Math.floor(Date.now() / 1000) + 3600;
@@ -15,16 +15,18 @@ let failed = 0;
 const check = (name, ok, got) => { if (!ok) failed++; console.log((ok ? 'ok   ' : 'FAIL ') + name + (ok ? '' : ' :: ' + JSON.stringify(got))); };
 
 (async () => {
+  const wait = ms => new Promise(z => setTimeout(z, ms));
   const browser = await chromium.launch();
   const open = async (hash, net, signedIn) => {
     const ctx = await browser.newContext({ viewport: { width: net.w || 1280, height: 860 } }), page = await ctx.newPage(), hits = [];
     if (signedIn) await ctx.addInitScript(([k, v]) => { if (!localStorage.getItem('seeded')) { localStorage.setItem(k, v); localStorage.setItem('seeded', '1'); } }, [KEY, JSON.stringify(session)]);
-    await page.route('**/*', r => {
+    await page.route('**/*', async r => {
       const u = new URL(r.request().url()), m = r.request().method(), json = (b, s = 200) => r.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(b) });
-      if (u.host === 'portal.test') { if (/favicon/.test(u.pathname)) return net.site === false ? r.abort() : r.fulfill({ contentType: 'image/svg+xml', body: '<svg/>' }); return r.fulfill({ contentType: 'text/html', body: html }); }
-      if (u.host === 'cdn.jsdelivr.net') return r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(path.join(sbdir, 'supabase.js')) });
+      if (u.host === 'portal.test') { if (/supabase-[\d.]+\.js$/.test(u.pathname)) return r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(path.join(path.dirname(page_), path.basename(u.pathname))) }); if (/favicon/.test(u.pathname)) return net.site === false ? r.abort() : r.fulfill({ contentType: 'image/svg+xml', body: '<svg/>' }); return r.fulfill({ contentType: 'text/html', body: html }); }
       if (!/supabase\.co$/.test(u.host)) return r.fulfill({ contentType: 'text/css', body: '' });
       if (m !== 'OPTIONS') hits.push(m + ' ' + u.pathname);
+      if (net.hang && net.hang(u.pathname)) return;
+      if (net.lag) await wait(net.lag);
       if (net.down && net.down(u.pathname, m, hits)) return r.abort('namenotresolved');
       if (u.pathname === '/auth/v1/token') return r.request().postDataJSON().password === 'wrong' ? json({ error_code: 'invalid_credentials', msg: 'Invalid login credentials' }, 400) : json(session);
       if (u.pathname === '/auth/v1/user') return net.revoked ? json({ code: 403, error_code: 'session_not_found', msg: 'Session not found' }, 403) : json(user);
@@ -40,7 +42,6 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log((ok ? 'ok   ' 
     return { page, hits, ctx, state: () => page.evaluate(k => ({ hash: location.hash, auth: document.body.classList.contains('authmode'), h1: (document.querySelector('#auth h1') || {}).textContent, msg: (document.querySelector('#offmsg') || document.querySelector('#aerr') || {}).textContent, session: !!localStorage.getItem(k) }), KEY) };
   };
   const signIn = async (page, pw = 'Passw0rd1') => { await page.waitForSelector('#signinform'); await page.fill('#f-email', me.email); await page.fill('#f-cur', pw); await page.click('#signinform button[type=submit]'); };
-  const wait = ms => new Promise(z => setTimeout(z, ms));
 
   await Promise.all([
     (async () => { const net = { down: () => true }, t = await open('#admin-settings', net, true); await wait(8500);
@@ -67,6 +68,20 @@ const check = (name, ok, got) => { if (!ok) failed++; console.log((ok ? 'ok   ' 
     (async () => { const net = {}, t = await open('#admin-payments', net, true); await wait(1500); net.down = (p, m) => m === 'POST' && /payments$/.test(p);
       await t.page.click('[data-act=payment]'); await t.page.fill('#f-amt', '50'); await t.page.fill('#f-ref', 'X1'); await t.page.click('#mform button[type=submit]'); await wait(6500);
       const n = t.hits.filter(h => h === 'POST /rest/v1/payments').length, m = await t.page.textContent('#merr'); check('saving a payment is sent once only', n === 1 && /did not answer/.test(m), [n, m]); })(),
+    (async () => { const t = await open('#admin-settings', { lag: 600 }, true); await wait(150);
+      let s = await t.page.evaluate(() => ({ dark: document.body.classList.contains('authmode'), outline: !!document.querySelector('.sk-r'), old: /Loading the portal/.test(document.body.innerText) }));
+      check('opening while signed in: the portal page shows at once, no dark loading screen', !s.dark && s.outline && !s.old, s);
+      if (outdir) await t.page.screenshot({ path: path.join(outdir, 'opening.png') });
+      await wait(2200); s = await t.state(); check('the records arrive together', !(await t.page.$('.sk-r')) && s.hash === '#admin-settings', s);
+      await t.page.reload(); await wait(150); const n = await t.page.$$eval('#nav a', L => L.length); check('second visit: the menu is there from the start', n > 8, n);
+      if (outdir) await t.page.screenshot({ path: path.join(outdir, 'opening-again.png') });
+      await wait(2200); check('and it opens', !(await t.page.$('.sk-r')), 'outline still there'); })(),
+    (async () => { const t = await open('#admin-dashboard', { hang: () => true }, true); await wait(4600);
+      const m = await t.page.textContent('#skn'); check('server never answers: says the connection is slow', /connection is slow/.test(m), m); await wait(10500);
+      const s = await t.state(); check('and gives up waiting after 12 seconds', s.h1 === 'Reconnecting' && s.session, s); })(),
+    (async () => { const t = await open('#signin', {}, false); await t.page.waitForSelector('#signinform'); const s = await t.state(); check('signed out: straight to sign in', s.auth && s.h1 === 'Sign in', s); })(),
+    (async () => { const t = await open('#admin-dashboard', {}, true); await wait(1200); await t.page.evaluate(() => document.querySelector('[data-act=signout]').click()); await wait(1200);
+      const k = await t.page.evaluate(() => [localStorage.getItem('ts-last'), localStorage.getItem('ts-av')]); check('signing out clears what this device remembered', !k[0] && !k[1], k); })(),
   ]);
   await browser.close(); console.log(failed ? failed + ' failed' : 'all passed'); process.exit(failed ? 1 : 0);
 })();
