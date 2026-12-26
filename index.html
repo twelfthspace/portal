@@ -416,8 +416,8 @@ body.authmode,html:has(body.authmode){background:var(--canvas)}
 .acard h1{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
 .alinks{margin-top:14px;text-align:center;font-weight:500}.alinks a{text-decoration:underline}
 .apre{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-.pw{position:relative}.fld .pw input[name]{padding-right:84px}.pw input::-ms-reveal{display:none}
-.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;line-height:1;min-width:58px;min-height:34px;padding:0 12px;border-radius:999px;background:#d2b8ff;color:#443968}
+.pw{position:relative}.fld .pw input[name]{padding-right:56px}.pw input::-ms-reveal{display:none}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;background:#d2b8ff;color:#443968}
 .pw button:hover{background:#c4a4fb}.pw button:focus-visible{outline:2px solid #8e65e5;outline-offset:2px}
 /* saved details filled in by the browser keep the portal's colours */
 .fld input:-webkit-autofill,.fld input:-webkit-autofill:hover,.fld input:-webkit-autofill:focus{-webkit-text-fill-color:#443968;caret-color:#443968;box-shadow:0 0 0 100px #f7f7f0 inset}
@@ -1643,7 +1643,8 @@ PG['partner-community']=()=>ctabs()+(S.ctab==='news'?PG['partner-announcements']
 /* ---------- sign-in screens (preview only: no real accounts) ---------- */
 const AUTH_TITLES={'signin':'Sign in','forgot':'Forgot password','reset':'Reset password','suspended':'Account suspended','accept-invite':'Accept invitation','join':'Accept invitation','accept-invite-expired':'Invitation expired'};
 const isAuth=r=>Object.prototype.hasOwnProperty.call(AUTH_TITLES,r);
-const pw=(l,n,hint)=>`<div class="fld"><label for="f-${n}">${l}</label><div class="pw"><input id="f-${n}" name="${n}" type="password" autocomplete="${n==='cur'?'current-password':'new-password'}"><button type="button" data-showpw="f-${n}" aria-label="Show password">Show</button></div>${hint?`<div class="hint">${hint}</div>`:''}</div>`;
+const EYE=d=>`<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,EYE_ON=EYE('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),EYE_OFF=EYE('<path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3 3.6M6.5 7.5C3.8 9.3 2 12 2 12s4 7 10 7c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>');
+const pw=(l,n,hint)=>`<div class="fld"><label for="f-${n}">${l}</label><div class="pw"><input id="f-${n}" name="${n}" type="password" autocomplete="${n==='cur'?'current-password':'new-password'}"><button type="button" data-showpw="f-${n}" aria-label="Show password" title="Show password">${EYE_ON}</button></div>${hint?`<div class="hint">${hint}</div>`:''}</div>`;
 const pwRules=v=>[['At least 8 characters',v.length>=8],['A letter and a number',/[A-Za-z]/.test(v)&&/[0-9]/.test(v)]];
 const rulesHtml=v=>`<ul class="rl-list" id="pwrules">${pwRules(v).map(r=>`<li class="rl ${r[1]?'ok':''}"><span>${r[1]?'✓':'○'}</span>${r[0]}</li>`).join('')}</ul>`;
 const AUTHCFG={
@@ -1709,7 +1710,7 @@ document.addEventListener('submit',async e=>{
   await sb.from('profiles').update({full_name:full}).eq('id',ME);await reload();busy(false);
   AS.done=full.split(' ')[0];authShow('accept-invite')});
 document.addEventListener('input',e=>{if(e.target.id==='f-new'&&$('#pwrules'))$('#pwrules').outerHTML=rulesHtml(e.target.value)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-showpw]');if(!b)return;const i=document.getElementById(b.dataset.showpw),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show';b.setAttribute('aria-label',s?'Hide password':'Show password')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-showpw]');if(!b)return;const i=document.getElementById(b.dataset.showpw),s=i.type==='password';i.type=s?'text':'password';b.innerHTML=s?EYE_OFF:EYE_ON;b.title=s?'Hide password':'Show password';b.setAttribute('aria-label',b.title)});
 
 /* ---------- how a commission is worked out ---------- */
 ACT.how=function(id){const x=D.payments.find(p=>p.id==id),pr=PR(x.pr),n=net(x),exact=n*x.rate/10000,c=com(x),rel=addBiz(x.d,D.hold),isHeld=rel>TODAY;
