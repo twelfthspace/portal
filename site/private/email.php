@@ -58,7 +58,7 @@ function email_html(string $hi, array $m): string {
   $a = 'color:#443968;text-decoration:underline;font-weight:700';
   $peek = $h(mail_cut(($m['quote'] ?? '') ?: (($m['text'] ?? '') ?: ($m['foot'] ?? '')), 140));
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"><title>' . $h(trim($m['title'] . ' ' . ($m['em'] ?? ''))) . '</title>'
-    . '<style>:root{color-scheme:light only}@media (max-width:560px){.out{padding:24px 10px 32px!important}.pan{height:auto!important;padding:28px 24px 172px!important;background-size:155px 181px!important}.big{font-size:' . ($long ? 27 : 33) . 'px!important;max-width:none!important}.in{padding:26px 16px 28px!important}}</style></head>'
+    . '<style>:root{color-scheme:light only}@media (max-width:560px){.out{padding:24px 10px 32px!important}.pan{height:auto!important;padding:28px 24px 192px!important;background-size:155px 181px!important}.big{font-size:' . ($long ? 27 : 33) . 'px!important;max-width:none!important}.in{padding:26px 16px 28px!important}}</style></head>'
     . '<body style="margin:0;padding:0;background:#f5f4ec">'
     . '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f5f4ec">' . $peek . str_repeat('&#847;&zwnj;&nbsp;', 60) . '</div>'
     . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f5f4ec"><tr><td class="out" align="center" style="padding:36px 16px 44px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;text-align:left">'

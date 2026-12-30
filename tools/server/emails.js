@@ -22,7 +22,7 @@ const box = () => fs.existsSync(path.join(DATA, 'outbox.txt')) ? fs.readFileSync
   const take = async (name, to, f) => { const before = box().length; const r = await f(); for (let i = 0; i < 20 && box().length === before; i++) await new Promise(z => setTimeout(z, 50)); got[name] = box().slice(before).filter(m => m.to === to).pop(); ok(name + ' is sent', !!got[name]); return r; };
   const A = 'ama@studio.test', O = 'owner@studio.test';
   await take('chat-to-partner', A, () => own.add('messages', { partner_id: AMA, body: 'Good morning Ama. The first sketches for **Accra Bakery** are ready.\nCan you ask them if Thursday at 10 works for a call?' }));
-  await take('chat-to-studio', O, () => ama.add('messages', { partner_id: AMA, body: 'Thursday at 10 works. They would also like to see the shop sign' }));
+  await take('chat-to-studio', O, () => ama.add('messages', { partner_id: AMA, body: 'Thursday at 10 works. They would also like to see the shop sign.' }));
   await take('mention', A, () => own.add('community_messages', { channel_id: CH, body: 'Welcome @Ama to the team. Say hello, everyone.', mentions: [AMA] }));
   const mine = await ama.add('community_messages', { channel_id: CH, body: 'Hello all' });
   await take('reply', A, () => own.add('community_messages', { channel_id: CH, parent_id: mine.id, body: 'Great to have you here.' }));
