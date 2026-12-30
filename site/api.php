@@ -78,7 +78,7 @@ if ($do === 'forgot') {
   if (tries('link', 4, 30)) throw new No('too many requests', 429);
   tried('link');
   $p = row("SELECT id, email, full_name FROM profiles WHERE email = ? AND status = 'active'", [$email]);
-  if ($p && mail_allowed($p['id'])) later_mail($p['email'], 'Choose a new password', $p['full_name'], ['art' => 'key', 'label' => 'Your account', 'title' => 'Choose a new', 'em' => 'password', 'text' => 'Press the button to choose a new password for the partner portal.', 'button' => 'Choose a new password', 'link' => portal_url() . '#recover=' . new_link($p['id'], 'reset', 3600) . '&type=recovery', 'foot' => 'This link works once, for one hour. If you did not ask for it, ignore this email and your password stays the same.']);
+  if ($p && mail_allowed($p['id'])) later_mail($p['email'], 'Choose a new password', $p['full_name'], ['label' => 'Your account', 'title' => 'Choose a new', 'em' => 'password', 'text' => 'Press the button to choose a new password for the partner portal.', 'button' => 'Choose a new password', 'link' => portal_url() . '#recover=' . new_link($p['id'], 'reset', 3600) . '&type=recovery', 'foot' => 'This link works once, for one hour. If you did not ask for it, ignore this email and your password stays the same.']);
   out(['ok' => true]);
 }
 

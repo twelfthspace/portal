@@ -189,7 +189,7 @@ function add_row(string $table, array $in): array {
     case 'announcements':
       need_admin(); $new = put($table, $base + $r + ['created_by' => $me] + $at);
       foreach (rows("SELECT id FROM profiles WHERE role = 'partner' AND status = 'active'") as $p) notify($p['id'], 'New announcement: ' . $new['title'], 'partner-announcements',
-        ['art' => 'news', 'label' => 'News from the studio', 'title' => $new['title'], 'text' => mail_cut((string)$new['body'], 600), 'button' => 'Read it in the portal']);
+        ['label' => 'News from the studio', 'title' => $new['title'], 'text' => mail_cut((string)$new['body'], 600), 'button' => 'Read it in the portal']);
       return $new;
     case 'payments':
       need_admin();
@@ -199,7 +199,7 @@ function add_row(string $table, array $in): array {
       if ($r['received_on'] > today()) throw new No('The date received cannot be in the future.');
       $new = put($table, $base + $r + ['partner_id' => $p['partner_id'], 'rate_bp' => $p['rate_bp'], 'recorded_by' => $me] + $at);
       $earn = (int)row('SELECT commission FROM payments WHERE id = ?', [$new['id']])['commission'];
-      notify($p['partner_id'], 'Payment received from ' . $p['client'], 'partner-commissions', ['art' => 'money', 'dark' => true, 'label' => 'Commissions', 'title' => 'Payment received from', 'em' => $p['client'],
+      notify($p['partner_id'], 'Payment received from ' . $p['client'], 'partner-commissions', ['dark' => true, 'label' => 'Commissions', 'title' => 'Payment received from', 'em' => $p['client'],
         'text' => 'A client you introduced has paid the studio.', 'facts' => ['You earn' => mail_money($earn), 'Received on' => mail_day($new['received_on'])], 'button' => 'See your commissions']);
       return $new;
     case 'referrals': return add_referral($r + $base + $at);
@@ -219,11 +219,11 @@ function add_row(string $table, array $in): array {
       $who = name_of($me) ?: 'Someone'; $side = fn(array $p): string => $p['role'] === 'partner' ? 'partner' : 'admin'; $tail = $r['parent_id'] ? '~t-' . $r['parent_id'] : '';
       $said = ['from' => $who, 'quote' => mail_words((string)$r['body'], $r['attachments']), 'button' => 'Open the conversation'];
       foreach (array_unique($r['mentions']) as $m) if ($m !== $me && ($p = row("SELECT id, role FROM profiles WHERE id = ? AND status = 'active'", [$m]))) notify($p['id'], "$who mentioned you in #{$c['slug']}", $side($p) . "-messages~{$c['slug']}$tail",
-        ['art' => 'mention', 'label' => 'Community', 'title' => "$who mentioned you in", 'em' => "#{$c['slug']}"] + $said);
+        ['label' => 'Community', 'title' => "$who mentioned you in", 'em' => "#{$c['slug']}"] + $said);
       if ($r['parent_id']) {
         $p = row("SELECT p.id, p.role FROM community_messages m JOIN profiles p ON p.id = m.sender_id WHERE m.id = ? AND p.status = 'active'", [$r['parent_id']]);
         if ($p && $p['id'] !== $me && !in_array($p['id'], $r['mentions'], true)) notify($p['id'], "$who replied to your post in #{$c['slug']}", $side($p) . "-messages~{$c['slug']}$tail",
-          ['art' => 'reply', 'label' => 'Community', 'title' => "$who replied to you in", 'em' => "#{$c['slug']}"] + $said);
+          ['label' => 'Community', 'title' => "$who replied to you in", 'em' => "#{$c['slug']}"] + $said);
       }
       return $new;
     case 'messages':
@@ -232,7 +232,7 @@ function add_row(string $table, array $in): array {
       $r += ['attachments' => [], 'body' => ''];
       message_ok((string)$r['body'], $r['attachments'], "dm/$to/$me/");
       $new = put($table, $base + $r + ['sender_id' => $me] + $at);
-      $said = ['art' => 'chat', 'label' => 'Messages', 'from' => $me === $to ? name_of($me) : 'Twelfthspace', 'quote' => mail_words((string)$r['body'], $r['attachments']), 'button' => 'Open the chat'];
+      $said = ['label' => 'Messages', 'from' => $me === $to ? name_of($me) : 'Twelfthspace', 'quote' => mail_words((string)$r['body'], $r['attachments']), 'button' => 'Open the chat'];
       if ($me === $to) notify_admins(name_of($me) . ' sent you a message', "admin-messages~dm-$to", ['title' => name_of($me) . ' sent you', 'em' => 'a message'] + $said);
       else notify($to, 'New message from the studio', 'partner-messages~dm', ['title' => 'New message from', 'em' => 'the studio'] + $said);
       return $new;
@@ -262,7 +262,7 @@ function add_referral(array $r): array {
     $new = change('referrals', 'id', $new, ['status' => 'flagged']);
     run('INSERT INTO referral_flags (referral_id, matched_referral_id, matched_client_id, note, created_at) VALUES (?, ?, ?, ?, ?)', [$new['id'], $ref, $cli, $note, now()]);
   }
-  notify_admins(name_of(uid()) . ' submitted ' . $new['business'], 'admin-referrals', ['art' => 'referral', 'label' => 'Referrals', 'title' => name_of(uid()) . ' referred', 'em' => $new['business'],
+  notify_admins(name_of(uid()) . ' submitted ' . $new['business'], 'admin-referrals', ['label' => 'Referrals', 'title' => name_of(uid()) . ' referred', 'em' => $new['business'],
     'text' => 'A new referral is waiting for you.', 'facts' => array_filter(['Contact' => (string)$new['contact'], 'Phone' => (string)$new['phone'], 'Email' => (string)$new['email'], 'Budget' => $new['budget'] ? mail_money((int)$new['budget']) : '']), 'button' => 'Review the referral']);
   return $new;
 }
@@ -277,12 +277,12 @@ function payout_account(array $r, ?array $old): array {
   $mask = fn(array $x): array => ['kind' => $x['kind'], 'provider' => $x['provider'], 'account_number' => '•••• ' . substr($x['account_number'], -4), 'account_name' => $x['account_name']];
   audit($old ? 'update' : 'insert', 'payout_accounts', $old ? $mask($old) : null, $mask($new), null, $id);
   $to = $new['provider'] . ' •••• ' . substr($new['account_number'], -4);
-  $card = ['art' => 'details', 'label' => 'Payout details', 'facts' => ['New account' => $to, 'Name on it' => (string)$new['account_name']]]; $who = name_of($id) ?: 'A partner';
+  $card = ['label' => 'Payout details', 'facts' => ['New account' => $to, 'Name on it' => (string)$new['account_name']]]; $who = name_of($id) ?: 'A partner';
   if ($me === $id) notify_admins("$who changed their payout details to $to", "admin-partner-$id", $card + ['title' => "$who changed their", 'em' => 'payout details', 'text' => 'Check with them before the next payout if you did not expect this.', 'button' => 'Open their page']);
   else notify($id, "The studio updated your payout details to $to", 'partner-profile', $card + ['title' => 'The studio updated your', 'em' => 'payout details', 'text' => 'Your next payout goes to this account. If it is not right, tell the studio.', 'button' => 'Check your details']);
   return $new;
 }
-function referral_no(string $business): array { return ['art' => 'declined', 'label' => 'Referrals', 'title' => "Your referral $business was", 'em' => 'not accepted', 'text' => 'The reason is in the portal, next to this referral.', 'button' => 'See your referrals']; }
+function referral_no(string $business): array { return ['label' => 'Referrals', 'title' => "Your referral $business was", 'em' => 'not accepted', 'text' => 'The reason is in the portal, next to this referral.', 'button' => 'See your referrals']; }
 /* Like the old database: rows you may not change are left out without a message. */
 function edit_rows(string $table, array $set, mixed $f): int {
   $set = clean($set, CAN_EDIT[$table] ?? throw new No('You are not allowed to do this.', 403));
@@ -346,7 +346,7 @@ function action(string $fn, array $a): mixed {
       $mask = trim((string)($a['p_account_mask'] ?? '')) ?: null; mask_ok($mask);
       $seq = (int)meta_get('payout_seq', '0') + 1; meta('payout_seq', (string)$seq);
       $new = put('payouts', ['id' => uuid(), 'code' => 'PO-' . str_pad((string)$seq, 4, '0', STR_PAD_LEFT), 'partner_id' => $a['p_partner'], 'paid_on' => $a['p_paid_on'], 'amount' => $n, 'method' => $a['p_method'] ?? '', 'reference' => trim((string)($a['p_reference'] ?? '')), 'account_mask' => $mask, 'recorded_by' => uid(), 'created_at' => now()]);
-      notify($new['partner_id'], 'A payout of GHS ' . number_format($n / 100, 2) . ' was recorded for you', 'partner-payments', ['art' => 'payout', 'dark' => true, 'label' => 'Payouts', 'title' => 'You have been paid', 'em' => mail_money($n),
+      notify($new['partner_id'], 'A payout of GHS ' . number_format($n / 100, 2) . ' was recorded for you', 'partner-payments', ['dark' => true, 'label' => 'Payouts', 'title' => 'You have been paid', 'em' => mail_money($n),
         'text' => 'The studio has recorded this payout for you.', 'facts' => array_filter(['Paid on' => mail_day($new['paid_on']), 'Sent to' => (string)$new['account_mask'], 'Reference' => $new['reference'], 'Payout' => $new['code']]), 'button' => 'See your payouts']);
       return shown($new);
     case 'void_payout': need_admin(); $r = reason($a['p_reason'] ?? null); $x = $find('payouts', 'p_payout', $m = 'Payout not found or already voided.'); if ($x['voided']) throw new No($m); change('payouts', 'id', $x, ['voided' => 1], $r); return null;
@@ -369,7 +369,7 @@ function action(string $fn, array $a): mixed {
       $c = put('clients', ['id' => uuid(), 'name' => $x['business'], 'contact' => $x['contact'], 'email' => $x['email'], 'partner_id' => $x['partner_id'], 'created_at' => now()]);
       change('referrals', 'id', $x, ['status' => 'approved', 'client_id' => $c['id']]);
       queue_lead($x['id']);
-      notify($x['partner_id'], "Your referral {$x['business']} was approved", 'partner-referrals', ['art' => 'approved', 'label' => 'Referrals', 'title' => "Your referral {$x['business']} was", 'em' => 'approved',
+      notify($x['partner_id'], "Your referral {$x['business']} was approved", 'partner-referrals', ['label' => 'Referrals', 'title' => "Your referral {$x['business']} was", 'em' => 'approved',
         'text' => "{$x['business']} is now your client. When they pay the studio, you earn your share.", 'button' => 'See your referrals']); return $c['id'];
     case 'reject_referral':
       need_admin(); $r = reason($a['p_reason'] ?? null); $x = $find('referrals', 'p_referral', $m = 'Referral not found or already decided.'); if (!in_array($x['status'], ['pending', 'flagged'], true)) throw new No($m);
@@ -400,7 +400,7 @@ function invite_link(string $id, bool $send): array {
   $link = portal_url() . '#join=' . new_link($id, 'invite', $days * 86400);
   if (!$send) return ['link' => $link];
   if (stage() === 'practice') throw new No('This is a practice copy, so it does not send invitations by email. Choose the link instead.');
-  later_mail($p['email'], 'Your invitation to Twelfthspace', $p['full_name'], ['art' => 'invite', 'label' => 'Your invitation', 'title' => 'Welcome to the', 'em' => 'partner portal',
+  later_mail($p['email'], 'Your invitation to Twelfthspace', $p['full_name'], ['label' => 'Your invitation', 'title' => 'Welcome to the', 'em' => 'partner portal',
     'text' => 'Twelfthspace has invited you. Press the button, then choose a password to finish setting up your account.', 'button' => 'Accept invitation', 'link' => $link,
     'foot' => "This link works once and expires after $days " . ($days === 1 ? 'day' : 'days') . ". If it has expired, ask the studio for a new one. If you weren't expecting this, you can ignore this email."]);
   return ['sent' => true];

@@ -23,7 +23,7 @@ function send_leads(): void {
       CURLOPT_POSTFIELDS => json_encode(['referral_id' => $r['id'], 'business' => $r['business'], 'contact' => $r['contact'], 'email' => $r['email'], 'phone' => $r['phone'], 'budget' => $r['budget'] ? 'GHS ' . number_format($r['budget'] / 100, 2) : null,
         'partner' => ['id' => $r['partner_id'], 'name' => $r['full_name'] ?: $r['partner_email'], 'email' => $r['partner_email'], 'phone' => $r['partner_phone']]], JSON_UNESCAPED_UNICODE)]);
     curl_exec($c); $code = (int)curl_getinfo($c, CURLINFO_RESPONSE_CODE);
-    $look = ['art' => 'referral', 'label' => 'Referrals', 'button' => 'See the referrals'];
+    $look = ['label' => 'Referrals', 'button' => 'See the referrals'];
     if ($code === 200) { run('DELETE FROM lead_queue WHERE referral_id = ?', [$r['id']]); continue; }
     error_log("portal: Leads answered $code for referral {$r['id']}");
     /* 409: Leads already has this business from another referral. 400: it cannot take these details. Trying again would not help. */
