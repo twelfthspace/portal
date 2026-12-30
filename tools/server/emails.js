@@ -36,6 +36,7 @@ const box = () => fs.existsSync(path.join(DATA, 'outbox.txt')) ? fs.readFileSync
   await take('payout-details', O, () => ama.raw('write', { op: 'update', table: 'payout_accounts', set: { account_number: '0240004821' }, where: [['partner_id', 'eq', AMA]] }));
   await take('invitation', 'kojo@studio.test', () => own.raw('people', { action: 'invite', full_name: 'Kojo Boateng', email: 'kojo@studio.test' }));
   await take('forgotten-password', A, () => new Who().raw('forgot', { email: A }));
+  await take('password-from-owner', A, () => own.raw('people', { action: 'password_link', user_id: AMA, send_email: true }));
   await take('long-words', O, () => ama.add('referrals', { business: 'The Volta Regional Hospitality and Catering Association', email: null, budget: 0 }));
 
   await take('typed-code', O, () => ama.add('messages', { partner_id: AMA, body: 'Look <b>here</b>' }));

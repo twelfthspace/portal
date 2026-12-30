@@ -2023,10 +2023,11 @@ ACT.relink=function(id){if(!isOwner()){toast('Only the owner can do this.');retu
     await reload();
     if(d&&d.link){linkReady(i.name,d.link,D.staffInvites.some(x=>x.id===id)?' When they accept, they join as Accounts staff.':'',f.wa);render();return{keep:true}}
     toast('Invitation emailed again to '+i.email+'. Ask them to check Spam and Promotions.');render();return''})};
-/* for a partner who cannot sign in: the owner passes the link on, so it does not depend on email */
+/* for a partner who cannot sign in: emailed to them, or the owner passes the link on */
 ACT.pwlink=function(id){const p=P(id),fn=pFirst(p.name);
-  modal('New password link for '+esc(p.name),'They open it and choose a new password. It works once, for 3 days. Send it only to them: whoever opens it can sign in as them.','','Make the link',async()=>{
-    let d;try{d=await callAdmin({action:'password_link',user_id:id})}catch(e){return nice(e)}
+  modal('New password link for '+esc(p.name),'They open it and choose a new password. It works once, for 3 days, and replaces any link sent before.',field('How to send it','how',{opts:[['email','Email it to '+p.email],['link','Give me a link to send on WhatsApp']]}),'Send new link',async f=>{
+    let d;try{d=await callAdmin({action:'password_link',user_id:id,send_email:f.how==='email'})}catch(e){return nice(e)}
+    if(d&&d.sent){toast('Emailed to '+p.email);return''}
     const to=ghTel(p.phone),msg='Hi '+fn+', the Twelfth Space partner portal has a new home. Open this link and choose a new password:\n'+d.link+'\n\nThe link works once, for 3 days. Please do not share it.';D.newlink=d.link;
     info('Password link ready',`<p class="muted">Send this to ${esc(p.name)} only. It works once, for 3 days.</p><div class="fld"><textarea id="linkbox" rows="3" readonly>${esc(d.link)}</textarea></div><div class="mact" style="justify-content:flex-start;flex-wrap:wrap"><button type="button" class="btn soft" data-act="copylink" data-id="new">${ic('copy',15)} Copy link</button><a class="btn" href="https://wa.me/${to}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('wa',15)} ${to?'Send to '+esc(fn)+' on WhatsApp':'Send on WhatsApp'}</a></div>`);return{keep:true}})};
 ACT.joinnow=async function(){const tok=JOIN;if(!tok){location.replace('#accept-invite-expired');return}

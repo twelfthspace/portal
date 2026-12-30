@@ -423,12 +423,17 @@ function people(array $in): array {
       if ($p['status'] !== 'active') throw new No('Reactivate this person before sending a new link.', 409);
       return invite_link($id, ($in['send_email'] ?? false) === true);
     case 'password_link':
-      /* For someone who cannot get in and does not get the email. The owner passes it on; the history keeps who made it. */
+      /* For someone who cannot get in. It is emailed to them, or the owner passes it on; the history keeps who made it. */
       if (!$p || $p['role'] === 'admin') throw new No('Person not found.', 404);
       if ($p['status'] !== 'active') throw new No('Reactivate this person before sending a link.', 409);
       if (!$l['last_sign_in_at']) throw new No('This person has not accepted their invitation yet. Send a new invitation link instead.', 409);
-      audit('update', 'profiles', $p, $p, 'New password link made for them');
-      return ['link' => portal_url() . '#recover=' . new_link($id, 'reset', 3 * 86400) . '&type=recovery'];
+      $send = ($in['send_email'] ?? false) === true;
+      audit('update', 'profiles', $p, $p, $send ? 'New password link emailed to them' : 'New password link made for them');
+      $link = portal_url() . '#recover=' . new_link($id, 'reset', 3 * 86400) . '&type=recovery';
+      if (!$send) return ['link' => $link];
+      later_mail($p['email'], 'Choose your new password', $p['full_name'], ['label' => 'Your account', 'title' => 'Choose your new', 'em' => 'password', 'text' => 'The partner portal has a new home. Press the button and choose a new password to get back in.', 'button' => 'Choose a new password', 'link' => $link,
+        'foot' => 'This link works once, for 3 days. Please do not share it: whoever opens it can sign in as you.']);
+      return ['sent' => true];
     case 'revoke_invite':
       if (!$l) throw new No('Invitation not found.', 404);
       if (!$l['invited_at'] || $l['last_sign_in_at']) throw new No('This person has already accepted. Suspend them instead.', 409);
