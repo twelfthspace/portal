@@ -23,12 +23,14 @@ function send_leads(): void {
       CURLOPT_POSTFIELDS => json_encode(['referral_id' => $r['id'], 'business' => $r['business'], 'contact' => $r['contact'], 'email' => $r['email'], 'phone' => $r['phone'], 'budget' => $r['budget'] ? 'GHS ' . number_format($r['budget'] / 100, 2) : null,
         'partner' => ['id' => $r['partner_id'], 'name' => $r['full_name'] ?: $r['partner_email'], 'email' => $r['partner_email'], 'phone' => $r['partner_phone']]], JSON_UNESCAPED_UNICODE)]);
     curl_exec($c); $code = (int)curl_getinfo($c, CURLINFO_RESPONSE_CODE);
+    $look = ['art' => 'referral', 'label' => 'Referrals', 'button' => 'See the referrals'];
     if ($code === 200) { run('DELETE FROM lead_queue WHERE referral_id = ?', [$r['id']]); continue; }
     error_log("portal: Leads answered $code for referral {$r['id']}");
     /* 409: Leads already has this business from another referral. 400: it cannot take these details. Trying again would not help. */
     if ($code === 409 || $code === 400) {
       run('DELETE FROM lead_queue WHERE referral_id = ?', [$r['id']]);
-      notify_admins($r['business'] . ($code === 409 ? ' is already in Leads from another referral, so it was not added again' : ' could not be added to Leads. Please add it there by hand'), 'admin-referrals');
-    } elseif ((int)$q['tries'] === 3) notify_admins($r['business'] . ' has not reached Leads yet. The portal keeps trying', 'admin-referrals');
+      notify_admins($r['business'] . ($code === 409 ? ' is already in Leads from another referral, so it was not added again' : ' could not be added to Leads. Please add it there by hand'), 'admin-referrals', ['title' => $r['business'], 'em' => $code === 409 ? 'is already in Leads' : 'is not in Leads',
+        'text' => $code === 409 ? 'It came from another referral before, so it was not added again.' : 'It could not be added. Please add it there by hand.'] + $look);
+    } elseif ((int)$q['tries'] === 3) notify_admins($r['business'] . ' has not reached Leads yet. The portal keeps trying', 'admin-referrals', ['title' => $r['business'], 'em' => 'has not reached Leads', 'text' => 'The portal keeps trying. You do not need to do anything yet.'] + $look);
   }
 }

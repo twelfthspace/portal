@@ -159,18 +159,10 @@ function use_link(string $t, string $type): ?string {
 }
 
 /* ---- email, sent from the studio's own mailbox after the page has its answer ---- */
+require __DIR__ . '/email.php';
 final class Post { public static array $out = []; }
-function email_html(string $hi, string $title, string $text, string $button, string $link, string $foot): string {
-  $h = fn(string $v): string => htmlspecialchars($v, ENT_QUOTES);
-  return '<!DOCTYPE html><html lang="en"><body style="margin:0;padding:32px 16px;background:#f3f1fa;font-family:Inter,Helvetica,Arial,sans-serif;color:#191527"><div style="max-width:480px;margin:0 auto;padding:32px;background:#fff;border-radius:24px">'
-    . '<p style="margin:0 0 20px;font-size:15px;font-weight:bold;color:#443a67">Twelfthspace Partners</p>'
-    . ($hi !== '' ? '<p style="margin:0 0 8px;font-size:15px;color:#6f6a86">Hi ' . $h($hi) . ',</p>' : '')
-    . '<h1 style="margin:0 0 12px;font-size:22px;line-height:1.3">' . $h($title) . '</h1>' . ($text !== '' ? '<p style="margin:0 0 8px;font-size:16px;line-height:1.5">' . $h($text) . '</p>' : '')
-    . '<p style="margin:20px 0 0"><a href="' . $h($link) . '" style="display:inline-block;padding:14px 26px;border-radius:999px;background:#443a67;color:#ffffff;text-decoration:none;font-size:15px;font-weight:bold">' . $h($button) . '</a></p>'
-    . '<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6f6a86">' . $h($foot) . '</p></div></body></html>';
-}
-function later_mail(string $to, string $subject, string $hi, string $title, string $text, string $button, string $link, string $foot, ?callable $done = null): void {
-  Post::$out[] = [$to, $subject, email_html($hi, $title, $text, $button, $link, $foot), trim("$title\r\n\r\n$text") . "\r\n\r\n$button:\r\n$link\r\n\r\n$foot\r\n", $done];
+function later_mail(string $to, string $subject, string $hi, array $m, ?callable $done = null): void {
+  Post::$out[] = [$to, $subject, email_html($hi, $m), email_text($hi, $m), $done];
 }
 /* While this is a practice copy, partners must not get mail from it. Only the owner's own password link is sent. */
 function mail_allowed(string $id): bool { return stage() !== 'practice' || row("SELECT 1 FROM profiles WHERE id = ? AND role = 'admin'", [$id]) !== null; }
@@ -181,7 +173,7 @@ function send_mail(): void {
     $body = $part('text/plain', $text) . $part('text/html', $html) . "--$b--\r\n";
     $subject = mb_encode_mimeheader(preg_replace('/[\r\n]+/', ' ', $subject), 'UTF-8', 'B', "\r\n");
     if (live()) $ok = mail($to, $subject, $body, ['From' => 'Twelfthspace Partners <' . MAIL_FROM . '>', 'MIME-Version' => '1.0', 'Content-Type' => "multipart/alternative; boundary=\"$b\"", 'Auto-Submitted' => 'auto-generated'], '-f' . MAIL_FROM);
-    else $ok = (bool)file_put_contents(data_dir() . '/outbox.txt', json_encode(['to' => $to, 'text' => $text], JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND);
+    else $ok = (bool)file_put_contents(data_dir() . '/outbox.txt', json_encode(['to' => $to, 'subject' => $subject, 'text' => $text, 'html' => $html], JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND);
     if ($ok && $done) $done();
     file_put_contents(data_dir() . '/mail.txt', gmdate('c') . ($ok ? " taken by the mail server\n" : " refused by the mail server\n"));
   }
