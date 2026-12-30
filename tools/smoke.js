@@ -139,7 +139,7 @@ async function run(who) {
     await page.click('[data-act=exitview]'); await page.waitForTimeout(300);
     writes.push('after exit: ' + await page.evaluate(() => location.hash + ' nav=' + document.querySelectorAll('#nav a').length));
     // remove partner
-    await page.click('[data-act=remove]'); await page.waitForTimeout(150);
+    await page.click('[data-act=pmenu]'); await page.click('[data-act=remove]'); await page.waitForTimeout(150);
     await page.screenshot({ path: path.join(outdir, 'remove-modal.png') });
     await page.fill('#f-reason', 'Resigned in November'); await page.click('#mform button[type=submit]'); await page.waitForTimeout(150);
     writes.push('remove without confirm: ' + await page.textContent('#merr'));
