@@ -34,7 +34,7 @@ h = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
      '[hidden]:not([hidden=until-found i]){display:none!important}</style>'
      + h[first_line_end:])
 rep('<title>Twelfth Space Portal Preview</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n',
-    '<title>Twelfth Space Portal</title>\n')
+    '<title>Partners Dashboard</title>\n')
 rep('</style>\n<div class="app">', '</style>\n</head>\n<body>\n<div class="app">')
 
 # ---------- markup: remove preview switcher and feedback widget ----------
