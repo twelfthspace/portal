@@ -237,6 +237,7 @@ async function run(who, extra) {
     const dialogs = me.role === 'admin' ? [['admin-payouts', '[data-act=payout]'], ['admin-partners', '[data-act=invite]'], ['admin-partner-' + AMA, '[data-act=remove]']] : [['partner-referrals', 'button[data-act=referral]']];
     for (const [r, sel] of dialogs) {
       await page.evaluate(r => { location.hash = r }, r); await page.waitForTimeout(140);
+      if (sel === '[data-act=remove]') await page.click('[data-act=pmenu]', { timeout: 5000 });
       const b = page.locator('#view ' + sel + ':visible:enabled').first(); if (!(await b.count())) continue;
       await b.click({ timeout: 5000 }); await page.waitForTimeout(150);
       const res = await page.evaluate(MEASURE); if (res.length) report[`${label} dialog ${sel}`] = res;
