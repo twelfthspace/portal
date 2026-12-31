@@ -34,6 +34,10 @@ Used by `partners.twelfthspace.com` since 26 December 2026.
 
 People join by invitation from the owner. Someone who cannot sign in uses Forgot password, or the owner makes them a link with **New password link** on their page.
 
+### Export
+
+The download button in the header, Reports and a partner's Commissions page open one panel: a month or a whole year as one Excel file, made in the page. `XP` is the panel (the same code is in every Twelfthspace app), `xRows` and `xSheets` say what goes in the file. A partner's file holds only their own records.
+
 ### Approved referrals go to Leads
 
 Approving a referral also adds it to Leads (leads.twelfthspace.com) with the partner's name, email and phone. `site/private/leads.php` sends it after the page has its answer, and tries again later if Leads does not answer. The key is in `portal-data/leads-key.txt`, the same as `PORTAL_KEY` in Leads; until it is there, approved referrals wait.
