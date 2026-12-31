@@ -1120,9 +1120,9 @@ a.dev:hover{background:#f1eefc}.day:first-child a.dev:hover{background:rgba(255,
 @media (max-width:640px){.bud{grid-template-columns:minmax(0,1fr);gap:14px;border-radius:28px}.bud-n{margin-bottom:26px}.bud>div:not(.bud-n){display:flex;justify-content:space-between;align-items:baseline;gap:12px}.bud div b{margin:0}}
 @media (prefers-reduced-motion:reduce){.bud::before{animation:none}}
 /* Downloads. */
-.dls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dls button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:200px;padding:26px;border-radius:30px;background:#e6e4fa;color:#443968;text-align:left;cursor:pointer;transition:transform .3s cubic-bezier(.2,.7,.2,1)}.dls button:nth-child(2){background:#d2b8ff}.dls button:nth-child(3){background:#443968;color:#f8f5ff}.dls button:hover{transform:translateY(-6px)}
-.dls b{font-family:var(--hfont);font-size:clamp(24px,2.4vw,34px);letter-spacing:-.04em;line-height:1.05;font-weight:600}.dls small{font-size:14.5px}
-@media (max-width:640px){.dls{grid-template-columns:minmax(0,1fr)}.dls button{min-height:104px;flex-direction:row;align-items:center;gap:14px;padding:22px 24px}}
+.dls{display:grid;gap:8px}.dls button{display:flex;align-items:center;gap:18px;width:100%;padding:28px 30px;border-radius:30px;background:#e6e4fa;color:#443968;text-align:left;cursor:pointer;transition:transform .3s cubic-bezier(.2,.7,.2,1)}.dls button:nth-child(2){background:#d2b8ff}.dls button:nth-child(3){background:#443968;color:#f8f5ff}.dls button:hover{transform:translateY(-6px)}
+.dls b{font-family:var(--hfont);font-size:clamp(24px,2.4vw,34px);letter-spacing:-.04em;line-height:1.05;font-weight:600}.dls span{flex:1;min-width:0}.dls b,.dls small{display:block}.dls small{margin-top:8px;font-size:15px;line-height:1.4}.dls i{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#443968;color:#f8f5ff}
+@media (max-width:640px){.dls button{padding:22px 24px}}
 /* Announcements: the newest one speaks loudest. */
 .posts{display:grid;gap:10px}.posts h2 .tag{vertical-align:middle;letter-spacing:0;line-height:1.4;margin-left:12px;font-family:var(--f)}
 .hub .ptop h1{display:none}.hub .ptop{margin:0 0 14px;justify-content:flex-end}.hub .ptop>div:first-child{margin-right:auto}.hub .ptop p{margin:0}.hub .pgo{width:112px;margin:0}.hub .pgo span{font-size:11.5px;gap:4px}.hub .posts .post:first-child h2{font-size:clamp(28px,3.2vw,46px)}.posts .post{margin:0;border:0;border-radius:34px;padding:clamp(24px,3vw,42px)}.posts .post h2{font-size:clamp(26px,3vw,42px);letter-spacing:-.04em;line-height:1.05;max-width:22ch}.posts .post:first-child{background:#d2b8ff}.posts .post:first-child h2{font-size:clamp(34px,4.8vw,70px);letter-spacing:-.045em}.posts .post-b{font-size:17px;max-width:62ch;color:#443968}.posts .btn{border-radius:999px;height:44px;padding:0 18px}
@@ -1507,6 +1507,36 @@ try{if(!localStorage.getItem('sb-bflvfcvltkpyshnedgtf-auth-token')||/^#join=|[#&
 <div id="auth"></div>
 
 <div class="modalbg" id="mbg"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<style>
+/* ---- export: a month or a whole year as one Excel file. The same panel is in every Twelfthspace app; only the colours differ. ---- */
+#xp{position:fixed;inset:0;box-sizing:border-box;width:min(720px,calc(100vw - 24px));max-width:none;height:fit-content;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:32px;overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--xp-deep);font:400 16px/1.45 var(--xp-sans);text-align:left;box-shadow:none}
+#xp:focus{outline:none}#xp::backdrop{background:var(--xp-veil);-webkit-backdrop-filter:none;backdrop-filter:none}
+#xp *{box-sizing:border-box}#xp button{margin:0;border:0;min-height:0;width:auto;cursor:pointer;color:inherit;font:600 16px/1.2 var(--xp-sans);letter-spacing:0;text-transform:none;box-shadow:none}#xp button:focus-visible{outline:2px solid var(--xp-deep);outline-offset:3px}
+#xp .xp-in{position:relative;padding:32px}#xp .xp-x{position:absolute;right:20px;top:20px;width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:transparent}#xp .xp-x:hover{background:var(--xp-soft)}
+#xp svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#xp h2{margin:0;padding-right:48px;font:600 32px/1.12 var(--xp-head);letter-spacing:-.03em;color:inherit}#xp p{margin:8px 0 0;font-size:16px;line-height:1.45;color:var(--xp-ink2)}
+#xp .xp-y{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}#xp .xp-y button{height:44px;padding:0 18px;border-radius:999px;background:var(--xp-soft)}
+#xp .xp-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+#xp .xp-g button{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:84px;padding:14px 16px;border-radius:20px;border:1.5px solid var(--xp-line);background:#fff;text-align:left}
+#xp .xp-g span{align-self:flex-start}#xp .xp-g b{font:600 34px/.9 var(--xp-head);letter-spacing:-.045em}#xp .xp-g .none{color:var(--xp-ink2)}#xp .xp-g .none b{font-weight:400;opacity:.55}
+#xp .xp-g button:hover{border-color:var(--xp-ink2)}#xp .xp-g .all{grid-column:1/-1;height:100px;padding:18px 20px;font-size:18px;background:var(--xp-all);border-color:transparent}#xp .xp-g .all b{font-size:56px}
+#xp .xp-g button[aria-pressed=true],#xp .xp-y button[aria-pressed=true]{background:var(--xp-deep);border-color:var(--xp-deep);color:var(--xp-on)}#xp .xp-g [aria-pressed=true] b{opacity:1}
+#xp .xp-end{display:flex;align-items:center;gap:16px;margin-top:22px}#xp .xp-end p{flex:1;margin:0;color:inherit}
+#xp .xp-go{flex:none;height:52px;padding:0 24px;border-radius:999px;background:var(--xp-deep);color:var(--xp-on)}#xp .xp-go:disabled{background:var(--xp-soft);color:var(--xp-ink2);cursor:default}
+#xp .xp-more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px;padding-top:22px;border-top:1px solid var(--xp-line)}#xp .xp-more button{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:18px;background:var(--xp-soft);text-align:left}#xp .xp-more small{font:400 14px/1.3 var(--xp-sans);color:var(--xp-ink2)}#xp .xp-more button:disabled{opacity:.55;cursor:default}#xp .xp-more button:not(:disabled):hover{background:var(--xp-line)}
+#xp [hidden]{display:none!important}
+@media(max-width:720px){#xp .xp-in{padding:24px 18px}#xp h2{font-size:27px}#xp .xp-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#xp .xp-g button{height:64px;padding:11px 12px}#xp .xp-g span[data-s]{font-size:0}#xp .xp-g span[data-s]::before{content:attr(data-s);font-size:15px}#xp .xp-g b{font-size:28px}#xp .xp-g .all{height:80px;padding:14px 16px}#xp .xp-g .all b{font-size:46px}
+ #xp .xp-more{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#xp .xp-end{position:sticky;bottom:0;z-index:1;flex-direction:column;align-items:stretch;gap:10px;margin:12px -18px -24px;padding:12px 18px 20px;background:#fff}#xp .xp-end p{flex:none}}
+#xp{--xp-deep:#443968;--xp-on:#f8f5ff;--xp-ink2:#635989;--xp-soft:#efedfb;--xp-line:#dedcf0;--xp-veil:rgba(68,57,104,.5);--xp-all:radial-gradient(120% 150% at 0 0,#d2b8ff 0,#e8dfff 45%,#f8f5ff 80%);--xp-sans:var(--f);--xp-head:var(--hfont)}
+@media(max-width:560px){#head .xpb{display:none}}
+</style>
+<dialog id="xp" aria-labelledby="xpH"><div class="xp-in">
+  <button class="xp-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="xpH"></h2><p class="xp-sub"></p>
+  <div class="xp-y" role="group" aria-label="Year"></div><div class="xp-g" role="group" aria-label="Month or year"></div>
+  <div class="xp-more" hidden></div>
+  <div class="xp-end"><p role="status"></p><button type="button" class="xp-go">Download Excel file</button></div>
+</div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 
@@ -1661,8 +1691,8 @@ async function loadAll(first){
   D.hold=settings?settings.hold_days:5;
   D.dir=dir.map(x=>({id:x.id,name:x.full_name||'Member',role:x.role,st:'Active',email:'',city:'',phone:''}));
   D.partners=profiles.filter(p=>p.role==='partner').map(p=>({id:p.id,name:p.full_name||p.email,email:p.email,city:p.city||'',phone:p.phone||'',acct:p.account_mask||'',joined:p.created_at,ne:p.notify_email,na:p.notify_alerts,st:{active:'Active',suspended:'Suspended',removed:'Removed'}[p.status]||'Suspended'}));
-  D.clients=clients.map(c=>({id:c.id,name:c.name,contact:c.contact||'',email:c.email||'',p:c.partner_id}));
-  D.projects=projects.map(p=>({id:p.id,name:p.name,c:p.client_id,budget:p.budget,rate:p.rate_bp,st:PST[p.status]}));
+  D.clients=clients.map(c=>({id:c.id,name:c.name,contact:c.contact||'',email:c.email||'',p:c.partner_id,d:(c.created_at||'').slice(0,10)}));
+  D.projects=projects.map(p=>({id:p.id,name:p.name,c:p.client_id,budget:p.budget,rate:p.rate_bp,st:PST[p.status],d:(p.created_at||'').slice(0,10)}));
   D.payments=payments.map(x=>({id:x.id,d:x.received_on,pr:x.project_id,amt:x.amount,tax:x.tax,m:PM[x.method],mk:x.method,ref:x.reference,refunded:x.refunded,rev:x.reversed,p:x.partner_id,rate:x.rate_bp,cm:x.commission}));
   D.payouts=payouts.map(x=>({id:x.code,uid:x.id,d:x.paid_on,p:x.partner_id,amt:x.amount,m:PM[x.method],ref:x.reference,void:x.voided}));
   D.adj=adj.map(a=>({d:a.created_on,p:a.partner_id,amt:a.amount,reason:a.reason}));
@@ -1747,7 +1777,6 @@ function startAlerts(){if(RT||!ME)return;const me=ME;
     if(!MEP||MEP.notify_alerts!==false)alertMe(n.text,n.link);
     reload().then(render)}).subscribe()}
 function stopAlerts(){if(RT){try{sb.removeChannel(RT)}catch(_){}RT=null}}
-const dl=(name,t)=>{const b=new Blob(['﻿'+t],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('CSV downloaded')};
 /* lookups and derived money */
 const P=id=>D.partners.find(x=>x.id===id)||D.dir.find(x=>x.id===id)||{id,name:'Former member',email:'',city:'',phone:'',acct:'',st:'Suspended'},CL=id=>D.clients.find(x=>x.id===id)||{id,name:'Client',contact:'',email:'',p:null},PR=id=>D.projects.find(x=>x.id===id)||{id,name:'Project',c:null,budget:0,rate:0,st:'Not started'};
 const pIdx=id=>D.partners.findIndex(x=>x.id===id);
@@ -1859,11 +1888,6 @@ const ACT={
   let b=0;if(f.bud.trim()){b=parseMoney(f.bud);if(b==null)return'Enter the budget as a number, for example 5,000.00.'}
   let row;try{row=await q(sb.from('referrals').insert({business:n,contact:f.who.trim()||null,phone:f.tel.trim()||null,email:em||null,budget:b}).select('id').single())}catch(e){return nice(e)}
   await reload();const r=D.refs.find(x=>x.id===row.id);toast(r&&r.st==='Flagged'?'Submitted. It was flagged as a possible duplicate and will be checked.':'Referral submitted for review');return''})},
- csv(k){const q_=v=>{v=String(v);return /^[=+\-@\t\r]/.test(v)?"'"+v:v};const row=a=>a.map(v=>'"'+q_(v).replace(/"/g,'""')+'"').join(',');let rows;
-  if(k==='partners')rows=[['Partner','Email','Status','Earned (GHS)','Paid (GHS)','Balance (GHS)']].concat(D.partners.map(p=>[p.name,p.email,p.st,earned(p.id)/100,paid(p.id)/100,bal(p.id)/100]));
-  else if(k==='payments')rows=[['Date','Client','Project','Method','Reference','Received (GHS)','Tax (GHS)','Net (GHS)','Commission (GHS)']].concat(D.payments.map(x=>[x.d,CL(PR(x.pr).c).name,PR(x.pr).name,x.m,x.ref,x.amt/100,x.tax/100,net(x)/100,com(x)/100]));
-  else rows=[['Date','Partner','Entry','Amount (GHS)']].concat(ledger().map(l=>[l.d,P(l.p).name,l.t,l.a/100]));
-  dl('twelfth-space-'+k+'-'+TODAY+'.csv',rows.map(row).join('\n'))},
  copycsv(){copy(window.__csv)},
  announce(){modal('New announcement','Every Growth Partner sees this and gets a notification. Replies come to you as private messages.',field('Title','t',{ph:'What is this about?'})+field('Message','b',{area:true,ph:'Write the announcement'})+field('Pin to the top','pin',{opts:[['no','No'],['yes','Yes']]}),'Post announcement',f=>{
   if(f.t.trim().length<3)return'Enter a title.';if(f.b.trim().length<10)return'Write a message of at least a few words.';
@@ -1900,7 +1924,7 @@ const ACT={
 };
 
 /* ---------- pages ---------- */
-const VIEW_OK=new Set(['exitview','signout','thclose','how','howto','more','print','pcsv','copycsv','back','retry','noteall','noteopen','pfeed','mon','fchip','reveal','flow','need','copytxt']);
+const VIEW_OK=new Set(['exitview','signout','thclose','how','howto','more','print','export','copycsv','back','retry','noteall','noteopen','pfeed','mon','fchip','reveal','flow','need','copytxt']);
 document.addEventListener('submit',e=>{if(S.viewAs&&e.target.closest('form')){e.preventDefault();e.stopImmediatePropagation();toast('Read-only while viewing as a partner.')}},true);
 const S={hub:null,hv:'list',thread:null,draft:{},att:{},editing:null,typing:{},viewAs:null,realMe:null,tab:'All',conv:'ama',open:false,q:{},bar:{},flt:'All',rm:null,fm:false,goChat:false,ctab:'chat'};
 const ledger=()=>[...D.payments.map(x=>({d:x.d,p:own(x),t:x.rev?'Reversed':'Accrual',n:PR(x.pr).name+' · '+x.ref,a:com(x),pr:x.pr,pid:x.id})),...D.payouts.filter(x=>!x.void).map(x=>({d:x.d,p:x.p,t:'Payout',n:x.id+' · '+x.ref,a:-x.amt})),...D.adj.map(a=>({d:a.d,p:a.p,t:'Adjustment',n:a.reason,a:a.amt}))].sort((a,b)=>b.d.localeCompare(a.d));
@@ -1978,7 +2002,7 @@ PG['admin-reports']=()=>{const w=S.chip.rp||'net',ps=D.partners.filter(p=>earned
   const L=w==='paid'?D.payouts.filter(x=>!x.void):D.payments.filter(x=>!x.rev),get=w==='paid'?x=>x.amt:w==='com'?com:net;
   return `${ptop({t:'Studio <em>reports</em>'})}<div class="ptl"><div class="seg" role="group" aria-label="Show">${Object.keys(W).map(k=>`<button type="button" class="${w===k?'on':''}" aria-pressed="${w===k}" data-act="fchip" data-id="rp:${k}">${W[k][0]}</button>`).join('')}</div></div>${mons('rp',L,get,W[w][0]).html}
   ${ps.length?`<section class="sec"><div class="sec-h"><h2>Who brought it <em>in</em></h2></div><div class="rws">${ps.map(p=>rw({cls:'fil',st:`--p:${Math.max(4,earned(p.id)/mx*100)}%`,href:'admin-partner-'+p.id,pre:pet(p.id,p.name,'dk'),t:esc(p.name),s:pluralize(D.clients.filter(c=>c.p===p.id).length,'client'),r:g(earned(p.id)),rs:'earned'})).join('')}</div></section>`:''}
-  <section class="sec"><div class="sec-h"><h2>Take it <em>with you</em></h2></div><div class="dls">${[['partners','Partners'],['payments','Payments'],['commissions','Commissions']].map(x=>`<button type="button" data-act="csv" data-id="${x[0]}"><b>${x[1]}</b><small>Spreadsheet file (CSV)</small></button>`).join('')}</div></section>`};
+  <section class="sec"><div class="sec-h"><h2>Take it <em>with you</em></h2></div><div class="dls"><button type="button" data-act="export"><span><b>Export to Excel</b><small>A month or the whole year: payments, commissions, payouts, referrals, clients and partners</small></span><i>${ic('dl',22)}</i></button></div></section>`};
 function chat(r){
   const cid=r==='admin'?S.conv:ME,m=D.msgs[cid]||[],un=r==='admin'?D.unreadA:D.unreadP;un[cid]=0;
   const convs=r==='admin'?`<div class="convs">${D.partners.map(p=>`<button class="conv ${p.id===cid?'on':''}" type="button" data-conv="${p.id}">${av(p.name,pIdx(p.id))}<div class="t"><b>${esc(p.name)}${D.unreadA[p.id]?`<span class="ub">${D.unreadA[p.id]}</span>`:''}</b><span>${esc((D.msgs[p.id].slice(-1)[0]||{t:'No messages yet'}).t)}</span></div></button>`).join('')}</div>`:'';
@@ -2814,7 +2838,7 @@ PG['admin-commissions']=()=>{const all=ledger(),R=sumBy(D.payments,net),by=D.par
   ${!all.length?nil('Nothing earned <em>yet</em>','When a referred client pays, the partner\'s share shows up here with its working.'):`<section class="blm">${stageTabs('cm',cur,[['','Everyone'],...tabs])}<div class="blm-f">${hundred(by,R||1,cur,'cm')}</div><div id="blm-t"><p class="blm-k">${cur?who+' has <em>earned</em>':'Partners have <em>earned</em>'}</p>${bigAmt(C)}${R?`<p class="blm-w">Of every ${curCode()} 100 clients pay, ${cur?who:'partners'} earn${cur?'s':''} ${curCode()} ${of100(C/R*100)}.</p>`:''}${dlist([['Paid out',g(sumBy(ids,paid))],['Ready to pay',g(sumBy(ids,id=>Math.max(0,avail(id))))],['On hold',g(sumBy(ids,held))]])}</div></section>
   ${plines(L,'cm',ledLine(1))}`}`};
 PG['partner-commissions']=()=>{const L=ledger().filter(l=>l.p===ME),R=sumBy(D.payments,net),C=sumBy(D.payments,com);
-  return `${ptop({t:'Your <em>commissions</em>',ic:'pct',go:L.length?['pcsv','dl','Download<br>CSV']:null})}
+  return `${ptop({t:'Your <em>commissions</em>',ic:'pct',go:L.length?['export','dl','Export<br>to Excel']:null})}
   ${!L.length?nil('Your first <em>commission</em>','It shows up here the moment a client you referred pays the studio.','<button type="button" class="btn" data-act="referral">Refer a client</button>'):`<section class="blm"><div class="blm-f">${hundred(C>0?[{id:ME,c:'#8e65e5',v:C}]:[],R||1,'','me')}</div><div id="blm-t"><p class="blm-k">You have <em>earned</em></p>${bigAmt(C)}${R?`<p class="blm-w">Of every ${curCode()} 100 your clients pay, ${curCode()} ${of100(C/R*100)} is yours.</p>`:''}${dlist([['Paid to you',g(paid(ME))],['On its way',g(Math.max(0,avail(ME)))],['On hold',g(held(ME))]])}<div class="blm-g"><a class="btn" href="#partner-statement">Statement to print</a></div></div></section>
   ${plines(L,'pl',ledLine(0))}`}`};
 /* the wallet: the chosen partner's bank card in front, the others behind it */
@@ -2830,8 +2854,73 @@ PG['partner-payments']=()=>{const L=D.payouts.filter(x=>x.p===ME).sort((a,b)=>b.
   <section class="blm wlt"><div class="blm-f"><div class="wal"><div class="wal-f">${bankCard(ME)||noCard(P(ME),'Add one to be paid')}</div></div></div><div id="blm-t"><p class="blm-k">${r?'On its <em>way</em> to you':h>0?'On <em>hold</em> for now':pd>0?'Paid to you <em>so far</em>':'Your first <em>payout</em>'}</p>${r||h>0||pd>0?bigAmt(r||(h>0?h:pd)):''}<p class="blm-w">Your share is ready ${D.hold} working days after a client pays, then the studio sends it to this account.</p>${dlist([(r||h>0)&&pd>0?['Paid so far',g(pd)]:null,r&&h>0?['More on hold',g(h)]:null])}<div class="blm-g"><a class="btn" href="#partner-profile">${a?'Change account':'Add payout account'}</a></div></div></section>
   ${L.length?plines(L,'pp',y=>({d:y.d,tone:y.void?'#eceaf7':'#8e65e5',lt:y.void,rv:y.void,t:y.void?'Voided':'Received',s:esc(y.m),w:cell(esc(y.ref||'None'),'Reference'),k:`<b>${esc(y.id)}</b><small>Payout number</small>`,a:g(y.amt)})):''}`};
 /* ---- partner export + statement ---- */
-const csvq=v=>{v=String(v);return /^[=+\-@\t\r]/.test(v)?"'"+v:v},csvrow=a=>a.map(v=>'"'+csvq(v).replace(/"/g,'""')+'"').join(',');
-ACT.pcsv=function(){const rows=[['Date','Entry','Detail','Amount (GHS)']].concat(ledger().filter(l=>l.p===ME).sort((a,b)=>a.d.localeCompare(b.d)).map(l=>[l.d,l.t,l.n,(l.a/100).toFixed(2)])),t=rows.map(csvrow).join('\n');dl('my-commission-ledger-'+TODAY+'.csv',t)};
+/* ---- export: a month or a whole year as one Excel file, made in the page. The same code is in every Twelfthspace app. ----
+   XP.open({title, file, years:[], rows(p), sheets(g,name), says(g), more}): p is "2026" or "2026-03"; rows(p) gives {n, ...}. */
+const XP=(()=>{
+  const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'],pad=n=>String(n).padStart(2,'0'),now=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+  const d=document.getElementById('xp'),$x=s=>d.querySelector(s);let o,y,m,ys;
+  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},per=()=>m?y+'-'+pad(m):y,name=()=>m?MONTHS[m-1]+' '+y:'All of '+y,file=()=>o.file+' '+(m?MONTHS[m-1]+' '+y:y);
+  function draw(){
+    const tile=(k,t)=>{const n=o.rows(k?y+'-'+pad(k):y).n,b=el('button',(k?'':'all')+(n?'':' none')),s=el('span','',t);b.type='button';b.setAttribute('aria-pressed',k===m);b.setAttribute('aria-label',t+', '+n);if(k)s.dataset.s=t.slice(0,3);b.append(s,el('b','',n.toLocaleString('en-GB')));b.onclick=()=>{m=k;draw();$x('.xp-g [aria-pressed=true]').focus({preventScroll:true})};return b};
+    $x('.xp-y').hidden=ys.length<2;$x('.xp-y').replaceChildren(...ys.map(v=>{const b=el('button','',v);b.type='button';b.setAttribute('aria-pressed',v===y);b.onclick=()=>{y=v;m=0;draw();$x('.xp-y [aria-pressed=true]').focus({preventScroll:true})};return b}));
+    $x('.xp-g').replaceChildren(tile(0,'All of '+y),...MONTHS.map((t,i)=>tile(i+1,t)));
+    const g=o.rows(per());$x('.xp-end p').textContent=g.n?name()+': '+o.says(g)+'.':'Nothing is recorded in '+(m?name():y)+'.';$x('.xp-go').disabled=!g.n;
+    $x('.xp-more').hidden=!o.more;$x('.xp-more').replaceChildren(...(o.more||[]).map(x=>{const b=el('button');b.type='button';b.disabled=!x.always&&!g.n;b.append(el('span','',x.t),el('small','',x.always?x.s:name()));b.onclick=async()=>{b.disabled=true;let r;try{r=await x.run(g,name(),file())}catch(e){r='That file could not be made. Try again.'}b.disabled=false;$x('.xp-end p').textContent=r||x.t+' is in your downloads.'};return b}));
+  }
+  function open(opt){
+    o=opt;const t=now().slice(0,4),used=o.years.map(v=>String(v).slice(0,4)).filter(v=>/^\d{4}$/.test(v)&&v>='2026'&&v<=t);
+    ys=[...new Set(['2026',t,...used])].filter(v=>v>='2026').sort();y=used.sort().pop()||t;m=0; /* starts on the latest year that holds something */
+    $x('h2').textContent=o.title;$x('.xp-sub').textContent='Pick a month or the whole year. You get one Excel file.';draw();if(!d.open)d.showModal();d.scrollTop=0;$x('.xp-g .all').focus({preventScroll:true});
+  }
+  $x('.xp-x').onclick=()=>d.close();d.addEventListener('click',e=>{e.stopPropagation();if(e.target===d)d.close()});d.addEventListener('keydown',e=>e.stopPropagation());
+  $x('.xp-go').onclick=()=>{const g=o.rows(per());save(new Blob([excel(o.sheets(g,name()).filter(s=>s[2].length),o.color)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),file()+'.xlsx');$x('.xp-end p').textContent=name()+' is in your downloads.'};
+  function save(blob,n){const a=el('a');a.href=URL.createObjectURL(blob);a.download=n;a.onclick=e=>e.stopPropagation();d.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+  /* a real Excel file: a few small XML pages in a zip. Text is always stored as text, so nothing typed in the app can run as a formula.
+     sheets: [name, [[heading, width]], rows]; a cell is text, a number, {d:'2026-03-05'} for a date or {m:12.5} for money */
+  function excel(sheets,color){
+    const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='http://schemas.openxmlformats.org/',X=t=>String(t).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g,'').slice(0,32000).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+    const at=(c,r)=>String.fromCharCode(65+c)+r,num=(c,r,s,v)=>Number.isFinite(v)?`<c r="${at(c,r)}" s="${s}"><v>${v}</v></c>`:'',cell=(v,c,r,s)=>{
+      if(v&&typeof v==='object'){if('m' in v)return v.m===''||v.m==null?'':num(c,r,4,Math.round(v.m*100)/100);const k=/^(\d{4})-(\d\d)-(\d\d)/.exec(v.d||'');return k?num(c,r,2,Math.round(Date.UTC(+k[1],k[2]-1,+k[3])/864e5)+25569):''}
+      if(typeof v==='number')return num(c,r,3,v);return v?`<c r="${at(c,r)}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${X(v)}</t></is></c>`:s===1?`<c r="${at(c,r)}" s="1"/>`:''};
+    const sheet=([,cols,rows],i)=>H+`<worksheet xmlns="${NS}spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"${i?'':' tabSelected="1"'}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols.map(([,w],c)=>`<col min="${c+1}" max="${c+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${[cols.map(c=>c[0]),...rows].map((row,r)=>`<row r="${r+1}"${r?'':' ht="26" customHeight="1"'}>${row.map((v,c)=>cell(v,c,r+1,r?0:1)).join('')}</row>`).join('')}</sheetData>${i?`<autoFilter ref="A1:${at(cols.length-1,rows.length+1)}"/>`:''}</worksheet>`;
+    const wrap='<alignment vertical="top" horizontal="left" wrapText="1"/>',right='<alignment vertical="top" horizontal="right"/>',files=[
+      ['[Content_Types].xml',H+`<Types xmlns="${NS}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+      ['_rels/.rels',H+`<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="r1" Type="${NS}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ['xl/workbook.xml',H+`<workbook xmlns="${NS}spreadsheetml/2006/main" xmlns:r="${NS}officeDocument/2006/relationships"><sheets>${sheets.map(([n],i)=>`<sheet name="${X(n)}" sheetId="${i+1}" r:id="r${i+1}"/>`).join('')}</sheets></workbook>`],
+      ['xl/_rels/workbook.xml.rels',H+`<Relationships xmlns="${NS}package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="r${i+1}" Type="${NS}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="s" Type="${NS}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+      ['xl/styles.xml',H+`<styleSheet xmlns="${NS}spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="d mmm yyyy"/><numFmt numFmtId="165" formatCode="#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><color rgb="FF${color}"/><name val="Calibri"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF${color}"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="5"><xf xfId="0" applyAlignment="1">${wrap}</xf><xf fontId="1" fillId="2" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="164" xfId="0" applyNumberFormat="1" applyAlignment="1">${wrap}</xf><xf xfId="0" applyAlignment="1">${right}</xf><xf numFmtId="165" xfId="0" applyNumberFormat="1" applyAlignment="1">${right}</xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+      ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheet(s,i)])];
+    const T=[...Array(256)].map((_,n)=>{for(let k=8;k--;)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0}),crc=b=>{let c=-1;for(const x of b)c=T[(c^x)&255]^c>>>8;return(c^-1)>>>0};
+    const enc=new TextEncoder(),body=[],index=[];let off=0,size=0;const le=(...a)=>{const v=new DataView(new ArrayBuffer(a.reduce((n,x)=>n+x[1],0)));let i=0;for(const [x,n] of a){n===2?v.setUint16(i,x,true):v.setUint32(i,x,true);i+=n}return new Uint8Array(v.buffer)};
+    for(const [n,t] of files){const nm=enc.encode(n),data=enc.encode(t),h=[[20,2],[2048,2],[0,2],[0,2],[33,2],[crc(data),4],[data.length,4],[data.length,4],[nm.length,2],[0,2]];
+      body.push(le([0x04034b50,4],...h),nm,data);index.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[off,4]),nm);off+=30+nm.length+data.length;size+=46+nm.length}
+    return new Blob([...body,...index,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[size,4],[off,4],[0,2])]);
+  }
+  const many=(n,one,more)=>n+' '+(n===1?one:more||one+'s'),list=a=>a.filter(x=>x[0]).map(x=>many(...x)).join(', ');
+  return {open,save,list,today:now};
+})();
+/* ---- export: what goes in the file. A partner's file holds only their own records, and names no other partner. Amounts are always in cedis. ---- */
+function xRows(p){
+  const adm=role()==='admin',inP=(a,f=x=>x.d)=>a.filter(x=>(f(x)||'').startsWith(p)&&(adm||x.p===ME)).sort((a,b)=>f(a).localeCompare(f(b)));
+  const g={adm,pays:inP(D.payments),outs:inP(D.payouts),adj:inP(D.adj),refs:inP(D.refs),cls:inP(D.clients),prs:adm?inP(D.projects):inP(D.projects.map(x=>({...x,p:CL(x.c).p})))};
+  g.n=g.pays.length+g.outs.length+g.adj.length+g.refs.length+g.cls.length+g.prs.length;return g}
+function xSheets(g,name){
+  const D_=v=>({d:v}),M=v=>({m:v/100}),adm=g.adm,only=(c,a)=>a.filter((_,i)=>c[i]!==0),pn=id=>P(id).name,cn=x=>CL(PR(x.pr).c).name,live=g.pays.filter(x=>!x.rev),paid_=g.outs.filter(x=>!x.void),st=x=>x.rev?'Reversed':x.refunded?'Part refunded':'Received';
+  const S1=[['Exported on',D_(TODAY)],[adm?'Client payments received (GHS)':'Your clients paid (GHS)',M(sumBy(live,x=>x.amt))],...(sumBy(live,x=>x.tax)?[['Tax included (GHS)',M(sumBy(live,x=>x.tax))]]:[]),...(sumBy(live,x=>x.refunded)?[['Refunded to clients (GHS)',M(sumBy(live,x=>x.refunded))]]:[]),
+    [adm?'Commission earned by partners (GHS)':'You earned (GHS)',M(sumBy(live,com))],...(g.adj.length?[['Adjustments (GHS)',M(sumBy(g.adj,x=>x.amt))]]:[]),[adm?'Paid out to partners (GHS)':'Paid to you (GHS)',M(sumBy(paid_,x=>x.amt))],
+    ['Referrals',g.refs.length],['New clients',g.cls.length],['New projects',g.prs.length],...(adm?[]:[['Your balance today (GHS)',M(bal(ME))]])];
+  const pc=[1,1,1,adm?1:0,1,adm?1:0,adm?1:0,adm?1:0,1,1,adm?1:0,adm?1:0,1];
+  return [['Summary',[[(adm?'Twelfthspace partners, ':pn(ME)+', ')+name,46],['',20]],S1],
+    ['Client payments',only(pc,[['Date',14],['Client',30],['Project',32],['Partner',26],['Client paid (GHS)',18],['Tax (GHS)',14],['Refunded (GHS)',16],['Net (GHS)',16],['Rate (%)',12],[adm?'Commission (GHS)':'You earned (GHS)',18],['Method',18],['Reference',22],['Status',18]]),g.pays.map(x=>only(pc,[D_(x.d),cn(x),PR(x.pr).name,pn(x.p),M(x.amt),M(x.tax),M(x.refunded),M(net(x)),x.rate/100,M(com(x)),x.m,x.ref,st(x)]))],
+    ['Payouts',only([1,1,adm?1:0],[['Date',14],['Payout number',18],['Partner',26],['Amount (GHS)',16],['Method',18],['Reference',22],['Status',14]]),g.outs.map(x=>only([1,1,adm?1:0],[D_(x.d),x.id,pn(x.p),M(x.amt),x.m,x.ref,x.void?'Voided':'Paid']))],
+    ['Adjustments',only([1,adm?1:0],[['Date',14],['Partner',26],['Amount (GHS)',16],['Reason',60]]),g.adj.map(x=>only([1,adm?1:0],[D_(x.d),pn(x.p),M(x.amt),x.reason]))],
+    ['Referrals',only([1,1,adm?1:0,1,1,1,1,1,adm?1:0,adm?1:0],[['Date',14],['Business',32],['Partner',26],['Contact person',26],['Phone',20],['Email',34],['Budget (GHS)',16],['Status today',18],['Duplicate check',36],['Decision note',44]]),g.refs.map(x=>only([1,1,adm?1:0,1,1,1,1,1,adm?1:0,adm?1:0],[D_(x.d),x.biz,pn(x.p),x.who,x.tel,x.email,x.bud?M(x.bud):'',x.st,x.flag,x.note]))],
+    ['New clients',only([1,1,1,1,adm?1:0],[['Added on',14],['Client',32],['Contact person',26],['Email',34],['Partner',26]]),g.cls.map(x=>only([1,1,1,1,adm?1:0],[D_(x.d),x.name,x.contact,x.email,pn(x.p)]))],
+    ['New projects',[['Added on',14],['Project',34],['Client',32],['Budget (GHS)',16],['Commission rate (%)',20],['Status today',18]],g.prs.map(x=>[D_(x.d),x.name,CL(x.c).name,M(x.budget),x.rate/100,x.st])],
+    ['Partners',[['Partner',30],['Email',34],['Phone',20],['City',20],['Status today',16],['Earned, '+name,22],['Paid out, '+name,22],['Balance today (GHS)',22]],adm?D.partners.map(p=>[p.name,p.email,p.phone,p.city,p.st,M(sumBy(live.filter(x=>x.p===p.id),com)),M(sumBy(paid_.filter(x=>x.p===p.id),x=>x.amt)),M(bal(p.id))]):[]]];
+}
+ACT.export=function(){const adm=role()==='admin',mine=a=>a.filter(x=>adm||x.p===ME).map(x=>x.d||'');XP.open({title:adm?'Export the studio\'s records':'Export your records',file:adm?'Twelfthspace partners':'Twelfthspace partner '+P(ME).name.replace(/[\\/:*?"<>|]/g,''),color:'443968',years:[D.payments,D.payouts,D.adj,D.refs,D.clients].flatMap(mine),rows:xRows,sheets:xSheets,
+  says:g=>XP.list([[g.pays.length,'client payment'],[g.outs.length,'payout'],[g.adj.length,'adjustment'],[g.refs.length,'referral'],[g.cls.length,'new client'],[g.prs.length,'new project']])})};
 ACT.print=function(){window.print()};
 PG['partner-statement']=()=>{const me=P(ME),f=FS_('st'),L=pick('st',ledger().filter(l=>l.p===ME),l=>l.a).sort((a,b)=>a.d.localeCompare(b.d)),inc=sumBy(L.filter(l=>l.a>0),l=>l.a),out=sumBy(L.filter(l=>l.a<0),l=>l.a);
   const W={Accrual:'Earned',Payout:'Paid to you',Adjustment:'Adjusted',Reversed:'Reversed'},ms=[];L.forEach(l=>{const m=l.d.slice(0,7),x=ms[ms.length-1];if(x&&x.m===m)x.L.push(l);else ms.push({m,L:[l]})});
@@ -2872,7 +2961,7 @@ function render_(){
   const me=P(ME);
   $('#urow').innerHTML=r==='admin'?`<span class="uav">${meAv()?`<img src="${esc(meAv())}" alt="">`:inits(MEP.full_name||'TS')}</span><div class="uinfo"><b>${esc(MEP.full_name||'Studio admin')}</b><small>${esc(MEP.email)}</small></div><a class="ibtn dk" href="#admin-settings" aria-label="Settings">${ic('gear',18)}</a><button type="button" class="ibtn dk" data-act="signout" aria-label="Sign out">${ic('logout',18)}</button>`:`<span class="uav">${meAv()?`<img src="${esc(meAv())}" alt="">`:inits(me.name)}</span><div class="uinfo"><b>${esc(me.name)}</b><small>${esc(me.email)}</small></div><a class="ibtn dk" href="#partner-profile" aria-label="My profile">${ic('gear',18)}</a><button type="button" class="ibtn dk" data-act="signout" aria-label="Sign out">${ic('logout',18)}</button>`;
   const nn=notesFor(r),un=nn.filter(n=>n.n).length;
-  $('#head').innerHTML=`<button class="ibtn menu" type="button" id="menubtn" aria-label="Open menu">${ic('menu',18)}</button><div class="gsearch"><label>${ic('search',17)}<input id="gs" type="text" placeholder="${innerWidth<560?'Search…':'Search anything…'}" autocomplete="off" aria-label="Search"><kbd>/</kbd></label><div class="sres" id="sres" role="listbox"></div></div><span class="grow"></span><div class="rel"><button class="ibtn" type="button" id="bell" aria-label="Notifications">${ic('bell',18)}${un?'<i class="rd"></i>':''}</button><div class="pop" id="pop"><h3>Notifications</h3>${nn.slice(0,6).map(n=>`<a href="#${n.h}" class="${n.n?'new':''}">${esc(n.t)}</a>`).join('')||'<div class="empty">All caught up.</div>'}<a class="pall" href="#${r}-notifications">View all notifications</a></div></div><a class="ibtn" href="#${r}-messages" aria-label="Messages">${ic('chat',18)}${um?'<i class="rd"></i>':''}</a>`;
+  $('#head').innerHTML=`<button class="ibtn menu" type="button" id="menubtn" aria-label="Open menu">${ic('menu',18)}</button><div class="gsearch"><label>${ic('search',17)}<input id="gs" type="text" placeholder="${innerWidth<560?'Search…':'Search anything…'}" autocomplete="off" aria-label="Search"><kbd>/</kbd></label><div class="sres" id="sres" role="listbox"></div></div><span class="grow"></span><button class="ibtn xpb" type="button" data-act="export" aria-label="Export" title="Export">${ic('dl',18)}</button><div class="rel"><button class="ibtn" type="button" id="bell" aria-label="Notifications">${ic('bell',18)}${un?'<i class="rd"></i>':''}</button><div class="pop" id="pop"><h3>Notifications</h3>${nn.slice(0,6).map(n=>`<a href="#${n.h}" class="${n.n?'new':''}">${esc(n.t)}</a>`).join('')||'<div class="empty">All caught up.</div>'}<a class="pall" href="#${r}-notifications">View all notifications</a></div></div><a class="ibtn" href="#${r}-messages" aria-label="Messages">${ic('chat',18)}${um?'<i class="rd"></i>':''}</a>`;
   $('#head').insertAdjacentHTML('beforeend',`<a class="tav" href="#${r==='admin'?'admin-settings':'partner-profile'}" aria-label="${r==='admin'?'Settings':'My profile'}" title="${esc(r==='admin'?(MEP.full_name||'Settings'):me.name)}">${meAv()?`<img src="${esc(meAv())}" alt="">`:inits(r==='admin'?(MEP.full_name||'TS'):me.name)}</a>`);
   $('#view').innerHTML=(S.viewAs?viewBar():'')+(key==='dashboard'?'<h1 class="sr">Dashboard</h1>':/^(admin-partner|admin-project|admin-client|partner-client)-/.test(route)?`<h1 class="sr">${esc(title)}</h1>`:html.startsWith('<div class="ptop')?'':`<h1 class="ptitle">${(PG[route]&&!/^(admin|partner)-(project|partner|client)-/.test(route)&&headHtml(r,key))||esc(title)}</h1>`)+html;
   closeRail();drawPins();renderFb();
