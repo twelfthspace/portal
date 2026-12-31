@@ -158,7 +158,7 @@ function use_link(string $t, string $type): ?string {
   return $l['user_id'] ?? null;
 }
 
-/* ---- email, sent from the studio's own mailbox after the page has its answer ---- */
+/* ---- email, sent after the page has its answer ---- */
 require __DIR__ . '/email.php';
 final class Post { public static array $out = []; }
 function later_mail(string $to, string $subject, string $hi, array $m, ?callable $done = null): void {
@@ -166,13 +166,33 @@ function later_mail(string $to, string $subject, string $hi, array $m, ?callable
 }
 /* While this is a practice copy, partners must not get mail from it. Only the owner's own password link is sent. */
 function mail_allowed(string $id): bool { return stage() !== 'practice' || row("SELECT 1 FROM profiles WHERE id = ? AND role = 'admin'", [$id]) !== null; }
+/* Resend signs the emails for twelfthspace.com, so inboxes trust the sender and show the pictures. The key is the one Leads
+   keeps in leads-data/settings.json on the same hosting account; it is never copied. Tests give their own file and address. */
+function by_resend(string $from, string $to, string $subject, string $html, string $text): bool {
+  $i = strpos(__DIR__, '/domains/');
+  $f = getenv('MAIL_KEYS') ?: (live() && $i !== false ? substr(__DIR__, 0, $i) . '/domains/leads.twelfthspace.com/leads-data/settings.json' : '');
+  $key = $f !== '' && is_readable($f) ? (json_decode((string)file_get_contents($f), true)['RESEND_API_KEY'] ?? '') : '';
+  if (!is_string($key) || $key === '') return false;
+  $c = curl_init((getenv('MAIL_API') ?: 'https://api.resend.com') . '/emails');
+  curl_setopt_array($c, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 20,
+    CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $key, 'Content-Type: application/json'],
+    CURLOPT_POSTFIELDS => json_encode(['from' => $from, 'to' => [$to], 'subject' => $subject, 'html' => $html, 'text' => $text, 'headers' => ['Auto-Submitted' => 'auto-generated']], JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE)]);
+  curl_exec($c); $code = (int)curl_getinfo($c, CURLINFO_RESPONSE_CODE);
+  return $code >= 200 && $code < 300;
+}
+/* If Resend cannot take it, the hosting's own mail server sends it. */
 function send_mail(): void {
   foreach (Post::$out as [$to, $subject, $html, $text, $done]) {
+    $subject = preg_replace('/[\r\n]+/', ' ', $subject); $from = 'Twelfthspace Partners <' . MAIL_FROM . '>';
+    if (by_resend($from, $to, $subject, $html, $text)) {
+      if ($done) $done();
+      file_put_contents(data_dir() . '/mail.txt', gmdate('c') . " taken by Resend\n"); continue;
+    }
     $b = 'b' . bin2hex(random_bytes(12));
     $part = fn(string $type, string $v): string => "--$b\r\nContent-Type: $type; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($v));
     $body = $part('text/plain', $text) . $part('text/html', $html) . "--$b--\r\n";
-    $subject = mb_encode_mimeheader(preg_replace('/[\r\n]+/', ' ', $subject), 'UTF-8', 'B', "\r\n");
-    if (live()) $ok = mail($to, $subject, $body, ['From' => 'Twelfthspace Partners <' . MAIL_FROM . '>', 'MIME-Version' => '1.0', 'Content-Type' => "multipart/alternative; boundary=\"$b\"", 'Auto-Submitted' => 'auto-generated'], '-f' . MAIL_FROM);
+    $subject = mb_encode_mimeheader($subject, 'UTF-8', 'B', "\r\n");
+    if (live()) $ok = mail($to, $subject, $body, ['From' => $from, 'MIME-Version' => '1.0', 'Content-Type' => "multipart/alternative; boundary=\"$b\"", 'Auto-Submitted' => 'auto-generated'], '-f' . MAIL_FROM);
     else $ok = (bool)file_put_contents(data_dir() . '/outbox.txt', json_encode(['to' => $to, 'subject' => $subject, 'text' => $text, 'html' => $html], JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND);
     if ($ok && $done) $done();
     file_put_contents(data_dir() . '/mail.txt', gmdate('c') . ($ok ? " taken by the mail server\n" : " refused by the mail server\n"));
