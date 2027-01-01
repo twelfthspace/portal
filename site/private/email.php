@@ -55,10 +55,9 @@ function email_html(string $hi, array $m): string {
   $in .= '<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:26px"><tr><td bgcolor="#443968" style="border-radius:26px"><a href="' . $h($m['link']) . "\" style=\"display:inline-block;padding:16px 28px;font:700 16px/20px $sans;color:#ffffff;text-decoration:none;border-radius:26px\">" . $h($m['button']) . '</a></td></tr></table>';
   if (($m['foot'] ?? '') !== '') $in .= $p('margin-top:22px;font-size:14px;line-height:1.55;color:#635989', $h($m['foot']));
 
-  $a = 'color:#443968;text-decoration:underline;font-weight:700';
   $peek = $h(mail_cut(($m['quote'] ?? '') ?: (($m['text'] ?? '') ?: ($m['foot'] ?? '')), 140));
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"><title>' . $h(trim($m['title'] . ' ' . ($m['em'] ?? ''))) . '</title>'
-    . '<style>:root{color-scheme:light only}@media (max-width:560px){.out{padding:24px 10px 32px!important}.pan{height:auto!important;padding:28px 24px 192px!important;background-size:155px 181px!important}.big{font-size:' . ($long ? 27 : 33) . 'px!important;max-width:none!important}.in{padding:26px 16px 28px!important}}</style></head>'
+    . '<style>:root{color-scheme:light only}@media (max-width:560px){.out{padding:24px 10px 32px!important}.pan{height:auto!important;padding:28px 24px 192px!important;background-size:155px 181px!important}.big{font-size:' . ($long ? 27 : 33) . 'px!important;max-width:none!important}.in{padding:26px 16px 28px!important}.ft{padding:26px 0 26px 24px!important}.fp{width:96px!important;padding:24px 22px 24px 0!important}.fp img{width:78px!important}}</style></head>'
     . '<body style="margin:0;padding:0;background:#f5f4ec">'
     . '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f5f4ec">' . $peek . str_repeat('&#847;&zwnj;&nbsp;', 60) . '</div>'
     . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f5f4ec"><tr><td class="out" align="center" style="padding:36px 16px 44px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;text-align:left">'
@@ -68,11 +67,18 @@ function email_html(string $hi, array $m): string {
     . $p("font-size:15px;line-height:1.3;font-weight:700;color:$soft", $h($m['label']))
     . "<h1 class=\"big\" style=\"margin:12px 0 0;max-width:310px;font-family:$sans;font-size:" . ($long ? 29 : 38) . "px;line-height:1.12;font-weight:700;letter-spacing:-.03em;color:$ink;word-break:break-word\">$title</h1></td></tr></table>"
     . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="in" style="padding:32px 34px 34px">' . $in . '</td></tr></table></td></tr>'
-    . '<tr><td align="center" style="padding:28px 20px 0">'
-    . $p('font-size:14px;line-height:1.6;color:#635989', 'Questions? Write to <a href="mailto:' . MAIL_FROM . "\" style=\"$a\">" . MAIL_FROM . '</a>.')
-    . $p('margin-top:14px;font-size:14px;line-height:1.6;color:#443968', "<a href=\"$url\" style=\"color:#443968;text-decoration:none;font-weight:700\">Open the portal</a> &nbsp;&middot;&nbsp; <a href=\"https://twelfthspace.com\" style=\"color:#443968;text-decoration:none;font-weight:700\">twelfthspace.com</a>")
-    . (($m['off'] ?? '') !== '' ? $p('margin-top:14px;font-size:13px;line-height:1.6;color:#635989', 'You get these emails because notifications are on.<br><a href="' . $h($m['off']) . '" style="color:#635989;text-decoration:underline">Turn them off</a>') : '')
+    . '<tr><td align="center" style="padding:12px 0 0">' . email_foot([['Open the portal', portal_url()], [MAIL_FROM, 'mailto:' . MAIL_FROM], ['twelfthspace.com', 'https://twelfthspace.com']], '#443968', '#d2b8ff', "{$url}email-petals-dark.png")
+    . (($m['off'] ?? '') !== '' ? $p('margin:18px 20px 0;font-size:13px;line-height:1.6;color:#635989', 'You get these emails because notifications are on.<br><a href="' . $h($m['off']) . '" style="color:#635989;text-decoration:underline">Turn them off</a>') : '')
     . '</td></tr></table></td></tr></table></body></html>';
+}
+/* The end of every email: our petals, who we are, and links ([words, address]). */
+function email_foot(array $links, string $deep, string $soft, string $img): string {
+  $p = fn(string $style, string $html): string => '<p style="margin:0;font-family:' . htmlspecialchars(MAIL_SANS, ENT_QUOTES) . ";$style\">$html</p>";
+  return "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" bgcolor=\"$deep\" style=\"background:$deep;border-radius:34px\"><tr><td class=\"ft\" valign=\"middle\" style=\"padding:32px 0 32px 34px;text-align:left\">"
+    . $p('font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.02em;color:#ffffff', 'Twelfthspace')
+    . $p('margin-top:4px;font-size:14px;line-height:1.5;color:#ffffff', '<span style="white-space:nowrap">Startup creative team,</span> <span style="white-space:nowrap">Accra, Ghana</span>')
+    . $p("margin-top:16px;font-size:14px;line-height:1.75;font-weight:700;color:$soft", implode('<br>', array_map(fn($l) => '<a href="' . htmlspecialchars($l[1], ENT_QUOTES) . "\" style=\"color:$soft;text-decoration:none;white-space:nowrap\">" . htmlspecialchars($l[0], ENT_QUOTES) . '</a>', $links)))
+    . "</td><td class=\"fp\" width=\"150\" align=\"right\" valign=\"middle\" style=\"padding:26px 34px 26px 0;font-size:0;line-height:0\"><img src=\"$img\" width=\"112\" alt=\"\" style=\"display:block;border:0;width:112px;height:auto;margin-left:auto\"></td></tr></table>";
 }
 /* The same email in plain words, for programs that show no design. */
 function email_text(string $hi, array $m): string {
