@@ -183,6 +183,7 @@ function by_resend(string $from, string $to, string $subject, string $html, stri
 /* If Resend cannot take it, the hosting's own mail server sends it. */
 function send_mail(): void {
   foreach (Post::$out as [$to, $subject, $html, $text, $done]) {
+    if (strcasecmp($to, MAIL_FROM) === 0) $to = 'Twelfthspace <' . MAIL_FROM . '>'; // or Gmail's Sent list shows it as "us"
     $subject = preg_replace('/[\r\n]+/', ' ', $subject); $from = 'Twelfthspace Partners <' . MAIL_FROM . '>';
     if (by_resend($from, $to, $subject, $html, $text)) {
       if ($done) $done();
