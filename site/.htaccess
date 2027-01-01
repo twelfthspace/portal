@@ -11,7 +11,7 @@ RewriteCond %{HTTP_HOST} !^partners\.twelfthspace\.com$ [NC]
 RewriteRule ^ https://partners.twelfthspace.com/ [L,R=301]
 # Only these can be opened. index.php serves index.html; private/ is for the server alone.
 RewriteRule ^index\.html$ index.php [L]
-RewriteRule ^((index|api|file)\.php|cloud\.js|[a-z0-9-]+\.(png|svg|ico|webmanifest|json)|robots\.txt|\.well-known/.*)?$ - [L]
+RewriteRule ^((index|api|file)\.php|cloud\.js|[a-z0-9-]+\.(png|gif|svg|ico|webmanifest|json)|robots\.txt|\.well-known/.*)?$ - [L]
 RewriteRule ^ - [F]
 # Browser protections: HTTPS only, no framing by other sites, no content-type
 # guessing, no full address sent to other sites, no camera or location. The microphone is for voice notes in Messages.

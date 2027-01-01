@@ -29,7 +29,7 @@ Used by `partners.twelfthspace.com` since 26 December 2026.
 | `site/api.php`, `site/file.php` | Everything the page asks for; photos and chat files. |
 | `site/private/rules.php` | Who may read and change what, the money rules, notifications. A new table, column or function must be added here too. |
 | `site/private/lib.php` | Storage (SQLite), sessions, email, daily backups. |
-| `site/private/email.php` | How every email looks. Its pictures (`site/email-*.png`) are drawn by `tools/email/art.js`. `MAIL_WORDS` decides if chat emails show what was written. See them all: `sh tools/server/run.sh emails.js <folder>`. |
+| `site/private/email.php` | How every email looks. Its pictures (`site/email-*.png`) are drawn by `tools/email/art.js`; the moving one on the dark panels (money) by `node tools/email/motion.js site/email-moving.gif '#443968' '#d2b8ff'`. `MAIL_WORDS` decides if chat emails show what was written. See them all: `sh tools/server/run.sh emails.js <folder>`. |
 | `tools/server/run.sh` | Tests all of it on your machine: `sh tools/server/run.sh`, and `sh tools/server/run.sh page.js` in a browser. |
 
 People join by invitation from the owner. Someone who cannot sign in uses Forgot password, or the owner makes them a link with **New password link** on their page.
